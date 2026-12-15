@@ -1,0 +1,30 @@
+Python 3.12.14 NumPy 2.3.5 seed 20261215
+absolute error                        10 checks, scaled residual 4.24e-15
+all-exponent criterion                28 checks, scaled residual 0
+block estimate                      2000 checks, scaled residual 8.88e-16
+block profile                         96 checks, scaled residual 3.33e-16
+closed-form threshold                 28 checks, scaled residual 1.33e-15
+cross derivative                      16 checks, scaled residual 2.93e-11
+entropy derivative                   200 checks, scaled residual 0
+entropy equality cases                30 checks, scaled residual 1.78e-15
+exponent three threshold              10 checks, scaled residual 1.42e-14
+low eigenspace                       192 checks, scaled residual 6.59e-16
+mixed product entropy               2430 checks, scaled residual 0
+one active site                       54 checks, scaled residual 8.88e-16
+one-site lower bound                  10 checks, scaled residual 0
+positive part near two                16 checks, scaled residual 0
+primal test                          240 checks, scaled residual 6.29e-16
+profile mass                          96 checks, scaled residual 2.22e-16
+profile pairing                       48 checks, scaled residual 0
+profile trace                         96 checks, scaled residual 3.85e-16
+repeated spectrum                     96 checks, scaled residual 1.58e-16
+sampled CP comparison                960 checks, scaled residual 1.33e-15
+sampled identity comparison          960 checks, scaled residual 4.4e-16
+scalar sharpness                       6 checks, scaled residual 9.13e-10
+spectral derivative                   10 checks, scaled residual 2.07e-11
+tangent criterion                     16 checks, scaled residual 4.44e-16
+third moment derivative               10 checks, scaled residual 1.16e-11
+third moment upper bound              10 checks, scaled residual 0
+two-point dual value                 240 checks, scaled residual 1.33e-15
+two-point equality witness            28 checks, scaled residual 2.66e-15
+7936 finite checks passed within the stated tolerances.

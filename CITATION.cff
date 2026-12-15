@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this preprint."
+type: generic
+title: "Sharp tensorization for quantum depolarization with a separated lower spectrum"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+version: "1.0"
+date-released: "2026-12-15"
+url: "https://ghoulrabbit.github.io/separated-quantum-depolarization/"
+repository-code: "https://github.com/GhoulRabbit/separated-quantum-depolarization"

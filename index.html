@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharp tensorization for quantum depolarization with a separated lower spectrum · Zirun Nie</title>
+<meta name="description" content="When do weighted Schatten 2 to q norms and sharp logarithmic Sobolev constants tensorize for generalized qudit depolarizing channels? Exact results under spectral separation.">
+<meta name="citation_title" content="Sharp tensorization for quantum depolarization with a separated lower spectrum">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/15">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/separated-quantum-depolarization/paper.pdf">
+<link rel="canonical" href="https://ghoulrabbit.github.io/separated-quantum-depolarization/">
+<style>
+html{font:18px/1.65 Georgia,'Times New Roman',serif;color:#192526;background:#fff}
+body{max-width:45rem;padding:0 6vw;margin:3rem auto 5rem}h1,h2{line-height:1.18;letter-spacing:-.018em}
+h1{font-size:clamp(1.75rem,4.3vw,2.5rem)}h2{margin-top:2rem;font-size:1.36rem}
+.by,nav{font: .9rem/1.65 system-ui,sans-serif}nav{padding-bottom:1.2rem;border-bottom:1px solid #ccc}
+a{color:#13545a;text-underline-offset:3px}li{margin:.7rem 0}
+[lang=zh-CN]{font-family:'Songti SC',SimSun,serif}blockquote{margin:0;padding:.9rem 1.1rem;background:#f1f5f5;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>Sharp tensorization for quantum depolarization with a separated lower spectrum</h1>
+<p class="by">Zirun Nie · Qiuzhen College, Tsinghua University<br>15 December 2026 · Version 1.0</p>
+<nav><a href="paper.pdf">Read the preprint</a> · <a href="paper.tex">TeX</a> · <a href="verify.py">Numerical checks</a> · <a href="verification.txt">Recorded run</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization">Repository</a></nav>
+<h2>When does the sharp hypercontractive time tensorize for generalized qudit depolarizing channels?</h2>
+<p>Dong, Gao, Ou, Yao and Zhou posed the question of optimal constants in dimension at least three in <a href="https://arxiv.org/pdf/2606.17729v3#page=6">Section 1.4 of their paper</a>. Here a condition on the bottom of the spectrum gives an exact answer for a family of nontracial states.</p>
+<p>Let <i>m</i> and <i>b</i> denote the first and third smallest eigenvalues, counted with multiplicity. Write <i>c</i>(<i>m</i>) = log((1−<i>m</i>)/<i>m</i>)/(1−2<i>m</i>), with <i>c</i>(1/2) = 2. For a qubit put <i>b</i> = ∞.</p>
+<ul>
+<li>For fixed real <i>q</i> &gt; 2, if <i>b</i>/<i>m</i> ≥ (<i>q</i>−1)<sup>2<i>q</i>/(<i>q</i>−2)</sup>/4, the weighted 2→<i>q</i> norm equals the classical two-point norm at every time. It is multiplicative with every completely positive auxiliary map.</li>
+<li>If <i>b</i>/<i>m</i> ≥ [(1−<i>m</i>)<i>c</i>(<i>m</i>)]², the optimal 2→<i>q</i> time for every tensor power is the two-point time for every real <i>q</i> &gt; 2.</li>
+<li>If <i>b</i>/<i>m</i> ≥ e⁴/4 at every site, the sharp product 2-log-Sobolev constant is minᵢ <i>t</i>ᵢ/<i>c</i>(<i>m</i>ᵢ) at rates <i>t</i>ᵢ. Theorem 5.1 extends the entropy result to a lowest eigenvalue of arbitrary multiplicity under a separation condition on the next distinct eigenvalue.</li>
+</ul>
+<p>When the lowest eigenvalue has multiplicity at least three, use the next distinct eigenvalue for <i>b</i>, or ∞ in the tracial case. Corollary 4.4 proves this extension of the norm criteria using <a href="https://arxiv.org/pdf/2610.00187v2">Fang’s Theorem 3.1 and Appendix B</a>. Theorem 5.1 gives the weaker entropy requirement <i>c</i>(<i>m</i>) + log(<i>mb</i>)/2 ≥ 2 − log 2. For arbitrary spectra it combines the spectral estimate with interpolation from exponent three, following <a href="https://arxiv.org/pdf/2606.17729v3">Dong et al.</a> The smaller coefficient may be used at each site.</p>
+<p>The proof uses a sharp quadratic inequality across blocks. <a href="https://qiqc-op.com/problem/op_3966c7ac3eee354b/">Exact tensorization for a general nontracial state</a> remains open. The recorded 7,936 finite checks illustrate the analytic proofs. No Lean formalization is claimed. The acknowledgment describes the contributions of Astra.</p>
+<section lang="zh-CN"><h2>高维量子退极化半群的最优超收缩时间何时保持不变？</h2>
+<p>论文处理一类非迹态，在任意张量幂上精确计算超收缩阈值和相应的对数索博列夫常数。例如，平衡态的三个特征值为 (1,2,10)/13 时，所有实数 q &gt; 2 的最优 2→q 超收缩时间都与经典二点空间一致。最小特征值的重数达到三时，两条范数准则都可以改用下一个不同的特征值。对任意谱还给出逐站点取优的定量界。一般谱的精确张量化仍然待解。</p></section>
+<h2>Citation</h2>
+<blockquote>Zirun Nie. <i>Sharp tensorization for quantum depolarization with a separated lower spectrum.</i> Version 1.0, 15 December 2026. https://ghoulrabbit.github.io/separated-quantum-depolarization/</blockquote>
+</main>
+</body>
+</html>

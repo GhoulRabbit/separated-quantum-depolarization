@@ -1,0 +1,562 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\N}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\HS}[1]{\N{#1}{2}}
+\newcommand{\dlt}{\Delta}
+\newcommand{\di}{\operatorname{diag}}
+\newcommand{\marg}{\operatorname{Tr}_{i}}
+\hypersetup{pdftitle={Sharp tensorization for quantum depolarization with a separated lower spectrum},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp tensorization for quantum depolarization\\with a separated lower spectrum\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+15 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+Let $m$ and $b$ be the smallest and third smallest eigenvalues of a faithful state, counted with multiplicity.
+For every real $q>2$ with $b/m\ge(q-1)^{2q/(q-2)}/4$, we compute the entire weighted $2\to q$ norm of the generalized depolarizing semigroup tensored with an arbitrary completely positive map. The norm factors, and the depolarizing factor is the classical norm on a two-point space of masses $m$ and $1-m$. A separate condition suffices at the hypercontractive threshold. In particular, $b/m\ge [(1-m)c(m)]^2$, where $c(m)=\log((1-m)/m)/(1-2m)$, gives the exact region from exponent two to every higher exponent. The sharp $2$-log-Sobolev constant tensorizes when $b/m\ge e^4/4$. Our proof keeps a pair of spectral coordinates together and estimates the remaining off-diagonal blocks by a sharp quadratic inequality for Schatten norms. When the least eigenvalue has multiplicity at least three, a block comparison of Fang lets us use the next distinct eigenvalue in both separation conditions. At the entropy endpoint we also give a weaker sufficient condition and a quantitative bound for arbitrary spectra.
+
+\section{The two smallest eigenvalues}
+
+Fix a positive definite state $\sigma$ on $\C^d$, $d\ge 2$, with eigenvalues
+$0<\pi_1\le\cdots\le\pi_d$. Put $m=\pi_1$, and let $b=\pi_3$ if $d\ge 3$ and $b=+\infty$ if $d=2$. The generalized depolarizing channel in the Heisenberg picture is
+\[
+ \Delta_{\sigma,\rho}(A)=\rho A+(1-\rho)\tr(\sigma A)I,\qquad 0\le\rho\le1.
+\]
+At time $t$ we take $\rho=e^{-t}$. At short times the channel is close to the identity. Even so, passing from a weighted $2$-norm to a higher weighted norm can amplify some matrix entries substantially. In unweighted coordinates, entry $(i,j)$ off the diagonal is multiplied by
+\begin{equation}\label{entry}
+ \rho\,(\pi_i\pi_j)^{-\delta/2},\qquad \delta=\tfrac12-\tfrac1q .
+\end{equation}
+The largest multiplier can be as large as $\rho m^{-\delta}$, the scale already forced by the diagonal input at a least likely atom. Estimating all off-diagonal blocks by a single smoothness constant would therefore lose a factor even if just two atoms have small probability.
+
+We retain the full matrix on the first two coordinates. The next largest multiplier in \eqref{entry} is at most $\rho(mb)^{-\delta/2}$. The saving $(m/b)^{\delta/2}$ pays for the sharp quadratic estimate on all the remaining blocks at once. This gives an exact result even for nonintegral $q$, where replacing every block by its norm can reverse the desired inequality \cite[Appendix~E]{dong}.
+
+Write $\N{X}{s}=(\tr|X|^s)^{1/s}$ for the unnormalized Schatten norm, and put
+\[
+ J_{\sigma,s}(A)=\sigma^{1/(2s)}A\sigma^{1/(2s)},\qquad
+ \N{A}{s,\sigma}=\N{J_{\sigma,s}(A)}{s}.
+\]
+Thus the weighted $p\to q$ norm of $\Delta_{\sigma,\rho}$ is the ordinary induced Schatten norm of
+\begin{equation}\label{T}
+ T^{p,q}_{\sigma,\rho}=J_{\sigma,q}\,\Delta_{\sigma,\rho}\,J_{\sigma,p}^{-1}.
+\end{equation}
+All matrix algebras in this paper are finite dimensional. The auxiliary map below may itself include weights by the same change of variables.
+
+\begin{theorem}\label{main}
+Let $2<q<\infty$, $r=q/(q-1)$ and
+\[
+ R(q)=\frac14(q-1)^{2q/(q-2)}.
+\]
+If $b/m\ge R(q)$, then for every $0\le\rho\le1$ and every completely positive map $\Omega$ between matrix algebras,
+\begin{equation}\label{factor}
+ \N{T^{2,q}_{\sigma,\rho}\otimes\Omega}{2\to q}
+ = M_q(m,\rho)\,\N{\Omega}{2\to q},
+\end{equation}
+where
+\begin{equation}\label{scalar}
+ M_q(m,\rho)^2=
+ \sup_{s\ge1}\frac{(1-m+ms)^2+\rho^2m(1-m)(s-1)^2}
+ {(1-m+ms^r)^{2/r}} .
+\end{equation}
+In particular the norm of any tensor product of qualifying factors, with possibly different states and times, is the product of their classical two-point norms.
+\end{theorem}
+
+The exact range of hypercontractivity at these exponents follows by setting the right side of \eqref{scalar} equal to one. In a product, each factor must satisfy
+\begin{equation}\label{threshold}
+ \rho^2\ \le\
+ \inf_{s>1}\frac{(1-m+ms^r)^{2/r}-(1-m+ms)^2}{m(1-m)(s-1)^2}.
+\end{equation}
+The right side of \eqref{threshold} has a closed form. Write $u=1-2/q$ and $x=\frac12\log((1-m)/m)$. The two-point theorem of Oleszkiewicz \cite{olesz}, in the form stated in \cite[Section~2]{wolff} and \cite[Theorem~4.1]{dong}, gives
+\begin{equation}\label{exact}
+ \rho_q(m)^2
+ =\frac{\sinh((1-u)x)}{\sinh((1+u)x)},
+\end{equation}
+where at $m=1/2$ the quotient has its continuous value $1/(q-1)$.
+No single factor can compensate for another one, since constants already give norm one. The condition in Theorem~\ref{main} is sufficient. For example, $R(5/2)=(3/2)^{10}/4<15$. Thus a qutrit of weights $(1,1,15)/17$ satisfies \eqref{factor} at $q=5/2$ although its largest off-diagonal multiplier coincides with $\rho m^{-\delta}$.
+
+\subsection{The entropy endpoint}
+
+Use natural logarithms. Set
+\[
+ c(m)=\frac{\log((1-m)/m)}{1-2m},\qquad c(1/2)=2.
+\]
+For a product state $\Sigma=\bigotimes_{i=1}^n\sigma_i$ let $P_i$ be the Hilbert--Schmidt orthogonal projection
+\[
+ P_i X=\sqrt{\sigma_i}\otimes\marg\big[(\sqrt{\sigma_i}\otimes I)X\big],
+\]
+with tensor factors returned to their original positions. Here $\tr_i$ denotes the unnormalized partial trace over the $i$th site. For $X\ge0$ of Hilbert--Schmidt norm one, the relative entropy is $D(X^2\|\Sigma)=\tr X^2(\log X^2-\log\Sigma)$, with $0\log0=0$. In these coordinates the $2$-log-Sobolev constant is the largest $\alpha$ such that $\alpha D(X^2\|\Sigma)\le\sum_i t_i\HS{X-P_iX}^2$ for all such $X$, where $t_i>0$ are the rates. Indeed, conjugating the reset part by $J_{\sigma_i,2}$ gives $P_i$.
+
+\begin{theorem}\label{LS}
+For each site $i$ let $m_i$ and $b_i$ denote the first and third eigenvalues as above. Suppose $b_i/m_i\ge e^4/4$ at every site. Then
+\begin{equation}\label{sharp}
+ D(X^2\|\Sigma)\le \sum_{i=1}^n c(m_i)\HS{X-P_iX}^2,\qquad
+ X\ge0,\quad \HS X=1 .
+\end{equation}
+In particular the sharp constant at rates $t_i$ is $\min_i t_i/c(m_i)$.
+\end{theorem}
+
+Corollary~\ref{repeated} extends both norm criteria to a lowest eigenvalue of high multiplicity by using the next \emph{distinct} eigenvalue when the first three coincide. Section~\ref{sec:clusters} further relaxes the separation required at the entropy endpoint. Both conclusions allow any multiplicity of the large eigenvalues. For example, a Gibbs state with nondegenerate levels $0,1,\ldots,d-1$ at inverse temperature $\beta$ has $b/m=e^{2\beta}$ for $d\ge3$. Theorem~\ref{LS} applies for $\beta\ge 2-\log 2$, independently of the number of levels.
+
+\subsection{Relation to earlier results}
+
+King \cite{king} proved the two-by-two block compression inequality that we use below. His work on unital qubit channels \cite{kingsemigroup} established multiplicativity across the Hilbert space exponent for that class. For entrywise positive maps, King, Nathanson and Ruskai \cite{knr} obtained multiplicativity at even integral output exponents with input exponent two. Beigi, Datta and Rouz\'e \cite[Theorem~25]{bdr} computed the one-site constant $1/c(m)$ for arbitrary $\sigma$ and treated tensor powers of qubit resets.
+
+For the classical reduction, Wolff \cite[proof of Theorem~3.1]{wolff} showed how to bound a finite-space norm by a supremum over two-point norms. We include a direct argument in the dual problem which selects a least atom for the entire $2\to q$ norm.
+
+For a class of reversible semigroups that contains all the resets, Dong, Gao, Ou, Yao and Zhou \cite[Theorems~1.1--1.4 and Section~1.4]{dong} proved a dimension-independent tensorization bound with factor $2/(3\log 2)$ and asked for the exact constants in dimensions at least three. They obtained exact results on qubits and used integral exponents in higher dimensions. Their examples explain why the same compression argument does not extend directly to real exponents. For $\sigma=I/d$, the sharp entropy constant appears in \cite{iso} and in Fang \cite[Appendix~A]{fang}. Fang also proves full norm multiplicativity for tracial depolarization across two with arbitrary linear auxiliary maps \cite[Proposition~B.1]{fang}. Here we study nontracial spectra. Theorems~\ref{main} and~\ref{LS} use neither tracial result. For a lowest eigenspace of dimension at least three we use Fang's block comparison in Corollary~\ref{repeated}. Its proof supplies the upper bound used in Section~\ref{sec:clusters}. The case of arbitrary spectra in the question of \cite{dong} remains open.
+
+\section{A sharp quadratic estimate across blocks}\label{sec:block}
+
+A single scalar constant will suffice for off-diagonal blocks of all sizes. For $1<u<\infty$ put
+\begin{equation}\label{C}
+ C_u=(u-1)2^{2/u-1}.
+\end{equation}
+
+\begin{lemma}\label{pair}
+If $A=\left(\begin{smallmatrix}x&z\\z&y\end{smallmatrix}\right)\ge0$ is real and $u\ge2$, then
+\begin{equation}\label{scalarupper}
+ \N{A}{u}^2\le(x^u+y^u)^{2/u}+2C_u z^2 .
+\end{equation}
+The inequality reverses for $1<u\le2$. The constants on both sides of two are sharp.
+\end{lemma}
+\begin{proof}
+Keep $x,y$ fixed and use $w=z^2$ as variable on $[0,xy]$. The eigenvalues are $\lambda_\pm=(x+y\pm\sqrt{(x-y)^2+4w})/2$. At interior points
+\begin{align*}
+ \frac{d}{dw}\N{A}{u}^2
+ &=2\N{A}{u}^{2-u}
+ \frac{\lambda_+^{u-1}-\lambda_-^{u-1}}{\lambda_+-\lambda_-}\\
+ &=2(u-1)\N{A}{u}^{2-u}
+ \int_0^1 \big(t\lambda_++(1-t)\lambda_-\big)^{u-2}\,dt .
+\end{align*}
+The integral of the $u$th power of the affine function is at most $(\lambda_+^u+\lambda_-^u)/2$ by convexity. Apply Jensen's inequality to the power $(u-2)/u$ of that $u$th power. For $u\ge2$ the power is increasing and concave, so the derivative is at most $2C_u$. For $1<u<2$ it is decreasing and convex, giving the opposite bound. Integrating and taking limits proves the claim. When $x=y>0$, the right derivative at $w=0$ equals $2C_u$.
+\end{proof}
+
+For a partition $\calP$ of an index set into groups write $X_{gh}$ for the block from group $h$ to group $g$. The matrix inside each group may have arbitrary size. We shall use
+\[
+ B_u(X)=\left(\sum_{g\in\calP}\N{X_{gg}}{u}^u\right)^{2/u},
+ \qquad
+ Q_u(X)=\sum_{g\ne h}\N{X_{gh}}{u}^2 .
+\]
+
+\begin{proposition}\label{block}
+Every positive semidefinite block matrix $X$ satisfies
+\begin{align}
+ \N{X}{u}^2&\le B_u(X)+C_u Q_u(X) &&(2\le u<\infty),\label{up}\\
+ \N{X}{u}^2&\ge B_u(X)+C_u Q_u(X) &&(1<u\le2).\label{low}
+\end{align}
+The constants are optimal even when the groups are singletons.
+\end{proposition}
+\begin{proof}
+In the case of two groups, replacing each block by its Schatten $u$-norm gives a positive two-by-two matrix. King's theorem \cite[Theorem~1]{king} compares its norm to that of $X$ in exactly the direction required in each range. Zero padding permits unequal sizes. Apply Lemma~\ref{pair}.
+
+For the induction step split off the first group. In the remaining diagonal block the induction hypothesis enters as the second argument of
+\[
+ (a,v)\longmapsto(a^{u/2}+v^{u/2})^{2/u},\qquad
+ a=\N{X_{11}}{u}^2 .
+\]
+For $u\ge2$ increasing $v$ by $h\ge0$ increases this function by at most $h$, and for $u\le2$ by at least $h$. This follows by differentiation on the positive quadrant and continuity on its boundary.
+
+The off-diagonal block at this split is a block row $Z=(X_{1g})_{g\ne1}$. We have
+\[
+ \N{Z}{u}^2=\N{\sum_{g\ne1}X_{1g}X_{1g}^*}{u/2}.
+\]
+The triangle inequality bounds this from above by the sum of the squared block norms when $u\ge2$. For $u<2$ the reverse triangle inequality holds on positive matrices. Indeed, for $0<v<1$ normalize each nonzero positive summand by its Schatten $v$-quasinorm and apply concavity of $\tr A^v$ with the corresponding normalized weights. Combining the estimates proves the induction. Sharpness follows from the scalar two-group case.
+\end{proof}
+
+\section{When only disjoint pairs need full compression}
+
+We first prove a multiplicativity criterion for a larger class of maps. All exponents in this section satisfy $1<p\le2\le q<\infty$. Suppose $\Phi$ is completely positive on $M_d$ and has the form
+\begin{equation}\label{form}
+ (\Phi X)_{ii}=\sum_j k_{ij}X_{jj},\qquad
+ (\Phi X)_{ij}=w_{ij}X_{ij}\quad (i\ne j),
+\end{equation}
+where $k_{ij}\ge0$. The coefficients $w_{ij}$ may be complex. Choose a partition $\calP$ into singletons and pairs. Let $\mathcal A_{\calP}$ be the algebra of matrices that are block diagonal for $\calP$, and set
+\begin{equation}\label{partition}
+ L_{\calP}=\N{\Phi|_{\mathcal A_{\calP}}}{p\to q},
+ \qquad W_{\calP}=\max_{\substack{i,j\text{ in}\\\text{different groups}}}|w_{ij}|,
+\end{equation}
+where the maximum of the empty family is zero.
+
+\begin{theorem}\label{criterion}
+For every completely positive $\Omega$,
+\begin{equation}\label{estimate}
+ L_{\calP}\N{\Omega}{p\to q}
+ \ \le\ \N{\Phi\otimes\Omega}{p\to q}
+ \ \le\ \max\left\{L_{\calP},\sqrt{C_q/C_p}\,W_{\calP}\right\}\N{\Omega}{p\to q}.
+\end{equation}
+Consequently, if $\sqrt{C_q/C_p}\,W_{\calP}\le L_{\calP}$, the norm factors with every completely positive map, and $\N{\Phi}{p\to q}=L_{\calP}$.
+\end{theorem}
+
+\begin{proof}
+The lower bound follows from simple tensors. For the upper bound we may suppose $\N{\Omega}{p\to q}=1$, the zero map being immediate. A completely positive map $\Lambda$ attains its induced norm on a positive input. In fact, by polar decomposition
+\[
+ \begin{pmatrix}|X^*|&X\\X^*&|X|\end{pmatrix}\ \ge\ 0.
+\]
+Apply $\Lambda$ to each block. The upper right block of the result factors as $\Lambda(|X^*|)^{1/2}K\Lambda(|X|)^{1/2}$ for a contraction $K$ by the Schur complement and a limit. H\"older's inequality gives $\N{\Lambda(X)}{q}^2\le \N{\Lambda(|X^*|)}{q}\N{\Lambda(|X|)}{q}$.
+
+Take $X\ge0$ and $Y=(\Phi\otimes\Omega)(X)$. Use the partition on the first tensor factor. Define the scalar matrix $A$ by
+\[
+ A_{ij}=\begin{cases}
+   \N{X_{ij}}{p}&i,j\text{ in the same group},\\
+   0&\text{otherwise}.
+ \end{cases}
+\]
+Here $X_{ij}$ denotes a block indexed by \emph{individual} coordinates on the first factor, while $X_{gh}$ denotes a block indexed by groups. King's theorem on each diagonal pair gives $A\ge0$ and
+\begin{equation}\label{eq:A}
+ \N{A}{p}^2\le B_p(X).
+\end{equation}
+
+For a group $g$ the entries of the norm compression $(\N{Y_{ij}}{q})_{i,j\in g}$ are bounded by the corresponding absolute entries of $(\Phi A)_{gg}$. Indeed, on the diagonal we use $k_{ij}\ge0$ and the triangle inequality. Off the diagonal we use $\N{w_{ij}\Omega(X_{ij})}{q}\le |w_{ij}|A_{ij}$. Both comparison matrices are positive. Removing the phase of the off-diagonal entry of a positive two-by-two matrix preserves its spectrum. Its Schatten $q$-norm is increasing in each diagonal entry by eigenvalue monotonicity and in the absolute off-diagonal entry by the derivative in Lemma~\ref{pair}. Increase the diagonals first to stay in the positive cone. King's theorem now yields
+\begin{equation}\label{eq:B}
+ B_q(Y)\le\N{\Phi A}{q}^2\le L_{\calP}^2 B_p(X).
+\end{equation}
+
+For $g\ne h$ we use
+\begin{equation}\label{rect}
+ \N{Y_{gh}}{q}^2
+ \le\sum_{\substack{i\in g\\j\in h}}\N{Y_{ij}}{q}^2
+ \le W_{\calP}^2\sum_{\substack{i\in g\\j\in h}}\N{X_{ij}}{p}^2
+ \le W_{\calP}^2\N{X_{gh}}{p}^2 .
+\end{equation}
+The first and last inequalities follow by applying the row estimate in Proposition~\ref{block} first to block columns and then to block rows. This step requires no positivity of $X_{gh}$. Thus
+\begin{align*}
+ \N{Y}{q}^2&\le L_{\calP}^2B_p(X)+C_q W_{\calP}^2Q_p(X)\\
+ &\le\max\{L_{\calP}^2,C_qW_{\calP}^2/C_p\}\N{X}{p}^2
+\end{align*}
+by \eqref{up} and \eqref{low}. This proves the claimed bound.
+\end{proof}
+
+The criterion already gives a result for generalized depolarization across the whole range $1<p\le2\le q<\infty$, $p<q$. It reduces an unrestricted product to a one-site optimization on a single pair and the diagonal.
+\begin{corollary}\label{pq}
+Put $\eta=1/p-1/q>0$. If
+\begin{equation}\label{ratio}
+ \frac{b}{m}\ge\frac14\left(\frac{q-1}{p-1}\right)^{1/\eta},
+\end{equation}
+then $T_{\sigma,\rho}^{p,q}$ is multiplicative with every completely positive $\Omega$ at $p\to q$, for every $0\le\rho\le1$. Its one-site norm is attained on a positive matrix supported on the diagonal and the first pair $(1,2),(2,1)$.
+\end{corollary}
+\begin{proof}
+The transformed map is
+\begin{equation}\label{weighted}
+ T_{\sigma,\rho}^{p,q}(X)
+ =\rho\,\sigma^{-\eta/2}X\sigma^{-\eta/2}
+ +(1-\rho)\tr(\sigma^{1-1/p}X)\sigma^{1/q}.
+\end{equation}
+It has form \eqref{form} in an eigenbasis of $\sigma$. Put the first two coordinates together and leave all others separate. The input $E_{11}$ gives $L_{\calP}\ge\rho m^{-\eta}$. Every remaining off-diagonal multiplier is at most $\rho(mb)^{-\eta/2}$. Since $C_q/C_p=4^{-\eta}(q-1)/(p-1)$, condition \eqref{ratio} gives the desired comparison in Theorem~\ref{criterion}.
+\end{proof}
+
+One can often check the criterion beyond \eqref{ratio} at a prescribed time. For example, $L_{\calP}\ge1$ by testing $X=\sigma^{1/p}$. Thus the same conclusion holds for every spectrum once $\rho\le (mb)^{\eta/2}\sqrt{C_p/C_q}$ when $d\ge3$.
+
+\section{Evaluation of the one-site norm}\label{sec:single}
+
+The reduction to two atoms takes place in the dual problem. There the output exponent is two, so the only possible gain from a change of basis can be tested by a quadratic expression.
+
+\begin{lemma}\label{commute}
+For every faithful $\sigma$ and $2<q<\infty$, the one-site norm of $T_{\sigma,\rho}^{2,q}$ is the norm of its restriction to the diagonal in an eigenbasis of $\sigma$.
+\end{lemma}
+\begin{proof}
+With respect to the ordinary trace pairing, the adjoint of $T_{\sigma,\rho}^{2,q}$ is $T_{\sigma,\rho}^{r,2}$, where $r=q/(q-1)$. It suffices to optimize over $X\ge0$ with $\N{X}{r}=1$. Expanding \eqref{weighted} gives, for $B=\sigma^{1/2-1/r}$,
+\begin{equation}\label{square}
+ \HS{T_{\sigma,\rho}^{r,2}(X)}^2
+ =\rho^2\tr(BXBX)+(1-\rho^2)\big(\tr\sigma^{1-1/r}X\big)^2.
+\end{equation}
+The first trace is at most $\tr(B^2X^2)$ because the difference is $\HS{BX-XB}^2/2$. Write $X=U\di(x)U^*$ in the eigenbasis of $\sigma$. For fixed $x$, this new upper bound is a convex function of the doubly stochastic matrix $(|U_{ij}|^2)_{ij}$. The first term is linear and the second is a square of a real linear function. By the Birkhoff--von Neumann theorem the upper bound reaches its maximum at a permutation, where the commutator vanishes. Duality on the diagonal completes the proof.
+\end{proof}
+
+\begin{lemma}\label{atom}
+Let $\pi$ be a positive probability vector with least atom $m$ and let $1<r<2$. Then
+\[
+ \sup_{f\ge0,\ f\ne0}
+ \frac{\rho^2\mathbb E_\pi f^2+(1-\rho^2)(\mathbb E_\pi f)^2}
+ {(\mathbb E_\pi f^r)^{2/r}}= M_q(m,\rho)^2,\qquad q=r/(r-1).
+\]
+\end{lemma}
+\begin{proof}
+The case $\rho=0$ follows from Jensen's inequality. For $\rho=1$ the supremum is $m^{1-2/r}$, attained on a least atom. This follows by writing the input in coordinates $\pi_i^{1/r}f_i$ and using $\N{\cdot}{\ell_2}\le\N{\cdot}{\ell_r}$. These values also follow from \eqref{scalar} at $s=1$ and as $s\to\infty$, respectively.
+
+Let $0<\rho<1$. A maximizer on $\mathbb E f^r=1$ is strictly positive. Increasing a zero entry by $\epsilon$ improves the numerator to first order while changing the denominator by $O(\epsilon^r)$. If the maximizer is nonconstant, its entries solve
+\[
+ \rho^2 x+(1-\rho^2)\mathbb E f=\lambda x^{r-1}
+\]
+for some $\lambda>0$. The left side minus the right is strictly convex and has at most two positive zeros. After rescaling, the values are $1$ and $s>1$, and the mass $a$ of the larger value is at least $m$.
+
+We may now maximize over the larger set $m\le a\le1$, $1\le s\le\infty$. Put
+\[
+ u=1-a+as,\qquad N=\rho^2(1-a+as^2)+(1-\rho^2)u^2,\qquad
+ V=1-a+as^r .
+\]
+The quotient $N/V^{2/r}$ extends continuously to $s=\infty$ by homogeneity. When $a<1$ a maximum there is excluded by the zero-entry argument. At $a=1$ or $s=1$ the quotient is one. At any interior maximum the function
+\[
+ g(x)=\rho^2 x+(1-\rho^2)u-(N/V)x^{r-1}
+\]
+vanishes at $s$ by stationarity in $s$, and at $1$ by $(1-a)g(1)+as g(s)=0$. Consequently
+\[
+ \frac{\partial}{\partial a}\log(N/V^{2/r})=\frac{2}{N}\int_1^s g(x)\,dx<0
+\]
+by strict convexity. An interior maximum is impossible. Thus $a=m$ suffices, and this value can be realized on the original space.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For a positive diagonal input to \eqref{square} put $X_{ii}=\pi_i^{1/r}f_i$. Lemmas~\ref{commute} and \ref{atom} give the one-site formula. Apply Corollary~\ref{pq} at $p=2$ to conclude.
+\end{proof}
+
+\subsection{The exact two-point threshold}
+
+We give a short verification of the classical formula \eqref{exact} of Oleszkiewicz \cite{olesz}. It also identifies the nonconstant input that fixes the sharp time. For $m<1/2$ put $a=1-m$, $k=a/m$, and $s_0=k^{2/r}>1$. Write
+\[
+ H(s)=(a+ms^r)^{2/r}-(a+ms)^2-\rho^2 ma(s-1)^2 .
+\]
+At $\rho^2=(k^2-s_0)/(k(s_0-1))$, which equals \eqref{exact}, both $1$ and $s_0$ are double zeros. In fact $a+ms_0^r=k$, and at $s_0$ the first term and the subtracted quadratic have common value $s_0$ and common derivative $2a$.
+
+To see why two contacts suffice, differentiate once more than the degree of the quadratic. For $s>0$,
+\[
+ H'''(s)=2ma(r-1)(r-2)s^{r-3}
+ (a+ms^r)^{2/r-3}(a-ms^r).
+\]
+Thus $H''$ first decreases and then increases. Rolle's theorem gives a zero of $H'$ strictly between the two contacts, so $H''$ has two distinct zeros between them. It follows that $H''$ is positive at both contacts. There is no other zero of $H$ in $(0,\infty)$, since another zero would force at least three distinct zeros of $H''$. Hence $H\ge0$. A larger $\rho$ fails at $s_0$. At $m=1/2$ take the limit in the inequality and use $s\downarrow1$ in \eqref{threshold} for necessity.
+
+\subsection{One spectral condition for the whole hypercontractive region}
+
+The bound $R(q)$ tends to infinity with $q$. This is a cost of treating every $\rho$ simultaneously. At the hypercontractive threshold the explicit two-point formula \eqref{exact} gives a finite separation valid for all $q$.
+
+\begin{corollary}\label{allq}
+Suppose
+\begin{equation}\label{unif}
+ \frac bm\ \ge\ \big[(1-m)c(m)\big]^2 .
+\end{equation}
+For every $2<q<\infty$ and every tensor power, the weighted $2\to q$ norm equals one exactly when $\rho\le \rho_q(m)$. In that range \eqref{factor} holds for every completely positive $\Omega$. The same sitewise criterion applies to mixed products of channels satisfying \eqref{unif}.
+\end{corollary}
+\begin{proof}
+Necessity follows by restriction to diagonal inputs at a single site. Conversely, let $\rho\le\rho_q(m)$. By Lemmas~\ref{commute} and \ref{atom} and the two-point theorem, $L_{\calP}=1$ for the partition of Corollary~\ref{pq} at $p=2$. If $d=2$ there is a single group and Theorem~\ref{criterion} applies. Otherwise $m<1/2$. Use $u,x$ from \eqref{exact} and put
+\[
+ f(t)=\log\frac{\sinh(tx)}{tx},\qquad f(0)=0 .
+\]
+Since $C_q=2^{-u}(1+u)/(1-u)$, we have
+\begin{equation}\label{price}
+ \log\big(C_q \rho_q(m)^2(mb)^{-u/2}\big)
+ =-u\log(2\sqrt{mb})-\big[f(1+u)-f(1-u)\big].
+\end{equation}
+
+The derivative $f'$ is concave on $[0,2]$. Indeed,
+\[
+ f'''(t)=2x^3\frac{\cosh(tx)}{\sinh^3(tx)}-\frac{2}{t^3}\le0
+ \quad(t>0).
+\]
+For the sign, the logarithmic derivative of $(\sinh y/y)^3/\cosh y$ has the sign of $h(y)$, where
+\[
+ h(y)=y(3+2\sinh^2 y)-3\sinh y\cosh y,\qquad
+ h'(y)=4\sinh y\,(y\cosh y-\sinh y)\ge0 .
+\]
+Since $h(0)=0$, the ratio increases from one.
+
+By concavity the sum $f'(1+s)+f'(1-s)$ decreases for $0\le s\le1$. Averaging on $[0,u]$ gives
+\[
+ \frac{f(1+u)-f(1-u)}{u}
+ \ge f(2)-f(0)=\log\frac{\sinh(2x)}{2x}.
+\]
+Now $x/\sinh(2x)=m(1-m)c(m)$, so \eqref{unif} makes the right side of \eqref{price} nonpositive. Thus $C_q W_{\calP}^2\le1$ and Theorem~\ref{criterion} applies.
+\end{proof}
+
+For example, the state with weights $(1,2,10)/13$ satisfies \eqref{unif}. Its entire $2\to q$ hypercontractive region in every tensor power is given by \eqref{exact}. The uniform-in-time condition in Theorem~\ref{main} fails for every $q>2$ in this example, since $\log(q-1)\ge 2(q-2)/q$ gives $R(q)\ge e^4/4$.
+
+\subsection{A lowest eigenspace of arbitrary dimension}\label{higherblock}
+
+When $m$ has multiplicity $h\ge3$, the estimate on the first pair leaves other entries with multiplier $\rho m^{-\eta}$. Here a result of Fang \cite[Theorem~3.1 and Appendix~B]{fang} allows us to keep the entire lowest eigenspace. We explain the comparison since the reset term now receives contributions from every other eigenspace.
+
+\begin{corollary}\label{repeated}
+Suppose $\pi_1=\cdots=\pi_h=m$, $h\ge3$, and write $b_*=\pi_{h+1}$ if $h<d$, $b_*=+\infty$ otherwise. Theorem~\ref{main}, Corollary~\ref{pq} and Corollary~\ref{allq} remain true with $b_*$ in place of $b$. The one-site norm in Corollary~\ref{pq} is attained on a diagonal input in this case.
+\end{corollary}
+
+\begin{proof}
+We use the partition with first group $G=\{1,\ldots,h\}$ and all other groups singletons. The following consequence of \cite[Theorem~3.1]{fang} describes the needed scalar replacement. For an $h\times h$ array of blocks $Z$ and $1<r\le2$, set
+\[
+ \mathcal B_r(Z)=(\N{Z_{ij}}{r})_{ij},\qquad
+ n=\HS{\mathcal B_r(Z)},\qquad s=\max\{n,\tr \mathcal B_r(Z)\}.
+\]
+There is a unique nonnegative vector $x_r(Z)=(a,b_0,\ldots,b_0)$ with $a\ge b_0$, Euclidean norm $n$ and sum $s$. Fang's comparison gives $\N{x_r(Z)}{\ell_r}\le\N{Z}{r}$. For two arrays, write $B=\mathcal B_r(Z)$, $C=\mathcal B_v(W)$ and $x=x_r(Z)$, $y=x_v(W)$, where $r,v\le2$. Then
+\begin{equation}\label{fangpair}
+ \sum_{i,j} B_{ij} C_{ij}\le x\cdot y,\qquad
+ \tr B\le\sum_i x_i,\qquad \tr C\le\sum_i y_i .
+\end{equation}
+Indeed, for nonzero arrays let $\theta,\phi$ be the angles of $B,C$ with $I/\sqrt h$ in the Frobenius inner product. The left side of the first inequality is at most $\HS B\HS C\cos(\theta-\phi)$ by orthogonal projection. The corresponding angles for $x,y$ with the normalized constant vector are clipped above at $\arccos(1/\sqrt h)$, which decreases their absolute difference. Their orthogonal components are nonnegative multiples of the same vector. This proves \eqref{fangpair}.
+
+Take $X\ge0$, $\N{\Omega}{p\to q}=1$ and $Y=(T_{\sigma,\rho}^{p,q}\otimes\Omega)X$, with $1<p\le2\le q$ and $\eta=1/p-1/q>0$. Form the vector $z$ by taking $x_p(X_{GG})$ on $G$ and $\N{X_{ii}}{p}$ elsewhere, and put $A=\di(z)$. Then $\N{A}{p}^2\le B_p(X)$ in the notation of Section~\ref{sec:block}. Write $v=\sum_i\pi_i^{1-1/p}z_i$. By the triangle inequality and \eqref{fangpair},
+\[
+ \N{\sum_i\pi_i^{1-1/p}\Omega(X_{ii})}{q}\le v .
+\]
+For any $W$ on the first group with $\N{W}{q'}=1$, let $y=x_{q'}(W)$. Blockwise trace duality and \eqref{fangpair} yield
+\begin{align*}
+ |\tr W^*Y_{GG}|
+ &\le \rho m^{-\eta}\sum_{i\in G}z_i y_i
+       +(1-\rho)m^{1/q}v\sum_{i\in G}y_i\\
+ &\le \N{(T_{\sigma,\rho}^{p,q}A)_{GG}}{q}.
+\end{align*}
+For the last inequality use $\N{y}{\ell_{q'}}\le1$. The singleton bounds follow directly. If $L$ is the norm on diagonal inputs, we have proved $B_q(Y)\le L^2 B_p(X)$. The remaining blocks obey \eqref{rect} with $W_{\calP}\le\rho(mb_*)^{-\eta/2}$, interpreted as zero when $h=d$. Thus the proof of Theorem~\ref{criterion} gives the upper bound $\max\{L,\sqrt{C_q/C_p}\,W_{\calP}\}$.
+
+Now $L\ge\rho m^{-\eta}$ by testing $E_{11}$, proving the extension of Corollary~\ref{pq}. At $p=2$ the value of $L$ is given by Lemma~\ref{atom}, as in Theorem~\ref{main}. At the threshold the proof of Corollary~\ref{allq} applies verbatim to $b_*$ for $h<d$, and for $h=d$ there are no cross-group blocks.
+\end{proof}
+
+\section{The logarithmic Sobolev constant}\label{sec:clusters}
+
+The bound at the entropy endpoint improves if we use the attenuation of the channel before estimating the off-diagonal blocks. When the spectral separation is weak, we can instead interpolate from exponent three, following Dong et al.~\cite[Theorems~3.7 and~3.9]{dong}. The two estimates may be chosen independently at each site.
+
+Write $\widehat b=b$ if the multiplicity of $m$ is at most two, and $\widehat b=b_*$ as in Corollary~\ref{repeated} otherwise. Put $\kappa=2-\log2$ and define
+\begin{align*}
+ d_{\rm sp}(\sigma)&=\max\big\{c(m),\,\kappa-\tfrac12\log(m\widehat b)\big\},\\
+ d_3(m)&=-6\log\rho_3(m)
+       =3\log\!\left[2\cosh\left(\tfrac13\log\tfrac{1-m}{m}\right)\right],\\
+ d(\sigma)&=\min\{d_{\rm sp}(\sigma),d_3(m)\}.
+\end{align*}
+For $\widehat b=+\infty$ use $d_{\rm sp}(\sigma)=c(m)$.
+
+\begin{theorem}\label{clust}
+For arbitrary faithful states and every matrix $X$ of Hilbert--Schmidt norm one,
+\begin{equation}\label{sym}
+ \frac{D(X^*X\|\Sigma)+D(XX^*\|\Sigma)}{2}
+ \le\sum_i d(\sigma_i)\HS{X-P_iX}^2 .
+\end{equation}
+The conclusion of Theorem~\ref{LS} therefore holds whenever at each site
+\begin{equation}\label{better}
+ c(m)+\tfrac12\log(m\widehat b)\ \ge\ \kappa .
+\end{equation}
+In particular $\widehat b/m\ge e^4/4$ suffices.
+\end{theorem}
+
+\begin{proof}
+Fix a product of finitely many sites. We shall choose attenuations $\rho_i(q)$ for $q>2$ close to two so that
+\begin{equation}\label{tangent}
+ \rho_i(2)=1,\quad \rho_i'(2)=-d(\sigma_i)/4,\quad
+ \log\N{\bigotimes_i T_{\sigma_i,\rho_i(q)}^{2,q}}{2\to q}\le o(q-2).
+\end{equation}
+Only a first-order estimate is needed. This permits equality in \eqref{better}.
+
+\emph{Sites using exponent three.}
+Group together the sites with $d_3(m_i)<d_{\rm sp}(\sigma_i)$. On this group take $\rho_i(q)=\rho_3(m_i)^{\theta}$, where $\theta=3-6/q$. At exponent three, the one-site formula in Section~\ref{sec:single} and \eqref{exact} give contractivity. The integer tensorization theorem \cite[Theorem~3.7]{dong} gives the same on the group, as the channels preserve the diagonal algebra and scale each off-diagonal entry by a nonnegative number.
+
+For clarity, let $\Sigma_0$ be the state on this group. On the strip $0\le\Re z\le1$ interpolate
+\[
+ X\longmapsto\Sigma_0^{-z/12}
+  \left(\prod_i [P_i+\rho_3(m_i)^z(I-P_i)]X\right)
+  \Sigma_0^{-z/12}.
+\]
+On the left boundary the map is a Hilbert--Schmidt isometry. On the right, the phases on the commuting orthogonal projections give a Hilbert--Schmidt isometry on the input, and the outer imaginary powers are unitary on the output. Thus the $2\to3$ norm there is one. Schatten interpolation at $z=\theta$ gives a $2\to q$ contraction. Since $\theta'(2)=3/2$, the derivative of $\rho_i$ has the required value.
+
+\emph{Sites using the spectral estimate.}
+For each remaining site omit the index and take
+\[
+ \rho(q)=\rho_q(m)\exp\!\left[-\tfrac14(d_{\rm sp}(\sigma)-c(m))(q-2)\right].
+\]
+Formula \eqref{exact} gives $\rho_q(m)=1$ at two by continuity, with derivative $-x\coth(x)/2=-c(m)/4$, including the limit $x=0$. The norm restricted to the diagonal, or to the diagonal and the first pair, equals one since $\rho(q)\le\rho_q(m)$.
+
+If $\widehat b<\infty$, put
+\[
+ F(q)=\log\!\left[C_q\rho(q)^2(m\widehat b)^{-(1/2-1/q)}\right].
+\]
+By \eqref{estimate}, or by the upper bound in the proof of Corollary~\ref{repeated} when the first three eigenvalues coincide, adjoining this site to any nonzero completely positive map increases the log norm by at most $\tfrac12\max\{0,F(q)\}$. Now $F(2)=0$ and
+\[
+ F'(2)=\tfrac12\left[\kappa-d_{\rm sp}(\sigma)-\tfrac12\log(m\widehat b)\right]\le0 .
+\]
+Thus the positive part is $o(q-2)$. If $\widehat b=+\infty$ there are no cross-group blocks and the log norm stays unchanged. Starting with the group of exponent-three sites, or the scalar identity if that group is empty, gives \eqref{tangent}.
+
+\emph{Differentiation.}
+For invertible $X$ with $\HS X=1$, the output in \eqref{tangent} is
+\[
+ \Sigma^{1/(2q)-1/4}
+ \left(\prod_i [P_i+\rho_i(q)(I-P_i)]X\right)
+ \Sigma^{1/(2q)-1/4}.
+\]
+At two the derivative of $\log\N Xq$ for fixed $X$ is $\tr X^*X\log(X^*X)/4$. The two outer powers contribute $-\tr[(XX^*+X^*X)\log\Sigma]/8$ and the middle factors contribute $-\sum_i d(\sigma_i)\HS{X-P_iX}^2/4$. By \eqref{tangent} the right derivative of the log output norm is nonpositive. Since $X^*X$ and $XX^*$ have the same eigenvalues, this gives \eqref{sym}. Approximation removes invertibility.
+
+Under \eqref{better} we have $d(\sigma)\le c(m)$. Furthermore $c(m)+\log m\ge0$ by the one-site inequality \cite[Theorem~25]{bdr} on a projection onto a least atom, which gives $-\log m\le c(m)(1-m)$. Thus $\widehat b/m\ge e^4/4$ implies \eqref{better}.
+
+For sharpness take $\sqrt{\sigma_i}$ on all but a minimizing site. There choose a diagonal matrix with squared entries $1-m$ and $m\pi_j/(1-m)$ for $j>1$. The relative entropy is $(1-2m)\log((1-m)/m)$ and the squared distance to the projection is $(1-2m)^2$. If $m=1/2$, use squared entries $1/2\pm\epsilon$ and let $\epsilon\downarrow0$. This proves sharpness and also proves Theorem~\ref{LS}.
+\end{proof}
+
+The exponent-three estimate is the interpolation argument of \cite{dong} with the exact one-site threshold inserted. For arbitrary spectra it gives
+\[
+ 0\le d(\sigma)-c(m)\le d_3(m)-c(m)
+ =3\log\!\left[1+\left(\frac{m}{1-m}\right)^{2/3}\right]-2m c(m).
+\]
+The first inequality follows from the one-site test above. The upper bound tends to zero with $m$, even without spectral separation. In fact $d_3(m)\le(3\log2/2)c(m)$, with strict inequality for $m<1/2$. To see this write $x=\tfrac12\log((1-m)/m)$. Then
+\[
+ (x\coth x)'\ge\tanh(2x/3).
+\]
+This is equivalent for $u=2x/3>0$ to $\sinh(2u)+\sinh u\ge3u\cosh u$, which follows coefficientwise from $2^k+1\ge3k$ for positive odd $k$. Integrate from zero and use $\log2>2/3$.
+
+What the spectral estimate adds is exact equality on a class of nontracial states. For three close but distinct lowest eigenvalues near $1/d$ in large dimension, the left side of \eqref{better} can approach zero. The sharpness example in Lemma~\ref{pair} precludes reducing the off-diagonal cost uniformly by the same quadratic argument.
+
+\section*{Acknowledgment}
+Zirun Nie set the research objective and asked for close comparison with prior work and explicit verification of the arguments. Astra, an OpenAI Codex assistant, selected the question, developed the estimates and proofs, checked the references, drafted the manuscript and wrote the accompanying numerical checks. The checks illustrate finite-dimensional cases. The proofs in the text have not been formalized.
+
+\Needspace{14\baselineskip}
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{bdr}
+S. Beigi, N. Datta and C. Rouz\'e,
+\href{https://arxiv.org/abs/1804.10100v2}{Quantum reverse hypercontractivity and its application to strong converses},
+arXiv:1804.10100v2 (2020), Corollary~17 and Theorem~25.
+
+\bibitem{dong}
+Y. Dong, L. Gao, F. Ou, P. Yao and H. Zhou,
+\href{https://arxiv.org/abs/2606.17729v3}{Dimension-free approximate tensorization of quantum hypercontractivity for qudit depolarizing semigroups},
+arXiv:2606.17729v3 (2026), Section~1.4 and Appendix~E.
+
+\bibitem{fang}
+K. Fang, \href{https://arxiv.org/abs/2610.00187v2}{Entanglement cost of quantum depolarization}, arXiv:2610.00187v2 (2026), Theorem~3.1 and Appendices~A and~B.
+
+\bibitem{king}
+C. King,
+\href{https://arxiv.org/abs/quant-ph/0302069}{Inequalities for trace norms of $2\times2$ block matrices},
+\emph{Commun. Math. Phys.} 242 (2003), 531--545, Theorem~1.
+
+\bibitem{kingsemigroup}
+C. King,
+\href{https://arxiv.org/abs/1210.8412}{Hypercontractivity for semigroups of unital qubit channels},
+\emph{Commun. Math. Phys.} 328 (2014), 285--301.
+
+\bibitem{knr}
+C. King, M. Nathanson and M. B. Ruskai,
+\href{https://arxiv.org/abs/quant-ph/0409181}{Multiplicativity properties of entrywise positive maps},
+arXiv:quant-ph/0409181v2 (2004).
+
+\bibitem{iso}
+Z. Nie,
+\href{https://ghoulrabbit.github.io/isotropic-entanglement-cost/}{Entanglement cost of isotropic states and sharp qudit log-Sobolev inequalities},
+preprint, version 1.0 (12 December 2026).
+
+\bibitem{olesz}
+K. Oleszkiewicz, On a nonsymmetric version of the Khinchine--Kahane inequality, in \emph{Stochastic Inequalities and Applications}, Progress in Probability 56, Birkh\"auser (2003), 157--168.
+
+\bibitem{wolff}
+P. Wolff,
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/89623}{Hypercontractivity of simple random variables},
+\emph{Studia Math.} 180 (2007), 219--236.
+
+\end{thebibliography}
+\end{document}
