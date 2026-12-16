@@ -1,0 +1,39 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+Sharp/Basics.lean  SHA-256 a362fd6544726a99ead2b626402830ef1de1237442509b2af67d6dd6b0df16be
+Sharp/Boundary.lean  SHA-256 b3fd2e128cfb4069f4e96fb4f457df4127221aa654ee26e8f6076813efda45b5
+Sharp/Envelope.lean  SHA-256 790dbfb0b1c2770e6cdf237e6987e3ab20cd74826c9422c80c6ee9324b325756
+Sharp/Mixed.lean  SHA-256 35326a4b2cdad47ddfb47c6f332393ff3ba0f8497bf52552e725d3a9167ca24a
+Sharp/Corner.lean  SHA-256 97ba135bf79d9f1d8c95dd3ad9a6d939411a6b015b126f18aea5a21c4472273c
+Sharp.lean  SHA-256 f8837fdb1d431e0e8904824f26bd753e0f03e09526f4cc077dfe23bb5002f076
+
+Sharp.falling  [Classical.choice, Quot.sound, propext]
+Sharp.log_upper  [Classical.choice, Quot.sound, propext]
+Sharp.coef_nn  [Classical.choice, Quot.sound, propext]
+Sharp.mid_pos  [Classical.choice, Quot.sound, propext]
+Sharp.edge_nn  [Classical.choice, Quot.sound, propext]
+Sharp.base_at_one  [Classical.choice, Quot.sound, propext]
+Sharp.bound_for_log  [Classical.choice, Quot.sound, propext]
+Sharp.boundary_deriv  [Classical.choice, Quot.sound, propext]
+Sharp.boundary_nn  [Classical.choice, Quot.sound, propext]
+Sharp.mid_limit  [Classical.choice, Quot.sound, propext]
+Sharp.boundary_identity  [Classical.choice, Quot.sound, propext]
+Sharp.offset_deriv  [Classical.choice, Quot.sound, propext]
+Sharp.mid_deriv  [Classical.choice, Quot.sound, propext]
+Sharp.gap_slope  [Classical.choice, Quot.sound, propext]
+Sharp.mixed_large  [Classical.choice, Quot.sound, propext]
+Sharp.edge_le_mid_sq  [Classical.choice, Quot.sound, propext]
+Sharp.envelope  [Classical.choice, Quot.sound, propext]
+Sharp.factor_pos  [Classical.choice, Quot.sound, propext]
+Sharp.parabola  [Classical.choice, Quot.sound, propext]
+Sharp.product_le  [Classical.choice, Quot.sound, propext]
+Sharp.mixed  [Classical.choice, Quot.sound, propext]
+Sharp.factor_form  [Classical.choice, Quot.sound, propext]
+Sharp.same_product  [Classical.choice, Quot.sound, propext]
+Sharp.same_target  [Classical.choice, Quot.sound, propext]
+Sharp.mixed_corner  [Classical.choice, Quot.sound, propext]
+
+5 proof modules, one aggregate import, 25 theorems.
+Exit status 0.

@@ -1,0 +1,17 @@
+Taylor derivative: 120 passed
+anchor norm: 840 passed
+binary equality: 82 passed
+block interpolation remainder: 346 passed
+corner reduction: 346 passed
+finite exponent Taylor bound: 720 passed
+logarithmic envelope on a grid: 83 passed
+measurement concavity: 410 passed
+path derivative: 120 passed
+pointwise mixed corner: 2905 passed
+residual mass: 346 passed
+short cases and endpoints: 64 passed
+signed anchor residual: 840 passed
+tensor lower witness: 70 passed
+tensor product with complex input: 210 passed
+touching at two: 120 passed
+weighted measurement bound: 410 passed

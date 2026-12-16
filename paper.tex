@@ -29,27 +29,382 @@
 \newcommand{\dlt}{\Delta}
 \newcommand{\di}{\operatorname{diag}}
 \newcommand{\marg}{\operatorname{Tr}_{i}}
-\hypersetup{pdftitle={Sharp tensorization for quantum depolarization with a separated lower spectrum},pdfauthor={Zirun Nie}}
+\hypersetup{pdftitle={Sharp logarithmic Sobolev constants for generalized quantum depolarization},pdfauthor={Zirun Nie}}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp tensorization for quantum depolarization\\with a separated lower spectrum\par}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp logarithmic Sobolev constants for\\generalized quantum depolarization\par}
 \vspace{5pt}{\large Zirun Nie\par}
 Qiuzhen College, Tsinghua University\par
-15 December 2026 \quad Version 1.0
+17 December 2026 \quad Version 2.0
 \end{center}
 
 \noindent\textbf{Abstract.}
-Let $m$ and $b$ be the smallest and third smallest eigenvalues of a faithful state, counted with multiplicity.
-For every real $q>2$ with $b/m\ge(q-1)^{2q/(q-2)}/4$, we compute the entire weighted $2\to q$ norm of the generalized depolarizing semigroup tensored with an arbitrary completely positive map. The norm factors, and the depolarizing factor is the classical norm on a two-point space of masses $m$ and $1-m$. A separate condition suffices at the hypercontractive threshold. In particular, $b/m\ge [(1-m)c(m)]^2$, where $c(m)=\log((1-m)/m)/(1-2m)$, gives the exact region from exponent two to every higher exponent. The sharp $2$-log-Sobolev constant tensorizes when $b/m\ge e^4/4$. Our proof keeps a pair of spectral coordinates together and estimates the remaining off-diagonal blocks by a sharp quadratic inequality for Schatten norms. When the least eigenvalue has multiplicity at least three, a block comparison of Fang lets us use the next distinct eigenvalue in both separation conditions. At the entropy endpoint we also give a weaker sufficient condition and a quantitative bound for arbitrary spectra.
+The sharp order-two logarithmic Sobolev constant of a product of generalized quantum depolarizing semigroups is the least of the individual constants. The stationary states may be arbitrary faithful states, with different dimensions and different reset rates. A local entropy inequality proves the result even when one factor is an arbitrary KMS-symmetric quantum Markov semigroup. The key estimate compares the entropy lost in resolving a matrix into blocks with the best two-point inequality at the smallest eigenvalue. We keep the two spectral weights of each block separate through a trace expansion. The error for unequal weights fits inside the deficit of the two-point inequality. At finite exponents we also compute the full weighted $2\to q$ norm under a separation condition on the lower spectrum.
 
-\section{The two smallest eigenvalues}
+\section{Independent resets in arbitrary dimensions}\label{intro}
+
+A reset replaces a local observable by its mean in a fixed state. Suppose the state has three nearly equal low weights, say $\varepsilon,1.01\varepsilon,1.02\varepsilon$, and a fourth weight $1-3.03\varepsilon$, with $0<\varepsilon<1/5$. On one copy, a diagonal observable singling out the first coordinate gives the sharp logarithmic Sobolev constant. On several copies the observable can mix all three small coordinates and correlate them with the other systems. A comparison that keeps two of those coordinates together still pays almost the full cost on the third. We show that the same single-coordinate test is optimal on every tensor power.
+
+Use ordinary traces, natural logarithms and the unnormalized Schatten norms $\N{X}{q}=(\tr |X|^q)^{1/q}$. All spaces are finite dimensional. On a site with faithful density matrix $\sigma$ the time-$t$ map at rate $\gamma>0$ is
+\[
+ \Delta_{\sigma,\rho}(A)=\rho A+(1-\rho)\tr(\sigma A)I,\qquad
+ \rho=e^{-\gamma t}.
+\]
+In the coordinates $X=\sigma^{1/4} A\sigma^{1/4}$, the map at $\rho=0$ is the orthogonal projection onto $\sqrt\sigma$ in Hilbert--Schmidt space. For a product $\Sigma=\bigotimes_{i=1}^n\sigma_i$ with local dimensions at least two, the corresponding projections are
+\[
+ P_i X=\sqrt{\sigma_i}\otimes\tr_i\big[(\sqrt{\sigma_i}\otimes I)X\big].
+\]
+Here $\tr_i$ traces out site $i$ and the tensor factors are returned to their original positions. Write $m_i=\lambda_{\min}(\sigma_i)$ and put
+\[
+ c(m)=\frac{\log((1-m)/m)}{1-2m}\quad(0<m<1/2),\qquad c(1/2)=2 .
+\]
+For a density matrix $\omega$ use $D(\omega\|\Sigma)=\tr[\omega(\log\omega-\log\Sigma)]$, with $0\log 0=0$.
+
+\begin{theorem}\label{LS}
+Every matrix $X$ of Hilbert--Schmidt norm one satisfies
+\begin{equation}\label{sharp}
+ \frac{D(XX^*\|\Sigma)+D(X^*X\|\Sigma)}2
+ \ \le\ \sum_{i=1}^n c(m_i)\HS{X-P_iX}^2 .
+\end{equation}
+In particular the largest $\alpha$ such that
+\[
+ \alpha D(X^2\|\Sigma)\le\sum_i\gamma_i\HS{X-P_iX}^2
+ \qquad (X\ge0,\ \HS X=1)
+\]
+is $\min_i\gamma_i/c(m_i)$.
+\end{theorem}
+
+The change of variables $X=\Sigma^{1/4} A\Sigma^{1/4}/\N{\Sigma^{1/4} A\Sigma^{1/4}}{2}$ gives the usual order-two inequality for nonzero positive observables $A$. For identical sites and unit rates this answers the question in \cite{zoo}. In the four-level example the constant is $(1-2\varepsilon)/\log((1-\varepsilon)/\varepsilon)$, regardless of the number of copies.
+
+\subsection{The obstruction and the local estimate}
+
+Let $X=(X_{ij})$ resolve one site, in the eigenbasis of its state. Write $p_i$ for the eigenvalues, $m=\min_i p_i$ and $b_{ij}=\HS{X_{ij}}$. If $\HS X=1$, the numbers $b_{ij}^2$ form a probability distribution. For $\HS U=1$, let $S(U)$ be the entropy of its squared singular values,
+\[
+ S(U)=-\tr\big[U^*U\log(U^*U)\big].
+\]
+Define the entropy loss and the weighted local contribution by
+\begin{align}
+ \ell(X)&=S(X)-\sum_{ij}b_{ij}^2 S(X_{ij}/b_{ij}),\label{ell}\\
+ E_p(X)&=-\ell(X)-\sum_{ij}b_{ij}^2\log\sqrt{p_i p_j} .\label{localE}
+\end{align}
+Terms in \eqref{ell} and \eqref{localE} with $b_{ij}=0$ are set to zero. The loss $\ell$ is nonnegative. Indeed, splitting $X$ into block rows decomposes $X^*X$ into a mixture of the normalized row densities. Within each row use the density on the other side to split into blocks. Entropy concavity applies at both steps, since the two densities of every rectangular matrix have the same nonzero spectrum.
+
+\begin{theorem}[Weighted block inequality]\label{local}
+Let $p=(p_1,\ldots,p_d)$ be a strictly positive probability vector with $d\ge2$. For every complex matrix $X$ of Hilbert--Schmidt norm one, divided into $d$ block rows and $d$ block columns of arbitrary positive sizes, put $t=\sum_i\sqrt{p_i}\,b_{ii}$. Then
+\begin{equation}\label{localbound}
+ E_p(X)\le c(m)(1-t^2).
+\end{equation}
+The coefficient is optimal even for scalar diagonal blocks.
+\end{theorem}
+
+In the tracial case the weight term in \eqref{localE} is just $\log d$. In general it distinguishes a block between two rare outcomes from one between a rare and a frequent outcome. Replacing both weights by $m$ can lose information even at equilibrium. On $X=\di(\sqrt{p_i})$ the resulting left side would be $\log(1/m)+\sum_i p_i\log p_i$, strictly positive for nonuniform $p$, whereas $t=1$.
+
+Our proof compares $X$ with a two-level scalar input having the same $t$. A trace expansion at a Schatten exponent near two gives a separate error for each ordered pair of weights. After integration its maximum occurs at a corner of a square. At the two unequal corners the error can be positive. The point of retaining the scalar input is that its own logarithmic Sobolev inequality has a deficit. We bound the error by this very deficit, including at the second equality point of the scalar inequality.
+
+\subsection{Previous results and scope}
+
+Beigi, Datta and Rouz\'e \cite[Theorem~25]{bdr} computed the one-site constant for any state and treated products of qubit resets. Dong, Gao, Ou, Yao and Zhou \cite[Theorems~1.1--1.4 and Section~1.4]{dong} obtained a dimension-independent factor $2/(3\log 2)$ for a wider class of reversible semigroups with positive off-diagonal scaling. They asked for the optimal constants and hypercontractive parameters beyond qubits. Theorem~\ref{LS} settles the order-two logarithmic Sobolev question for the entire family of generalized depolarizing semigroups. The more general class in \cite{dong} and the full range of finite exponents are separate questions.
+
+For the tracial reset the sharp constant appears in \cite{iso} and \cite[Appendix~A]{fang}. Fang proves a stronger nonlinear tracial inequality and a full norm comparison with a linear auxiliary map \cite[Proposition~B.1]{fang}. We use the trace expansion and interpolation method of \cite[Section~3]{fang}. The new ingredients are an estimate that retains the two weights through interpolation, a choice of block path that recovers \eqref{localE} exactly, and the comparison of the mixed corner with the binary deficit.
+
+Section~\ref{chain} deduces tensorization from the local estimate. Sections~\ref{sec:split}--\ref{sec:finish} prove that estimate. Starting in Section~\ref{sec:norms} we return to finite exponents. These results retain the spectral conditions of the first version. The condition on the third smallest eigenvalue in the logarithmic Sobolev theorem of that version is removed here.
+
+\section{Resolving one site at a time}\label{chain}
+
+For any faithful state $\tau$ and any square matrix $X$ with $\HS X=1$, abbreviate the left side of \eqref{sharp} for that state to $D_\tau(X)$. Thus
+\[
+ D_\tau(X)=-S(X)-\tfrac12\tr\big[(XX^*+X^*X)\log\tau\big] .
+\]
+Let $\sigma=\di(p_i)$ and partition $X$ according to the first factor of $\sigma\otimes\tau$. Each block now acts on the second system. The logarithm of the product splits as a sum. Expanding the traces gives the exact chain rule
+\begin{equation}\label{chainrule}
+ D_{\sigma\otimes\tau}(X)=E_p(X)+\sum_{ij}b_{ij}^2D_\tau(X_{ij}/b_{ij}).
+\end{equation}
+The first projection satisfies
+\begin{equation}\label{proj}
+ \HS{P_1X}=\HS{\sum_i\sqrt{p_i}\,X_{ii}}\le t .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{LS} from Theorem~\ref{local}]
+Use \eqref{localbound} and \eqref{proj} on the first term of \eqref{chainrule}. This gives a bound $c(m)\HS{X-P_1X}^2$. Apply induction to each normalized block in the second term. For every remaining site $k$, $P_k$ acts block by block, so its squared distances add up to $\HS{X-P_kX}^2$. The induction starts with a one-dimensional auxiliary system, where $D_\tau$ vanishes. Retaining arbitrary matrices in \eqref{sharp} is essential here since even the blocks of a positive input can fail to be self-adjoint.
+
+For sharpness take $\sqrt{\sigma_j}$ at all sites except one, say $i$. At that site write $p_1=m=m_i$ and use a positive diagonal matrix with squared entries
+\[
+ 1-m,\qquad \frac{m p_j}{1-m}\quad (2\le j\le d).
+\]
+Its relative entropy is $(1-2m)\log((1-m)/m)$ and its squared distance to the projection is $(1-2m)^2$. The same example gives equality in \eqref{localbound}. When $m=1/2$, take squared entries $1/2\pm\varepsilon$. The entropy is $2\varepsilon^2+O(\varepsilon^4)$ and the squared distance is $\varepsilon^2+O(\varepsilon^4)$. Testing a minimizing site proves the formula for the rates.
+\end{proof}
+
+The partner in \eqref{chainrule} may have dynamics quite different from a reset. Here is a useful consequence. For a quantum Markov semigroup $\Phi_s$ with faithful invariant state $\tau$, put $J(A)=\tau^{1/4} A\tau^{1/4}$. We use KMS symmetry to mean self-adjointness of $T_s=J\Phi_s J^{-1}$ on Hilbert--Schmidt space. Write $T_s=e^{-s\mathcal L}$ and $\mathcal E(Y)=\tr[Y^*\mathcal L(Y)]$. The semigroup is completely positive in these coordinates and fixes $\sqrt\tau$.
+
+\begin{corollary}\label{partner}
+Suppose the partner obeys $\alpha D_\tau(Y)\le\mathcal E(Y)$ for positive $Y$ with $\HS Y=1$, with optimal $\alpha>0$. On adjoining an independent reset of rate $\gamma$ and smallest stationary weight $m$, the optimal order-two constant becomes $\min\{\alpha,\gamma/c(m)\}$.
+\end{corollary}
+
+\begin{proof}
+We first extend the partner inequality to general matrices. Put $U=|Y^*|$ and $V=|Y|$. By polar decomposition the two matrices
+\[
+ C_\pm=\begin{pmatrix} U&\pm Y\\ \pm Y^*& V\end{pmatrix}
+\]
+are positive. Hence $\tr[C_-(\id_2\otimes T_s)(C_+)]\ge0$ for $s\ge0$, with equality at zero. Differentiation at zero gives
+\[
+ 2\mathcal E(Y)\ge\mathcal E(U)+\mathcal E(V).
+\]
+Since $D_\tau(Y)=\tfrac12(D_\tau(U)+D_\tau(V))$, the extension follows. Apply this extended inequality in \eqref{chainrule} and sum the partner energies over the blocks. Equations \eqref{localbound} and \eqref{proj} give the other term just as before. Testing one factor at a time with the stationary square root on its partner gives optimality.
+\end{proof}
+
+\section{A trace expansion with separate block weights}\label{sec:split}
+
+For a rectangular matrix $W$ write $\mathcal D(W)=
+\left(\begin{smallmatrix}0&W\\ W^*&0\end{smallmatrix}\right)$.
+We will use a comparison with a block diagonal matrix $A$. Even when its diagonal blocks have different sizes, they are paired by the common index $i$. The next estimate only needs their norms.
+
+\begin{proposition}\label{trace}
+Let $2<r\le4$, let $Z=A+R$, and suppose that $A$ is block diagonal with $\N{A_{ii}}r=\alpha_i>0$. Set
+\[
+ h_{ij}=\N{R_{ij}}r,\qquad H^2=\sum_{ij}h_{ij}^2.
+\]
+For $0<u\le1$ choose $a=a(u)>0$ measurably and put
+\begin{align}
+ D_{ij}&=(1-u)\alpha_i+u\alpha_j,\notag\\
+ \Lambda_{ij}^2&=(1+a)(D_{ij}^2+u^2H^2/a).\label{lambda}
+\end{align}
+For any such choice with a finite integral,
+\begin{align}
+ \tr |Z|^r
+ &\le \tr|A|^r+r\Re\tr\big[|A|^{r-2}A^*R\big]\notag\\
+ &\quad +r(r-1)\int_0^1(1-u)
+ \sum_{ij}h_{ij}^2\,\frac{\Lambda_{ij}^{r-2}+\Lambda_{ji}^{r-2}}2\,du .
+ \label{taylor}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Write $B=\mathcal D(A)$, $C=\mathcal D(Z)$ and $T=C-B$. The operator
+\[
+ K Y=(1-u) B Y+u Y C
+\]
+is self-adjoint on Hilbert--Schmidt space. For $f(x)=|x|^r$ the trace remainder equals
+\begin{equation}\label{identity}
+ \tr[f(C)-f(B)-f'(B)T]
+ = r(r-1)\int_0^1(1-u)\,\HS{|K|^{(r-2)/2}T}^2\,du .
+\end{equation}
+Indeed, choose eigenvectors $e_i$ of $B$ and $f_j$ of $C$ with eigenvalues $\beta_i,\chi_j$. The $e_i f_j^*$ diagonalize $K$. In this basis the entry of $T$ is $(\chi_j-\beta_i)\langle e_i,f_j\rangle$. Multiply the ordinary Taylor formula between $\beta_i$ and $\chi_j$ by $|\langle e_i,f_j\rangle|^2$ and sum. This is the trace expansion used in \cite[Section~3]{fang}.
+
+\emph{A boundary estimate.}
+In the dilation there are $2d$ groups. For each group $k$ write $i(k)$ for its original index, and $\bar k$ for the group on the opposite side with that same index. In subscripts on $D$ and $\Lambda$ we suppress $i(\cdot)$. Put $1/v=1/2-1/r$ and $q_{kl}=\N{Y_{kl}}v$. We claim
+\begin{equation}\label{boundary}
+ \HS{K Y}^2\le\sum_{kl}\Lambda_{kl}^2 q_{kl}^2 .
+\end{equation}
+First replace $C$ by $B$, obtaining $K_0$. By Schatten H\"older, the Hilbert--Schmidt norm of block $(k,l)$ of $K_0Y$ is at most
+\[
+ (1-u)\alpha_{i(k)} q_{\bar k l}+u\alpha_{i(l)} q_{k\bar l}.
+\]
+The square of this expression is bounded by
+\[
+ D_{kl}\big((1-u)\alpha_{i(k)} q_{\bar k l}^2+
+                 u\alpha_{i(l)}q_{k\bar l}^2\big).
+\]
+Changing the paired index in each sum leaves its weight unchanged. Thus $\HS{K_0Y}^2\le\sum_{kl}D_{kl}^2q_{kl}^2$.
+
+For the residual term the array of block $r$-norms of $T$ is precisely the symmetric dilation of $(h_{ij})$. Its operator norm is the largest singular value of $(h_{ij})$, hence at most $H$. Blockwise H\"older followed by the ordinary matrix product estimate gives
+\[
+ \HS{YT}\le\N{(q_{kl})\mathcal D((h_{ij}))}{2}
+        \le H\Big(\sum_{kl}q_{kl}^2\Big)^{1/2}.
+\]
+This use of the operator norm avoids a factor $\sqrt2$. Apply
+$(x+y)^2\le(1+a)(x^2+y^2/a)$ to $\HS{K_0Y}+u\HS{YT}$ to obtain \eqref{boundary}.
+
+\emph{Interpolation.}
+Let $\theta=(r-2)/2$ and $d_{kl}=\N{T_{kl}}r$. For a nonzero block write $T_{kl}=d_{kl}U_{kl}V_{kl}$, where $U_{kl}V_{kl}$ is its normalized polar decomposition and $\N{V_{kl}}r=1$. On the strip $0\le\Re z\le1$ use
+\[
+ Y_{kl}(z)=\Lambda_{kl}^{\theta-z}d_{kl}U_{kl}V_{kl}^{\,r/2-z}.
+\]
+Set zero blocks to zero and take complex powers on supports, with value zero on kernels. Then $Y(\theta)=T$. On $\Re z=0$, the squared Hilbert--Schmidt norm of $|K|^zY(z)$ is at most $\sum_{kl}\Lambda_{kl}^{2\theta}d_{kl}^2$. On $\Re z=1$ use $\HS{|K|^zY(z)}=\HS{KY(z)}$, \eqref{boundary}, and $(r/2-1)v=r$ to obtain exactly the same upper bound. All functions are bounded on the strip in finite dimensions. The three-lines theorem, applied after pairing with a unit vector, gives
+\[
+ \HS{|K|^\theta T}^2\le\sum_{kl}\Lambda_{kl}^{r-2}d_{kl}^2 .
+\]
+At $r=4$ this is just \eqref{boundary}. Divide \eqref{identity} by two. Each undilated block of $R$ occurs in both orientations, giving the average in \eqref{taylor}.
+\end{proof}
+
+\section{The exact scalar deficit}\label{sec:bin}
+
+Write $L=(1-m)/m\ge1$ and use continuous values at $L=1$. Define, for $s\ge1$,
+\begin{align}
+ F_L(s)&=s^2\log s^2-(s^2+L)\log\frac{s^2+L}{1+L},\notag\\
+ k_L(s)&=\frac{L\log L}{L-1}
+       -\log\frac{(1+L)s^2}{s^2+L}-\frac{2L}{s^2+L}.\label{kernel}
+\end{align}
+
+\begin{lemma}\label{binary}
+For $x>1$,
+\begin{equation}\label{deficit}
+ \mathcal B_L(x):=\frac{L\log L}{L-1}-\frac{F_L(x)}{(x-1)^2}
+       =\int_0^1 2(1-u)k_L(1+u(x-1))\,du\ \ge0 .
+\end{equation}
+In particular $-\log m\le (1-m)c(m)$.
+\end{lemma}
+
+\begin{proof}
+Let $G(x)=(L\log L/(L-1))(x-1)^2-F_L(x)$. We have $G(1)=G'(1)=0$, $G''(x)=2k_L(x)$ and
+\[
+ G'''(x)=-\frac{4L(L-x^2)}{x(x^2+L)^2}.
+\]
+Taylor's formula gives the identity. When $L=1$, $G''$ increases from zero. For $L>1$, substitution gives $G(L)=G'(L)=0$. Also $G''(1)>0$ since $\log L>2(L-1)/(1+L)$, as follows by differentiation. The function $G''$ strictly decreases up to $x=\sqrt L$ and then strictly increases. By Rolle's theorem $G'$ has a zero in $(1,L)$ besides its zeros at $1,L$. Consequently $G''$ has exactly two zeros, one between each successive pair of these three zeros of $G'$. Thus $G$ first increases, then decreases to zero at $L$, then increases. This proves \eqref{deficit}. Letting $x$ tend to infinity gives the final assertion since $L\log L/(L-1)=(1-m)c(m)$.
+\end{proof}
+
+The function $k_L$ can be negative even though its average in \eqref{deficit} is nonnegative. This distinction will matter at the corners corresponding to equal weights.
+
+For $w_1,w_2,s\ge1$ and $0\le u\le1$ put
+\begin{align}
+ d_{12}&=(1-u)w_1+uw_2,\qquad d_{21}=(1-u)w_2+uw_1,\notag\\
+ \psi(w_1,w_2;s,u)
+ &=\frac12\log\frac{(d_{12}^2+s-1)(d_{21}^2+s-1)}
+                            {s^2 w_1^2 w_2^2}.\label{psi}
+\end{align}
+
+\begin{lemma}[Mixed weights]\label{mixed}
+For every $w>1$, $s\ge1$ and $0\le u\le1$,
+\begin{equation}\label{point}
+ \psi(1,w;s,u)\le k_{w^2}(s).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use $z=1/w$, $v=w/s$, so $0<z<1$ and $zv\le1$. Put
+\[
+ B(z)=\frac{(1-z)(1+3z)}4,\quad M=z+B(z)v,\quad
+ E=z^2+z(1-z^2)v .
+\]
+With $T=4u(1-u)$, direct multiplication gives
+\[
+ \exp(2\psi)=(1-T)E+TM^2-\frac{(1-z)^4v^2}{16}T(1-T).
+\]
+Indeed the two normalized factors are $z+v[(z+(1-z)u)^2-z^2]$ and its value at $1-u$. It suffices to bound $M$ and $\sqrt E$ separately.
+
+Since $-\log z\ge2(1-z)/(1+z)$, the right side of \eqref{point} is
+\begin{align*}
+ \log\frac{1+v^2}{1+z^2}-\frac{2z^2\log z}{1-z^2}-\frac{2v^2}{1+v^2}
+ &\ge \log(1+v^2)-\frac{2v^2}{1+v^2}+b(z),\\
+ b(z)&=\frac{4z^2}{(1+z)^2}-\log(1+z^2).
+\end{align*}
+The lower bound decreases in $v$ up to $v=1$, whereas both $M$ and $E$ increase. Thus it suffices to treat $1\le v\le1/z$. In this range
+\[
+ M^2-E=\frac{v(1-z)^2}{16}\big[(1+3z)^2v-8z\big]\ge0 ,
+\]
+because $(1+3z)^2-8z=(1-z)^2+8z^2$.
+
+Let $g(z,v)$ be the lower bound minus $\log M$. At fixed $v$ its derivative in $z$ is nonpositive, by the two identities below.
+\begin{align*}
+ \frac{1+B'(z)v}{z+B(z)v}-\frac{2(1-z)}{(1+z)^2}
+   &=\frac{(1+3z^2)(1-zv)}{(1+z)^2(z+B(z)v)},\\
+ \frac{2(1-z)}{(1+z)^2}-b'(z)
+   &=\frac{2(1-z)^3}{(1+z)^3(1+z^2)} .
+\end{align*}
+Increase $z$ to $1/v$. On the resulting boundary
+\[
+ g(z,1/z)=\log4-\log z-2\log(1+z)+\frac{4z^2}{(1+z)^2}-\frac2{1+z^2}.
+\]
+Its derivative is
+\[
+ -\frac{(1-z)^2(1+7z+10z^2+14z^3+5z^4+3z^5)}
+           {z(1+z)^3(1+z^2)^2}.
+\]
+The boundary value is zero at $z=1$, so $g$ is nonnegative throughout the required region.
+\end{proof}
+
+\begin{corollary}\label{corners}
+For $1\le w_i,w_j\le\sqrt L$ and $x>1$,
+\begin{equation}\label{integral}
+ \int_0^1 2(1-u)\psi(w_i,w_j;1+u(x-1),u)\,du\le\mathcal B_L(x).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For fixed $s,u$, the function $\psi$ is convex in $(\log w_i,\log w_j)$. Each numerator factor is a sum of monomials with nonnegative coefficients, so its logarithm is a log-sum-exp, and the denominator contributes an affine function. The integral is convex in the same variables. At a corner with $w_i=w_j=w$, the integrand before weighting is $\log((w^2+s-1)/(s w^2))\le0$. Use Lemma~\ref{binary} there. At either remaining corner integrate \eqref{point} with $w=\sqrt L$ and use the identity in \eqref{deficit}. This also treats $L=1$ by the equal-corner case.
+\end{proof}
+
+\section{From the trace expansion to entropy}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{local}]
+Write $t=\sum_i\sqrt{p_i} b_{ii}$. By Cauchy--Schwarz, $0\le t\le1$. If $t\le\sqrt m$, nonnegativity of $\ell$ gives $E_p(X)\le-\log m\le c(m)(1-t^2)$ by Lemma~\ref{binary}. If $t=1$, all off-diagonal blocks vanish and $b_{ii}=\sqrt{p_i}$. The singular values are then a disjoint union over diagonal blocks, giving $\ell(X)=-\sum_i p_i\log p_i$ and $E_p(X)=0$.
+
+\emph{Matching the scalar input.}
+Suppose $\sqrt m<t<1$. Choose
+\[
+ h=\sqrt{\frac{1-t^2}{m(1-m)}},\qquad b=t-mh>0,\qquad x=1+h/b .
+\]
+The two scalar values $b+h$ and $b$ with masses $m,1-m$ have mean $t$ and second moment one. Set
+\[
+ e_{ij}=b_{ij}-b\sqrt{p_i}\,\mathbf1_{\{i=j\}},\qquad
+ \sum_{ij}e_{ij}^2=1-2bt+b^2=mh^2 .
+\]
+Thus the distance from the block norm array to the diagonal array $b\,\di(\sqrt{p_i})$ exactly matches the scalar residual.
+
+\emph{A path preserving block directions.}
+Write $X_{ij}=b_{ij}U_{ij}V_{ij}$ in normalized polar form. For a zero block choose any matrix $U_{ij}V_{ij}$ of Hilbert--Schmidt norm one in polar form. Put $W_{ij}(r)=U_{ij}V_{ij}^{2/r}$, so that $\N{W_{ij}(r)}r=1$. Use
+\begin{align*}
+ Z_{ij}(r)&=b_{ij}(p_i p_j)^{(2-r)/(4r)}W_{ij}(r),\\
+ A_{ii}(r)&=b\,p_i^{1/r}W_{ii}(r),\qquad A_{ij}(r)=0\quad(i\ne j).
+\end{align*}
+In particular $Z(2)=X$. Differentiating the trace gives
+\begin{equation}\label{pathderiv}
+ 2\left.\frac{d}{dr}\tr |Z(r)|^r\right|_{r=2}=E_p(X).
+\end{equation}
+To see this, the exponent contributes $-S(X)$ after doubling. Twice the path contribution is $4\Re\tr X^*Z'(2)$. In each block the derivative of the normalized direction contributes $b_{ij}^2S(X_{ij}/b_{ij})$ to this last expression, and the prefactor contributes $-b_{ij}^2\log\sqrt{p_i p_j}$. This also holds for singular inputs. On the dilation the scalar function $(r,y)\mapsto |y|^r$ is continuously differentiable near $r=2$, including at $y=0$. The trace derivative in the matrix variable follows, for example, by uniformly approximating its scalar derivative by polynomials on a compact interval and integrating. The block paths use fixed supports.
+
+Let $R=Z-A$ and set
+\[
+ H_r^2=\sum_{ij}e_{ij}^2(p_i p_j)^{(2-r)/(2r)} .
+\]
+Here $H_r$ is exactly $H$ in Proposition~\ref{trace} and $H_2^2=mh^2$. The first two terms of \eqref{taylor} are $b^r+r b^{r-1}(t-b)$ since
+\[
+ \tr\big[|A|^{r-2}A^*R\big]=b^{r-1}\sum_i\sqrt{p_i}(b_{ii}-b\sqrt{p_i}).
+\]
+These are also the first two terms of the scalar expansion
+\begin{align}
+ F(r)&=(1-m)b^r+m(b+h)^r\notag\\
+ &=b^r+r b^{r-1}(t-b)
+       +r(r-1)mh^2\int_0^1(1-u)(b+uh)^{r-2}\,du .\label{scalarpath}
+\end{align}
+
+\emph{Comparing the remainders.}
+In \eqref{lambda} choose $a=uh/b$, so that $s=1+a=1+u(x-1)$. The expression $u^2H_r^2/a$ extends continuously to zero. With $w_i=\sqrt{p_i/m}$, write $d_{ij}=(1-u)w_i+uw_j$. We get
+\begin{equation}\label{limit}
+ \Lambda_{ij}(2)^2=s b^2m(d_{ij}^2+s-1).
+\end{equation}
+Subtract \eqref{scalarpath} from \eqref{taylor} and write $mh^2=\sum e_{ij}^2$ in the scalar integral. The factor multiplying $e_{ij}^2$ inside the difference of the two integrals, apart from $r(r-1)(1-u)$, is
+\[
+ (p_i p_j)^{(2-r)/(2r)}
+     \frac{\Lambda_{ij}(r)^{r-2}+\Lambda_{ji}(r)^{r-2}}2
+       -(b+uh)^{r-2}.
+\]
+It vanishes at $r=2$. Twice its derivative there equals
+\[
+ \log\frac{\Lambda_{ij}(2)\Lambda_{ji}(2)}{\sqrt{p_i p_j}\,(b+uh)^2}
+   =\psi(w_i,w_j;s,u)
+\]
+by \eqref{limit}. The factors $\Lambda_{ij}$ stay uniformly positive and continuous up to $u=0$ for $r$ near two. The difference quotients therefore converge uniformly. Both traces have value one at two and the upper bound agrees there. Taking right derivatives gives
+\begin{align*}
+ E_p(X)-2F'(2)
+ &\le\sum_{ij}e_{ij}^2\int_0^1 2(1-u)\psi(w_i,w_j;s,u)\,du\\
+ &\le mh^2\mathcal B_L(x).
+\end{align*}
+In the last line we used $m\le p_i\le1-m$ and Corollary~\ref{corners}. Finally $b^2(x^2+L)=1+L$, so
+\[
+ 2F'(2)=mb^2F_L(x),\qquad
+ mh^2\mathcal B_L(x)=c(m)(1-t^2)-mb^2F_L(x).
+\]
+Adding these two quantities proves \eqref{localbound}.
+\end{proof}
+
+The comparison uses the entire scalar deficit only after integrating. Estimating the logarithmic error by its pointwise maximum over the four corners would ignore the negative portion of $k_L$ and lose equality at $x=L$.
+
+\section{Finite exponents and the two lowest eigenvalues}\label{sec:norms}
+
+We now ask for the full norm at a prescribed exponent $q>2$ and attenuation $0\le\rho\le1$. King \cite{king} proved the two-by-two compression inequality used below. His work on unital qubit channels \cite{kingsemigroup} gives multiplicativity across the Hilbert space exponent for that class. King, Nathanson and Ruskai \cite{knr} proved multiplicativity for entrywise positive maps at even integral output exponents with input exponent two. Wolff \cite[proof of Theorem~3.1]{wolff} reduced a finite-space hypercontractivity problem to two-point norms. We will identify a least atom for the full classical norm by a dual argument.
 
 Fix a positive definite state $\sigma$ on $\C^d$, $d\ge 2$, with eigenvalues
-$0<\pi_1\le\cdots\le\pi_d$. Put $m=\pi_1$, and let $b=\pi_3$ if $d\ge 3$ and $b=+\infty$ if $d=2$. The generalized depolarizing channel in the Heisenberg picture is
-\[
- \Delta_{\sigma,\rho}(A)=\rho A+(1-\rho)\tr(\sigma A)I,\qquad 0\le\rho\le1.
-\]
-At time $t$ we take $\rho=e^{-t}$. At short times the channel is close to the identity. Even so, passing from a weighted $2$-norm to a higher weighted norm can amplify some matrix entries substantially. In unweighted coordinates, entry $(i,j)$ off the diagonal is multiplied by
+$0<\pi_1\le\cdots\le\pi_d$. Put $m=\pi_1$, and let $b=\pi_3$ if $d\ge 3$ and $b=+\infty$ if $d=2$. At short times the channel is close to the identity. Even so, passing from a weighted $2$-norm to a higher weighted norm can amplify some matrix entries substantially. In unweighted coordinates, entry $(i,j)$ off the diagonal is multiplied by
 \begin{equation}\label{entry}
  \rho\,(\pi_i\pi_j)^{-\delta/2},\qquad \delta=\tfrac12-\tfrac1q .
 \end{equation}
@@ -57,7 +412,7 @@ The largest multiplier can be as large as $\rho m^{-\delta}$, the scale already 
 
 We retain the full matrix on the first two coordinates. The next largest multiplier in \eqref{entry} is at most $\rho(mb)^{-\delta/2}$. The saving $(m/b)^{\delta/2}$ pays for the sharp quadratic estimate on all the remaining blocks at once. This gives an exact result even for nonintegral $q$, where replacing every block by its norm can reverse the desired inequality \cite[Appendix~E]{dong}.
 
-Write $\N{X}{s}=(\tr|X|^s)^{1/s}$ for the unnormalized Schatten norm, and put
+For the weighted norm put
 \[
  J_{\sigma,s}(A)=\sigma^{1/(2s)}A\sigma^{1/(2s)},\qquad
  \N{A}{s,\sigma}=\N{J_{\sigma,s}(A)}{s}.
@@ -66,7 +421,7 @@ Thus the weighted $p\to q$ norm of $\Delta_{\sigma,\rho}$ is the ordinary induce
 \begin{equation}\label{T}
  T^{p,q}_{\sigma,\rho}=J_{\sigma,q}\,\Delta_{\sigma,\rho}\,J_{\sigma,p}^{-1}.
 \end{equation}
-All matrix algebras in this paper are finite dimensional. The auxiliary map below may itself include weights by the same change of variables.
+The auxiliary map below may itself include weights by the same change of variables.
 
 \begin{theorem}\label{main}
 Let $2<q<\infty$, $r=q/(q-1)$ and
@@ -100,36 +455,8 @@ The right side of \eqref{threshold} has a closed form. Write $u=1-2/q$ and $x=\f
 where at $m=1/2$ the quotient has its continuous value $1/(q-1)$.
 No single factor can compensate for another one, since constants already give norm one. The condition in Theorem~\ref{main} is sufficient. For example, $R(5/2)=(3/2)^{10}/4<15$. Thus a qutrit of weights $(1,1,15)/17$ satisfies \eqref{factor} at $q=5/2$ although its largest off-diagonal multiplier coincides with $\rho m^{-\delta}$.
 
-\subsection{The entropy endpoint}
 
-Use natural logarithms. Set
-\[
- c(m)=\frac{\log((1-m)/m)}{1-2m},\qquad c(1/2)=2.
-\]
-For a product state $\Sigma=\bigotimes_{i=1}^n\sigma_i$ let $P_i$ be the Hilbert--Schmidt orthogonal projection
-\[
- P_i X=\sqrt{\sigma_i}\otimes\marg\big[(\sqrt{\sigma_i}\otimes I)X\big],
-\]
-with tensor factors returned to their original positions. Here $\tr_i$ denotes the unnormalized partial trace over the $i$th site. For $X\ge0$ of Hilbert--Schmidt norm one, the relative entropy is $D(X^2\|\Sigma)=\tr X^2(\log X^2-\log\Sigma)$, with $0\log0=0$. In these coordinates the $2$-log-Sobolev constant is the largest $\alpha$ such that $\alpha D(X^2\|\Sigma)\le\sum_i t_i\HS{X-P_iX}^2$ for all such $X$, where $t_i>0$ are the rates. Indeed, conjugating the reset part by $J_{\sigma_i,2}$ gives $P_i$.
-
-\begin{theorem}\label{LS}
-For each site $i$ let $m_i$ and $b_i$ denote the first and third eigenvalues as above. Suppose $b_i/m_i\ge e^4/4$ at every site. Then
-\begin{equation}\label{sharp}
- D(X^2\|\Sigma)\le \sum_{i=1}^n c(m_i)\HS{X-P_iX}^2,\qquad
- X\ge0,\quad \HS X=1 .
-\end{equation}
-In particular the sharp constant at rates $t_i$ is $\min_i t_i/c(m_i)$.
-\end{theorem}
-
-Corollary~\ref{repeated} extends both norm criteria to a lowest eigenvalue of high multiplicity by using the next \emph{distinct} eigenvalue when the first three coincide. Section~\ref{sec:clusters} further relaxes the separation required at the entropy endpoint. Both conclusions allow any multiplicity of the large eigenvalues. For example, a Gibbs state with nondegenerate levels $0,1,\ldots,d-1$ at inverse temperature $\beta$ has $b/m=e^{2\beta}$ for $d\ge3$. Theorem~\ref{LS} applies for $\beta\ge 2-\log 2$, independently of the number of levels.
-
-\subsection{Relation to earlier results}
-
-King \cite{king} proved the two-by-two block compression inequality that we use below. His work on unital qubit channels \cite{kingsemigroup} established multiplicativity across the Hilbert space exponent for that class. For entrywise positive maps, King, Nathanson and Ruskai \cite{knr} obtained multiplicativity at even integral output exponents with input exponent two. Beigi, Datta and Rouz\'e \cite[Theorem~25]{bdr} computed the one-site constant $1/c(m)$ for arbitrary $\sigma$ and treated tensor powers of qubit resets.
-
-For the classical reduction, Wolff \cite[proof of Theorem~3.1]{wolff} showed how to bound a finite-space norm by a supremum over two-point norms. We include a direct argument in the dual problem which selects a least atom for the entire $2\to q$ norm.
-
-For a class of reversible semigroups that contains all the resets, Dong, Gao, Ou, Yao and Zhou \cite[Theorems~1.1--1.4 and Section~1.4]{dong} proved a dimension-independent tensorization bound with factor $2/(3\log 2)$ and asked for the exact constants in dimensions at least three. They obtained exact results on qubits and used integral exponents in higher dimensions. Their examples explain why the same compression argument does not extend directly to real exponents. For $\sigma=I/d$, the sharp entropy constant appears in \cite{iso} and in Fang \cite[Appendix~A]{fang}. Fang also proves full norm multiplicativity for tracial depolarization across two with arbitrary linear auxiliary maps \cite[Proposition~B.1]{fang}. Here we study nontracial spectra. Theorems~\ref{main} and~\ref{LS} use neither tracial result. For a lowest eigenspace of dimension at least three we use Fang's block comparison in Corollary~\ref{repeated}. Its proof supplies the upper bound used in Section~\ref{sec:clusters}. The case of arbitrary spectra in the question of \cite{dong} remains open.
+A separate condition suffices at the threshold for all $q$ (Corollary~\ref{allq}). When the least eigenvalue has multiplicity at least three, Corollary~\ref{repeated} uses the next distinct eigenvalue in both separation criteria.
 
 \section{A sharp quadratic estimate across blocks}\label{sec:block}
 
@@ -285,7 +612,7 @@ With respect to the ordinary trace pairing, the adjoint of $T_{\sigma,\rho}^{2,q
  \HS{T_{\sigma,\rho}^{r,2}(X)}^2
  =\rho^2\tr(BXBX)+(1-\rho^2)\big(\tr\sigma^{1-1/r}X\big)^2.
 \end{equation}
-The first trace is at most $\tr(B^2X^2)$ because the difference is $\HS{BX-XB}^2/2$. Write $X=U\di(x)U^*$ in the eigenbasis of $\sigma$. For fixed $x$, this new upper bound is a convex function of the doubly stochastic matrix $(|U_{ij}|^2)_{ij}$. The first term is linear and the second is a square of a real linear function. By the Birkhoff--von Neumann theorem the upper bound reaches its maximum at a permutation, where the commutator vanishes. Duality on the diagonal completes the proof.
+The first trace is bounded above by $\tr(B^2X^2)$ since the difference equals $\HS{BX-XB}^2/2$. Diagonalize $X=U\di(x)U^*$ in the eigenbasis of $\sigma$. For fixed eigenvalues this bound is convex in the doubly stochastic matrix $(|U_{ij}|^2)_{ij}$. The first term is linear and the second is a square of a real linear function. By the Birkhoff--von Neumann theorem the upper bound reaches its maximum at a permutation, where the commutator vanishes. Duality on the diagonal completes the proof.
 \end{proof}
 
 \begin{lemma}\label{atom}
@@ -421,114 +748,26 @@ For the last inequality use $\N{y}{\ell_{q'}}\le1$. The singleton bounds follow 
 Now $L\ge\rho m^{-\eta}$ by testing $E_{11}$, proving the extension of Corollary~\ref{pq}. At $p=2$ the value of $L$ is given by Lemma~\ref{atom}, as in Theorem~\ref{main}. At the threshold the proof of Corollary~\ref{allq} applies verbatim to $b_*$ for $h<d$, and for $h=d$ there are no cross-group blocks.
 \end{proof}
 
-\section{The logarithmic Sobolev constant}\label{sec:clusters}
-
-The bound at the entropy endpoint improves if we use the attenuation of the channel before estimating the off-diagonal blocks. When the spectral separation is weak, we can instead interpolate from exponent three, following Dong et al.~\cite[Theorems~3.7 and~3.9]{dong}. The two estimates may be chosen independently at each site.
-
-Write $\widehat b=b$ if the multiplicity of $m$ is at most two, and $\widehat b=b_*$ as in Corollary~\ref{repeated} otherwise. Put $\kappa=2-\log2$ and define
-\begin{align*}
- d_{\rm sp}(\sigma)&=\max\big\{c(m),\,\kappa-\tfrac12\log(m\widehat b)\big\},\\
- d_3(m)&=-6\log\rho_3(m)
-       =3\log\!\left[2\cosh\left(\tfrac13\log\tfrac{1-m}{m}\right)\right],\\
- d(\sigma)&=\min\{d_{\rm sp}(\sigma),d_3(m)\}.
-\end{align*}
-For $\widehat b=+\infty$ use $d_{\rm sp}(\sigma)=c(m)$.
-
-\begin{theorem}\label{clust}
-For arbitrary faithful states and every matrix $X$ of Hilbert--Schmidt norm one,
-\begin{equation}\label{sym}
- \frac{D(X^*X\|\Sigma)+D(XX^*\|\Sigma)}{2}
- \le\sum_i d(\sigma_i)\HS{X-P_iX}^2 .
-\end{equation}
-The conclusion of Theorem~\ref{LS} therefore holds whenever at each site
-\begin{equation}\label{better}
- c(m)+\tfrac12\log(m\widehat b)\ \ge\ \kappa .
-\end{equation}
-In particular $\widehat b/m\ge e^4/4$ suffices.
-\end{theorem}
-
-\begin{proof}
-Fix a product of finitely many sites. We shall choose attenuations $\rho_i(q)$ for $q>2$ close to two so that
-\begin{equation}\label{tangent}
- \rho_i(2)=1,\quad \rho_i'(2)=-d(\sigma_i)/4,\quad
- \log\N{\bigotimes_i T_{\sigma_i,\rho_i(q)}^{2,q}}{2\to q}\le o(q-2).
-\end{equation}
-Only a first-order estimate is needed. This permits equality in \eqref{better}.
-
-\emph{Sites using exponent three.}
-Group together the sites with $d_3(m_i)<d_{\rm sp}(\sigma_i)$. On this group take $\rho_i(q)=\rho_3(m_i)^{\theta}$, where $\theta=3-6/q$. At exponent three, the one-site formula in Section~\ref{sec:single} and \eqref{exact} give contractivity. The integer tensorization theorem \cite[Theorem~3.7]{dong} gives the same on the group, as the channels preserve the diagonal algebra and scale each off-diagonal entry by a nonnegative number.
-
-For clarity, let $\Sigma_0$ be the state on this group. On the strip $0\le\Re z\le1$ interpolate
-\[
- X\longmapsto\Sigma_0^{-z/12}
-  \left(\prod_i [P_i+\rho_3(m_i)^z(I-P_i)]X\right)
-  \Sigma_0^{-z/12}.
-\]
-On the left boundary the map is a Hilbert--Schmidt isometry. On the right, the phases on the commuting orthogonal projections give a Hilbert--Schmidt isometry on the input, and the outer imaginary powers are unitary on the output. Thus the $2\to3$ norm there is one. Schatten interpolation at $z=\theta$ gives a $2\to q$ contraction. Since $\theta'(2)=3/2$, the derivative of $\rho_i$ has the required value.
-
-\emph{Sites using the spectral estimate.}
-For each remaining site omit the index and take
-\[
- \rho(q)=\rho_q(m)\exp\!\left[-\tfrac14(d_{\rm sp}(\sigma)-c(m))(q-2)\right].
-\]
-Formula \eqref{exact} gives $\rho_q(m)=1$ at two by continuity, with derivative $-x\coth(x)/2=-c(m)/4$, including the limit $x=0$. The norm restricted to the diagonal, or to the diagonal and the first pair, equals one since $\rho(q)\le\rho_q(m)$.
-
-If $\widehat b<\infty$, put
-\[
- F(q)=\log\!\left[C_q\rho(q)^2(m\widehat b)^{-(1/2-1/q)}\right].
-\]
-By \eqref{estimate}, or by the upper bound in the proof of Corollary~\ref{repeated} when the first three eigenvalues coincide, adjoining this site to any nonzero completely positive map increases the log norm by at most $\tfrac12\max\{0,F(q)\}$. Now $F(2)=0$ and
-\[
- F'(2)=\tfrac12\left[\kappa-d_{\rm sp}(\sigma)-\tfrac12\log(m\widehat b)\right]\le0 .
-\]
-Thus the positive part is $o(q-2)$. If $\widehat b=+\infty$ there are no cross-group blocks and the log norm stays unchanged. Starting with the group of exponent-three sites, or the scalar identity if that group is empty, gives \eqref{tangent}.
-
-\emph{Differentiation.}
-For invertible $X$ with $\HS X=1$, the output in \eqref{tangent} is
-\[
- \Sigma^{1/(2q)-1/4}
- \left(\prod_i [P_i+\rho_i(q)(I-P_i)]X\right)
- \Sigma^{1/(2q)-1/4}.
-\]
-At two the derivative of $\log\N Xq$ for fixed $X$ is $\tr X^*X\log(X^*X)/4$. The two outer powers contribute $-\tr[(XX^*+X^*X)\log\Sigma]/8$ and the middle factors contribute $-\sum_i d(\sigma_i)\HS{X-P_iX}^2/4$. By \eqref{tangent} the right derivative of the log output norm is nonpositive. Since $X^*X$ and $XX^*$ have the same eigenvalues, this gives \eqref{sym}. Approximation removes invertibility.
-
-Under \eqref{better} we have $d(\sigma)\le c(m)$. Furthermore $c(m)+\log m\ge0$ by the one-site inequality \cite[Theorem~25]{bdr} on a projection onto a least atom, which gives $-\log m\le c(m)(1-m)$. Thus $\widehat b/m\ge e^4/4$ implies \eqref{better}.
-
-For sharpness take $\sqrt{\sigma_i}$ on all but a minimizing site. There choose a diagonal matrix with squared entries $1-m$ and $m\pi_j/(1-m)$ for $j>1$. The relative entropy is $(1-2m)\log((1-m)/m)$ and the squared distance to the projection is $(1-2m)^2$. If $m=1/2$, use squared entries $1/2\pm\epsilon$ and let $\epsilon\downarrow0$. This proves sharpness and also proves Theorem~\ref{LS}.
-\end{proof}
-
-The exponent-three estimate is the interpolation argument of \cite{dong} with the exact one-site threshold inserted. For arbitrary spectra it gives
-\[
- 0\le d(\sigma)-c(m)\le d_3(m)-c(m)
- =3\log\!\left[1+\left(\frac{m}{1-m}\right)^{2/3}\right]-2m c(m).
-\]
-The first inequality follows from the one-site test above. The upper bound tends to zero with $m$, even without spectral separation. In fact $d_3(m)\le(3\log2/2)c(m)$, with strict inequality for $m<1/2$. To see this write $x=\tfrac12\log((1-m)/m)$. Then
-\[
- (x\coth x)'\ge\tanh(2x/3).
-\]
-This is equivalent for $u=2x/3>0$ to $\sinh(2u)+\sinh u\ge3u\cosh u$, which follows coefficientwise from $2^k+1\ge3k$ for positive odd $k$. Integrate from zero and use $\log2>2/3$.
-
-What the spectral estimate adds is exact equality on a class of nontracial states. For three close but distinct lowest eigenvalues near $1/d$ in large dimension, the left side of \eqref{better} can approach zero. The sharpness example in Lemma~\ref{pair} precludes reducing the off-diagonal cost uniformly by the same quadratic argument.
-
 \section*{Acknowledgment}
-Zirun Nie set the research objective and asked for close comparison with prior work and explicit verification of the arguments. Astra, an OpenAI Codex assistant, selected the question, developed the estimates and proofs, checked the references, drafted the manuscript and wrote the accompanying numerical checks. The checks illustrate finite-dimensional cases. The proofs in the text have not been formalized.
+Zirun Nie set the research objective and requested a thorough examination of the open problem, prior results and proof. Astra, an OpenAI Codex assistant, selected the problem, developed the constructions and proofs in both versions, checked the literature, drafted and revised the paper, and wrote and ran the numerical tests and Lean proofs. The Lean files verify the pointwise estimate in Lemma~\ref{mixed}. The matrix arguments and the tensorization theorems are proved in the text.
 
 \Needspace{14\baselineskip}
 \begin{thebibliography}{99}
+\fontsize{11bp}{16bp}\selectfont\setlength{\itemsep}{4bp}\setlength{\parsep}{0bp}\setlength{\parskip}{0bp}
 \raggedright
 
 \bibitem{bdr}
 S. Beigi, N. Datta and C. Rouz\'e,
-\href{https://arxiv.org/abs/1804.10100v2}{Quantum reverse hypercontractivity and its application to strong converses},
-arXiv:1804.10100v2 (2020), Corollary~17 and Theorem~25.
+\href{https://arxiv.org/abs/1804.10100v2}{Quantum reverse hypercontractivity: its tensorization and application to strong converses},
+arXiv:1804.10100v2 (2020).
 
 \bibitem{dong}
 Y. Dong, L. Gao, F. Ou, P. Yao and H. Zhou,
 \href{https://arxiv.org/abs/2606.17729v3}{Dimension-free approximate tensorization of quantum hypercontractivity for qudit depolarizing semigroups},
-arXiv:2606.17729v3 (2026), Section~1.4 and Appendix~E.
+arXiv:2606.17729v3 (2026).
 
 \bibitem{fang}
-K. Fang, \href{https://arxiv.org/abs/2610.00187v2}{Entanglement cost of quantum depolarization}, arXiv:2610.00187v2 (2026), Theorem~3.1 and Appendices~A and~B.
+K. Fang, \href{https://arxiv.org/abs/2610.00187v2}{Entanglement cost of quantum depolarization}, arXiv:2610.00187v2 (2026).
 
 \bibitem{king}
 C. King,
@@ -557,6 +796,12 @@ K. Oleszkiewicz, On a nonsymmetric version of the Khinchine--Kahane inequality, 
 P. Wolff,
 \href{https://www.impan.pl/shop/en/publication/transaction/download/product/89623}{Hypercontractivity of simple random variables},
 \emph{Studia Math.} 180 (2007), 219--236.
+
+\bibitem{zoo}
+Quantum Information and Quantum Computation Open Problem Zoo,
+\href{https://qiqc-op.com/problem/op_3966c7ac3eee354b/}{Exact tensorization of the qudit depolarizing log-Sobolev constant},
+problem \texttt{op\_3966c7ac3eee354b}, entry dated 10 December 2026.
+
 
 \end{thebibliography}
 \end{document}
