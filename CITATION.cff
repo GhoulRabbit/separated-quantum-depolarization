@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite this preprint."
 type: generic
-title: "Sharp logarithmic Sobolev constants for generalized quantum depolarization"
+title: "Exact hypercontractivity for generalized quantum depolarization"
 authors:
   - family-names: Nie
     given-names: Zirun
-version: "2.0"
+version: "3.0"
 date-released: "2026-12-17"
 url: "https://ghoulrabbit.github.io/separated-quantum-depolarization/"
 repository-code: "https://github.com/GhoulRabbit/separated-quantum-depolarization"

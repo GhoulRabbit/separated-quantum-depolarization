@@ -1,38 +1,41 @@
-# Sharp logarithmic Sobolev constants for generalized quantum depolarization
+# Exact hypercontractivity for generalized quantum depolarization
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 17 December 2026 · version 2.0
+Zirun Nie · Qiuzhen College, Tsinghua University · 17 December 2026 · Version 3.0
 
-[Paper](paper.pdf) · [Web edition](https://ghoulrabbit.github.io/separated-quantum-depolarization/) · [Source](paper.tex) · [Lean scope](lean/README.md) · [Version 1.0](https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v1.0)
+[Paper](paper.pdf) · [Web edition](https://ghoulrabbit.github.io/separated-quantum-depolarization/) · [TeX](paper.tex) · [Lean scope](lean/README.md) · [Cite](CITATION.cff)
 
-## Does the qudit 2-log-Sobolev constant tensorize exactly for a nonuniform stationary state?
+## Does the weighted 2-to-q norm of a generalized depolarizing channel multiply under tensor products?
 
-Yes, for all faithful stationary states of generalized depolarizing semigroups. The paper proves the reset case of the optimal constants problem posed by Yangjing Dong, Li Gao, Fengning Ou, Penghui Yao and Haigang Zhou in [Section 1.4](https://arxiv.org/abs/2606.17729v3), formulated explicitly in [QIQCOP problem op_3966c7ac3eee354b](https://qiqc-op.com/problem/op_3966c7ac3eee354b/).
+Yes for every faithful stationary state, finite dimension, real q ≥ 2 and attenuation 0 ≤ ρ ≤ 1. The auxiliary factor can be any complex linear map between matrix spaces. This gives exact tensorization of quantum hypercontractivity, including noninteger exponents and nonuniform qudit resets.
 
-At site i the positive generator sends A to γᵢ(A − Tr(σᵢ A) I). Use natural logarithms, the entropy of the square in symmetric weighted coordinates, and the Dirichlet form without an extra factor of two. If site i has rate γᵢ and least stationary eigenvalue mᵢ, Theorem 1.1 gives
+For Δ(A) = ρA + (1−ρ) Tr(σA)I, use the Schatten p-norm of σ^(1/(2p)) A σ^(1/(2p)). Write m for the least eigenvalue of σ. At 0 < ρ ≤ 1 and finite q > 2, the squared 2 → q norm is
 
-    α₂ = minᵢ γᵢ (1 − 2mᵢ) / log((1 − mᵢ) / mᵢ).
+    sup over r ≥ 1 of (1−m+m r^q)^(2/q) / ((1−m+mr)^2 + m(1−m)(r−1)^2/ρ²).
 
-The rate multiplier at mᵢ = 1/2 is 1/2. The statement holds at every tensor length and permits different dimensions. Corollary 2.1 also allows one arbitrary KMS-symmetric quantum Markov partner with a positive order-two constant.
+For m < 1/2 set L = (1−m)/m and A = ((L−1)/(L^(2/q)−1)−m)/(1−m). For m = 1/2 take A = q−1. The norm equals one exactly when ρ² A ≤ 1. Theorem 7.1 recovers exact tensorization of the order-two log-Sobolev constant.
 
-Theorem 1.2 is a weighted entropy inequality for rectangular blocks. The proof keeps both spectral weights in a trace expansion and compares the resulting mixed-weight error with the deficit of the two-point inequality. It draws on [Fang's tracial comparison](https://arxiv.org/abs/2610.00187v2). The spectrum may have any multiplicities.
+## Which problem does this answer?
 
-### What changed
+The generalized quantum depolarization case of the optimal parameters question in [Dong, Gao, Ou, Yao and Zhou, Section 1.4](https://arxiv.org/abs/2606.17729v3). The wider class with positive off-diagonal scaling is discussed separately. The order-two endpoint also answers [QIQCOP op_3966c7ac3eee354b](https://qiqc-op.com/problem/op_3966c7ac3eee354b/). See [Fang, Section 3 and Appendix B](https://arxiv.org/abs/2610.00187v2) for the tracial comparison and norm formula.
 
-The first version proved a logarithmic Sobolev theorem under spectral conditions. Version 2.0 removes these conditions for the entropy theorem. The finite-exponent results in Sections 6–9 still have spectral hypotheses. The extension to every semigroup with positive off-diagonal scaling is a separate problem. Complete modified logarithmic Sobolev inequalities and entropic Ricci curvature use different functionals.
+## How to check the result
 
-### 任意平稳态下的量子退极化半群，二阶对数索博列夫常数能精确张量化吗？
+- [curvature.py](checks/curvature.py) uses Python 3.10+ with only the standard library. It recomputes all fifteen exact sign tests in Appendix A. Run `python checks/curvature.py` and compare the [output](checks/curvature-results.txt).
+- [bernstein.py](checks/bernstein.py) gives an independent calculation in SymPy 1.13.3. It interpolates the quadratic from three values and transforms both variables to the Bernstein basis. Compare [counts](checks/bernstein-results.txt).
+- [exponents.py](checks/exponents.py) runs numerical diagnostics including rectangular matrices, both Gram matrices, two-point contacts and partial transposition. Compare the [test log](checks/exponents-results.txt). Earlier version diagnostics remain in [verify.py](verify.py) and [weighted.py](checks/weighted.py). Numerical tests use NumPy.
+- [Lean 4.19.0](lean/README.md) verifies nine scalar results from Section 6 and 25 earlier results on the endpoint. The [audit](lean/verification.txt) lists the declarations, hashes and axiom dependencies.
+- Compile the source three times with XeLaTeX and installed Times New Roman and TeX Gyre Termes Math. The acknowledgment describes the work carried out by Astra.
 
-能。对任意有限维满秩平稳态，每个位置独立按自己的速率重置。整个系统的最优常数等于各位置最优常数的最小值。各位置的维数、速率、平稳态均可不同。第 2 版去掉了熵定理对最小几个特征值间隔的要求。推广到一般有限指数的范数乘法性仍保留文中列出的条件。
+## 量子退极化的超压缩性与对数索博列夫常数是否精确张量化？
 
-## Verification and provenance
+最小特征值决定加权 2 → q 范数。不同维数、平稳态与衰减系数的独立量子重置可以混合，所有实数 q ≥ 2 都适用。附录给出 15 个多项式的精确核验。Lean 覆盖降幂的标量估计和第二版的端点引理。
 
-* [Lean 4 files](lean/README.md) and [recorded rebuild](lean/verification.txt) cover Lemma 4.2, the pointwise inequality for the mixed corner. The matrix argument and tensorization appear in the paper.
-* [Weighted checks](checks/weighted.py) and [output](checks/weighted-results.txt) test the path, Taylor expansion, scalar comparisons, product inequalities and equality examples. [Earlier checks](verify.py) and [rerun](verification.txt) cover the finite norm estimates and the weaker entropy bounds of version 1.0. Numerical tests are illustrations.
-* From the repository root, run `python checks/weighted.py` and `python verify.py` with Python 3 and NumPy. The included outputs use the NumPy version listed in the second report. To typeset the paper, run XeLaTeX three times with Times New Roman and TeX Gyre Termes Math installed.
-* Astra, an OpenAI Codex assistant, developed the arguments, wrote and revised the text, checked references, and wrote and ran the Lean and numerical checks. The author's role and the scope of verification are given in the Acknowledgment.
+## Versions
+
+- [3.0](https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v3.0) removes spectral restrictions for the full weighted 2 → q norm, with arbitrary linear partners.
+- [2.0](https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v2.0) proves the sharp order-two logarithmic Sobolev inequality for all faithful states and keeps the separated-spectrum finite-exponent results.
+- [1.0](https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v1.0) gives the original separated-spectrum theorem and the general criterion for pairs of blocks.
 
 ## Citation
 
-Zirun Nie. *Sharp logarithmic Sobolev constants for generalized quantum depolarization*. Version 2.0, 17 December 2026. https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v2.0
-
-[Version 1.0](https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/481d2f2bc5a1c6a53742d1e7fd7bfdae673ced52) was released under the title *Sharp tensorization for quantum depolarization with a separated lower spectrum* on 15 December 2026.
+Zirun Nie. “Exact hypercontractivity for generalized quantum depolarization.” Version 3.0, 17 December 2026. https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v3.0

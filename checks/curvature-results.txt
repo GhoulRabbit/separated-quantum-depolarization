@@ -1,0 +1,6 @@
+0 small 482 460 1799
+0 large 483 500 1880
+0 late 482 483 483
+1 all 575 550 2156
+1 late 575 575 575
+All 15 tests passed. 12058 positive coefficients. All others zero.

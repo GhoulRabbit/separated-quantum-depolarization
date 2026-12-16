@@ -29,130 +29,216 @@
 \newcommand{\dlt}{\Delta}
 \newcommand{\di}{\operatorname{diag}}
 \newcommand{\marg}{\operatorname{Tr}_{i}}
-\hypersetup{pdftitle={Sharp logarithmic Sobolev constants for generalized quantum depolarization},pdfauthor={Zirun Nie}}
+\newcommand{\EE}{\mathcal F}
+\newcommand{\res}{\mathsf H}
+\newcommand{\avg}{\operatorname{av}}
+\newcommand{\TrF}{\operatorname{Tr}}
+\newcommand{\Vv}{\mathsf V}
+\hypersetup{pdftitle={Exact hypercontractivity for generalized quantum depolarization},pdfauthor={Zirun Nie}}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp logarithmic Sobolev constants for\\generalized quantum depolarization\par}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Exact hypercontractivity for generalized\\quantum depolarization\par}
 \vspace{5pt}{\large Zirun Nie\par}
 Qiuzhen College, Tsinghua University\par
-17 December 2026 \quad Version 2.0
+17 December 2026 \quad Version 3.0
 \end{center}
 
 \noindent\textbf{Abstract.}
-The sharp order-two logarithmic Sobolev constant of a product of generalized quantum depolarizing semigroups is the least of the individual constants. The stationary states may be arbitrary faithful states, with different dimensions and different reset rates. A local entropy inequality proves the result even when one factor is an arbitrary KMS-symmetric quantum Markov semigroup. The key estimate compares the entropy lost in resolving a matrix into blocks with the best two-point inequality at the smallest eigenvalue. We keep the two spectral weights of each block separate through a trace expansion. The error for unequal weights fits inside the deficit of the two-point inequality. At finite exponents we also compute the full weighted $2\to q$ norm under a separation condition on the lower spectrum.
+We compute the weighted $2\to q$ norm of a quantum reset at every noise level, for every faithful stationary state and every real $q\ge2$. It is the classical norm on two atoms, one of mass equal to the smallest eigenvalue of the state. The norm multiplies under tensoring with any linear map between matrix spaces. The proof bounds a block matrix by a concave majorant of a two-point moment. For $2<q\le4$, a trace expansion retains the two spectral weights of each block. An exact polynomial calculation bounds the contribution of unequal weights. For $q>4$, applying the comparison to both $Z^*Z$ and $ZZ^*$ reduces the exponent by half. The result gives sharp hypercontractive times for products of different resets and recovers the optimal order-two logarithmic Sobolev inequality.
 
-\section{Independent resets in arbitrary dimensions}\label{intro}
+\section{Independent quantum resets}\label{intro}
 
-A reset replaces a local observable by its mean in a fixed state. Suppose the state has three nearly equal low weights, say $\varepsilon,1.01\varepsilon,1.02\varepsilon$, and a fourth weight $1-3.03\varepsilon$, with $0<\varepsilon<1/5$. On one copy, a diagonal observable singling out the first coordinate gives the sharp logarithmic Sobolev constant. On several copies the observable can mix all three small coordinates and correlate them with the other systems. A comparison that keeps two of those coordinates together still pays almost the full cost on the third. We show that the same single-coordinate test is optimal on every tensor power.
+A quantum reset replaces an observable by its mean in a fixed state. Consider a state with eigenvalues $0.05$, $0.051$, $0.052$ and $0.847$. On one copy a natural test is to distinguish the first coordinate from the other three. On several copies we can also mix the three rare coordinates coherently and correlate them with the other systems. At a nonintegral exponent such as $q=5/2$, a general rule replacing matrix blocks by their Schatten norms can give an inequality in the wrong direction. We show that the first test already determines the norm on every tensor power.
 
-Use ordinary traces, natural logarithms and the unnormalized Schatten norms $\N{X}{q}=(\tr |X|^q)^{1/q}$. All spaces are finite dimensional. On a site with faithful density matrix $\sigma$ the time-$t$ map at rate $\gamma>0$ is
+We use unnormalized traces, natural logarithms and Schatten norms $\N{X}{q}=(\tr|X|^q)^{1/q}$, with the operator norm at infinity. All spaces are finite dimensional. For a density matrix $\sigma>0$ on $\C^d$, $d\ge2$, set
 \[
- \Delta_{\sigma,\rho}(A)=\rho A+(1-\rho)\tr(\sigma A)I,\qquad
- \rho=e^{-\gamma t}.
+ \Delta_{\sigma,\rho}(X)=\rho X+(1-\rho)\tr(\sigma X)I,\qquad 0\le\rho\le1.
 \]
-In the coordinates $X=\sigma^{1/4} A\sigma^{1/4}$, the map at $\rho=0$ is the orthogonal projection onto $\sqrt\sigma$ in Hilbert--Schmidt space. For a product $\Sigma=\bigotimes_{i=1}^n\sigma_i$ with local dimensions at least two, the corresponding projections are
+Write $J_{\sigma,p}(X)=\sigma^{1/(2p)}X\sigma^{1/(2p)}$ and $\N{X}{p,\sigma}=\N{J_{\sigma,p}(X)}p$. We pass between weighted and ordinary norms by using
 \[
- P_i X=\sqrt{\sigma_i}\otimes\tr_i\big[(\sqrt{\sigma_i}\otimes I)X\big].
+ T_{\sigma,\rho}^{p,q}=J_{\sigma,q}\Delta_{\sigma,\rho}J_{\sigma,p}^{-1}.
 \]
-Here $\tr_i$ traces out site $i$ and the tensor factors are returned to their original positions. Write $m_i=\lambda_{\min}(\sigma_i)$ and put
-\[
- c(m)=\frac{\log((1-m)/m)}{1-2m}\quad(0<m<1/2),\qquad c(1/2)=2 .
-\]
-For a density matrix $\omega$ use $D(\omega\|\Sigma)=\tr[\omega(\log\omega-\log\Sigma)]$, with $0\log 0=0$.
+Thus a $2\to q$ bound of one for $T_{\sigma,\rho}^{2,q}$ means $\N{\Delta_{\sigma,\rho}X}{q,\sigma}\le\N{X}{2,\sigma}$ for every $X$.
 
-\begin{theorem}\label{LS}
-Every matrix $X$ of Hilbert--Schmidt norm one satisfies
-\begin{equation}\label{sharp}
- \frac{D(XX^*\|\Sigma)+D(X^*X\|\Sigma)}2
- \ \le\ \sum_{i=1}^n c(m_i)\HS{X-P_iX}^2 .
+Take a rank-one projection onto a least eigendirection of $\sigma$. On observables constant on that direction and on its orthogonal complement, the problem reduces to a scalar space of two atoms. The next result identifies the exact price of adding one such quantum site to an arbitrary linear map.
+
+\Needspace{13\baselineskip}
+\begin{theorem}\label{main}
+Let $m=\lambda_{\min}(\sigma)$, $2<q<\infty$ and $0<\rho\le1$. For every complex linear map $\Omega$ between matrix spaces, including rectangular spaces,
+\begin{equation}\label{factor}
+ \N{T_{\sigma,\rho}^{2,q}\otimes\Omega}{2\to q}
+   =M_q(m,\rho)\,\N{\Omega}{2\to q},
 \end{equation}
-In particular the largest $\alpha$ such that
-\[
- \alpha D(X^2\|\Sigma)\le\sum_i\gamma_i\HS{X-P_iX}^2
- \qquad (X\ge0,\ \HS X=1)
-\]
-is $\min_i\gamma_i/c(m_i)$.
+where
+\begin{equation}\label{scalar}
+ M_q(m,\rho)^2
+  =\sup_{r\ge1}\frac{(1-m+mr^q)^{2/q}}
+  {(1-m+mr)^2+\rho^{-2}m(1-m)(r-1)^2}.
+\end{equation}
+The formula extends to $q=2$ or $\rho=0$ with $M_q=1$, and to $q=\infty$ with $M_\infty^2=1+\rho^2(1/m-1)$.
 \end{theorem}
 
-The change of variables $X=\Sigma^{1/4} A\Sigma^{1/4}/\N{\Sigma^{1/4} A\Sigma^{1/4}}{2}$ gives the usual order-two inequality for nonzero positive observables $A$. For identical sites and unit rates this answers the question in \cite{zoo}. In the four-level example the constant is $(1-2\varepsilon)/\log((1-\varepsilon)/\varepsilon)$, regardless of the number of copies.
+The variable $r$ is a ratio of \emph{output} values. For the lower bound choose a diagonal output equal to $r$ on a least atom and $1$ elsewhere. The inverse reset preserves its mean and multiplies its centered part by $\rho^{-1}$. This gives precisely the denominator of \eqref{scalar}. A simple tensor with an optimizer for $\Omega$ gives the same lower bound in \eqref{factor}.
 
-\subsection{The obstruction and the local estimate}
-
-Let $X=(X_{ij})$ resolve one site, in the eigenbasis of its state. Write $p_i$ for the eigenvalues, $m=\min_i p_i$ and $b_{ij}=\HS{X_{ij}}$. If $\HS X=1$, the numbers $b_{ij}^2$ form a probability distribution. For $\HS U=1$, let $S(U)$ be the entropy of its squared singular values,
-\[
- S(U)=-\tr\big[U^*U\log(U^*U)\big].
-\]
-Define the entropy loss and the weighted local contribution by
-\begin{align}
- \ell(X)&=S(X)-\sum_{ij}b_{ij}^2 S(X_{ij}/b_{ij}),\label{ell}\\
- E_p(X)&=-\ell(X)-\sum_{ij}b_{ij}^2\log\sqrt{p_i p_j} .\label{localE}
-\end{align}
-Terms in \eqref{ell} and \eqref{localE} with $b_{ij}=0$ are set to zero. The loss $\ell$ is nonnegative. Indeed, splitting $X$ into block rows decomposes $X^*X$ into a mixture of the normalized row densities. Within each row use the density on the other side to split into blocks. Entropy concavity applies at both steps, since the two densities of every rectangular matrix have the same nonzero spectrum.
-
-\begin{theorem}[Weighted block inequality]\label{local}
-Let $p=(p_1,\ldots,p_d)$ be a strictly positive probability vector with $d\ge2$. For every complex matrix $X$ of Hilbert--Schmidt norm one, divided into $d$ block rows and $d$ block columns of arbitrary positive sizes, put $t=\sum_i\sqrt{p_i}\,b_{ii}$. Then
-\begin{equation}\label{localbound}
- E_p(X)\le c(m)(1-t^2).
+For $m<1/2$ put
+\begin{equation}\label{params}
+ L=\frac{1-m}{m},\qquad w=L^{1/q},\qquad
+ d_q=w^2-1,\quad a_q=\frac{L-1}{d_q},\quad
+ A_q=\frac{a_q-m}{1-m}.
 \end{equation}
-The coefficient is optimal even for scalar diagonal blocks.
-\end{theorem}
-
-In the tracial case the weight term in \eqref{localE} is just $\log d$. In general it distinguishes a block between two rare outcomes from one between a rare and a frequent outcome. Replacing both weights by $m$ can lose information even at equilibrium. On $X=\di(\sqrt{p_i})$ the resulting left side would be $\log(1/m)+\sum_i p_i\log p_i$, strictly positive for nonuniform $p$, whereas $t=1$.
-
-Our proof compares $X$ with a two-level scalar input having the same $t$. A trace expansion at a Schatten exponent near two gives a separate error for each ordered pair of weights. After integration its maximum occurs at a corner of a square. At the two unequal corners the error can be positive. The point of retaining the scalar input is that its own logarithmic Sobolev inequality has a deficit. We bound the error by this very deficit, including at the second equality point of the scalar inequality.
-
-\subsection{Previous results and scope}
-
-Beigi, Datta and Rouz\'e \cite[Theorem~25]{bdr} computed the one-site constant for any state and treated products of qubit resets. Dong, Gao, Ou, Yao and Zhou \cite[Theorems~1.1--1.4 and Section~1.4]{dong} obtained a dimension-independent factor $2/(3\log 2)$ for a wider class of reversible semigroups with positive off-diagonal scaling. They asked for the optimal constants and hypercontractive parameters beyond qubits. Theorem~\ref{LS} settles the order-two logarithmic Sobolev question for the entire family of generalized depolarizing semigroups. The more general class in \cite{dong} and the full range of finite exponents are separate questions.
-
-For the tracial reset the sharp constant appears in \cite{iso} and \cite[Appendix~A]{fang}. Fang proves a stronger nonlinear tracial inequality and a full norm comparison with a linear auxiliary map \cite[Proposition~B.1]{fang}. We use the trace expansion and interpolation method of \cite[Section~3]{fang}. The new ingredients are an estimate that retains the two weights through interpolation, a choice of block path that recovers \eqref{localE} exactly, and the comparison of the mixed corner with the binary deficit.
-
-Section~\ref{chain} deduces tensorization from the local estimate. Sections~\ref{sec:split}--\ref{sec:finish} prove that estimate. Starting in Section~\ref{sec:norms} we return to finite exponents. These results retain the spectral conditions of the first version. The condition on the third smallest eigenvalue in the logarithmic Sobolev theorem of that version is removed here.
-
-\section{Resolving one site at a time}\label{chain}
-
-For any faithful state $\tau$ and any square matrix $X$ with $\HS X=1$, abbreviate the left side of \eqref{sharp} for that state to $D_\tau(X)$. Thus
+At $m=1/2$ put $L=w=1$, $d_q=0$, $a_q=q/2$ and $A_q=q-1$. The notation suppresses the dependence on $m$.
+\begin{corollary}\label{time}
+For a product of independent resets with states $\sigma_i$ and attenuations $\rho_i$, the weighted $2\to q$ norm is $\prod_i M_q(m_i,\rho_i)$, where $m_i=\lambda_{\min}(\sigma_i)$. For $2<q<\infty$ it equals one exactly when $\rho_i^2 A_q(m_i)\le1$ for each $i$. In particular, at respective rates $\gamma_i>0$ the first hypercontractive time is
 \[
- D_\tau(X)=-S(X)-\tfrac12\tr\big[(XX^*+X^*X)\log\tau\big] .
+ \max_i \frac{\log A_q(m_i)}{2\gamma_i}.
 \]
-Let $\sigma=\di(p_i)$ and partition $X$ according to the first factor of $\sigma\otimes\tau$. Each block now acts on the second system. The logarithm of the product splits as a sum. Expanding the traces gives the exact chain rule
-\begin{equation}\label{chainrule}
- D_{\sigma\otimes\tau}(X)=E_p(X)+\sum_{ij}b_{ij}^2D_\tau(X_{ij}/b_{ij}).
-\end{equation}
-The first projection satisfies
-\begin{equation}\label{proj}
- \HS{P_1X}=\HS{\sum_i\sqrt{p_i}\,X_{ii}}\le t .
-\end{equation}
-
-\begin{proof}[Proof of Theorem~\ref{LS} from Theorem~\ref{local}]
-Use \eqref{localbound} and \eqref{proj} on the first term of \eqref{chainrule}. This gives a bound $c(m)\HS{X-P_1X}^2$. Apply induction to each normalized block in the second term. For every remaining site $k$, $P_k$ acts block by block, so its squared distances add up to $\HS{X-P_kX}^2$. The induction starts with a one-dimensional auxiliary system, where $D_\tau$ vanishes. Retaining arbitrary matrices in \eqref{sharp} is essential here since even the blocks of a positive input can fail to be self-adjoint.
-
-For sharpness take $\sqrt{\sigma_j}$ at all sites except one, say $i$. At that site write $p_1=m=m_i$ and use a positive diagonal matrix with squared entries
-\[
- 1-m,\qquad \frac{m p_j}{1-m}\quad (2\le j\le d).
-\]
-Its relative entropy is $(1-2m)\log((1-m)/m)$ and its squared distance to the projection is $(1-2m)^2$. The same example gives equality in \eqref{localbound}. When $m=1/2$, take squared entries $1/2\pm\varepsilon$. The entropy is $2\varepsilon^2+O(\varepsilon^4)$ and the squared distance is $\varepsilon^2+O(\varepsilon^4)$. Testing a minimizing site proves the formula for the rates.
-\end{proof}
-
-The partner in \eqref{chainrule} may have dynamics quite different from a reset. Here is a useful consequence. For a quantum Markov semigroup $\Phi_s$ with faithful invariant state $\tau$, put $J(A)=\tau^{1/4} A\tau^{1/4}$. We use KMS symmetry to mean self-adjointness of $T_s=J\Phi_s J^{-1}$ on Hilbert--Schmidt space. Write $T_s=e^{-s\mathcal L}$ and $\mathcal E(Y)=\tr[Y^*\mathcal L(Y)]$. The semigroup is completely positive in these coordinates and fixes $\sqrt\tau$.
-
-\begin{corollary}\label{partner}
-Suppose the partner obeys $\alpha D_\tau(Y)\le\mathcal E(Y)$ for positive $Y$ with $\HS Y=1$, with optimal $\alpha>0$. On adjoining an independent reset of rate $\gamma$ and smallest stationary weight $m$, the optimal order-two constant becomes $\min\{\alpha,\gamma/c(m)\}$.
 \end{corollary}
 
+Indeed, iterate \eqref{factor} and use the two-point inequality in Section~\ref{profile}. Constants give norm at least one in every factor. In the four-level example $m=1/20$ and $q=5/2$ give $A_q=\big(18/(19^{4/5}-1)-1/20\big)/(19/20)$, so the largest admissible attenuation is approximately $0.719323$. Splitting the remaining mass into any collection of atoms of size at least $1/20$ leaves this number unchanged.
+
+\subsection{Prior work and the obstruction}
+
+Oleszkiewicz \cite{olesz} obtained the sharp nonsymmetric two-point threshold. Wolff \cite{wolff} studied hypercontractivity on general finite probability spaces. On the quantum side, King \cite{king,kingsemigroup} proved a two-by-two compression inequality and multiplicativity results for unital qubit semigroups. King, Nathanson and Ruskai \cite{knr} proved multiplicativity for entrywise positive maps with input exponent two and even integral output exponent.
+
+Dong, Gao, Ou, Yao and Zhou \cite[Theorems~1.1--1.4, Corollary~3.8]{dong} proved the sharp qubit result, integer-exponent tensorization and approximate bounds in a larger class with positive off-diagonal scaling. They asked for optimal hypercontractive and logarithmic Sobolev parameters in dimensions at least three \cite[Section~1.4]{dong}. For the tracial state the order-two constant was obtained in \cite{iso,fang}. Fang \cite[Theorem~3.1 and Proposition~B.1]{fang} also proved a sharp tracial block comparison and a norm formula with a linear partner. Theorem~\ref{main} treats arbitrary faithful states for the reset family. The optimal constants of the general class in \cite{dong} remain a separate problem.
+
+The key difficulty can be seen in the eigenbasis of $\sigma$, with eigenvalues $\pi_i$. In ordinary Schatten coordinates the multiplier on an off-diagonal block is
+\[
+ \rho(\pi_i\pi_j)^{-(1/2-1/q)/2}.
+\]
+When two weights are near $m$, this is almost $\rho m^{1/q-1/2}$. A uniform loss on such blocks is expensive. Moreover the general block norm compression inequality fails at nonintegral exponents \cite[Appendix~E]{dong}. The first version of this paper treated separated spectra. The second removed separation at the logarithmic Sobolev endpoint. This version removes it for the full norm.
+
+We use two different features of the same scalar curve. Below exponent four, the curvature of its supporting quadratic, raised to the power $q/2$, absorbs mixed spectral weights in a trace expansion. Above four, squaring a two-valued output takes the second point of contact for $q$ exactly to that for $q/2$. For a matrix one can square on either side. Averaging the two estimates preserves the scalar gain even when the block norm array is asymmetric.
+
+\section{The two-point curve and its supporting lines}\label{profile}
+
+Take $m<1/2$ and $q>2$. For the two values $r,1$ with respective probabilities $m,1-m$, the sharp inequality of \cite{olesz} reads
+\begin{equation}\label{binary}
+ (1-m+mr^q)^{2/q}
+ \le 1+2m(r-1)+ma_q(r-1)^2,\qquad r\ge1.
+\end{equation}
+The right side is the square of the mean plus $A_q$ times the variance.
+
+Here is a proof that also identifies the point of tangency we will use. The difference of the left and right sides has double zeros at $1$ and $w^2$. At the latter point the common value is $w^2$ and the common derivative is $2mL$. Its third derivative is
+\[
+ 2m(1-m)(q-1)(q-2)r^{q-3}(1-m+mr^q)^{2/q-3}(1-m-mr^q).
+\]
+Thus the second derivative first increases and then decreases. Rolle's theorem forces two distinct zeros of the second derivative between the contacts. It is negative at each contact, and a further zero of the original difference would force a third zero of the second derivative. This proves \eqref{binary}. The second contact forces $A_q$ to be optimal. At $m=1/2$ pass to the limit and use the second derivative at $1$ for optimality.
+
+\subsection{A homogeneous majorant}
+
+Suppose $0\le t\le n$. Think of $t$ as the mean and $n$ as the root mean square of a nonnegative variable. For $t\ge\sqrt m\,n$ there is a unique two-point choice $b+h,b$ with these data and $b,h\ge0$, namely
+\begin{equation}\label{anchor}
+ h=\sqrt{\frac{n^2-t^2}{m(1-m)}},\qquad b=t-mh.
+\end{equation}
+Write $\res_D(t,n)=t^2+D(n^2-t^2)$. Define
+\begin{equation}\label{env}
+ \EE_q(t,n)=
+ \begin{cases}
+  m^{2/q-1}n^2,&t\le\sqrt m\,n,\\
+  \big((1-m)b^q+m(b+h)^q\big)^{2/q},
+     &t>\sqrt m\,n,\ h\ge d_qb,\\
+  \res_{A_q}(t,n),&t>\sqrt m\,n,\ h<d_q b .
+ \end{cases}
+\end{equation}
+At $t=\sqrt m\,n$ the two values have $b=0$. At the other junction they are in ratio $w^2$. The formulas agree at both junctions. We omit $m$ from $\EE_q$.
+
+\begin{lemma}\label{support}
+The function $\EE_q$ is concave in the two coordinates $t^2,n^2-t^2$. It is increasing in $n$ at fixed $t$. It is bounded above by $\res_{A_q}$. For every $r\ge w^2$ there is a positive constant $C_q(r)$ such that
+\begin{equation}\label{tangent}
+ \EE_q(t,n)\le C_q(r)\res_{B_q(r)}(t,n),\qquad
+ B_q(r)=\frac{(r^{q-1}-1)(1-m+mr)}{(r-1)(1-m+mr^{q-1})}.
+\end{equation}
+Equality holds on the two-point input in ratio $r$. Also $B_q(r)\ge1$, $B_q(w^2)=A_q$, and $(r-1)B_q(r)$ increases in $r$.
+\end{lemma}
+
 \begin{proof}
-We first extend the partner inequality to general matrices. Put $U=|Y^*|$ and $V=|Y|$. By polar decomposition the two matrices
+Set $t=1$ and $\xi=n^2-1$. The two-point part of the graph is parametrized by
 \[
- C_\pm=\begin{pmatrix} U&\pm Y\\ \pm Y^*& V\end{pmatrix}
+ \xi=\frac{m(1-m)(r-1)^2}{(1-m+mr)^2},\qquad
+ \phi(\xi)=\frac{(1-m+mr^q)^{2/q}}{(1-m+mr)^2}.
 \]
-are positive. Hence $\tr[C_-(\id_2\otimes T_s)(C_+)]\ge0$ for $s\ge0$, with equality at zero. Differentiation at zero gives
+As $r$ runs from $1$ to infinity, $\xi$ increases strictly from $0$ to $L$. Differentiation gives
+\begin{equation}\label{slope}
+ \phi'(\xi)=(1-m+mr^q)^{2/q-1}\frac{r^{q-1}-1}{r-1}.
+\end{equation}
+By \eqref{binary} the line $1+A_q\xi$ touches the graph from above at $r=w^2$, hence $\phi''\le0$ there. To transfer this sign to a fixed $r>w^2$, first take the smaller mass $m'=1/(1+r^{q/2})$. Then $r$ is exactly the second contact for $m'$. On increasing the mass from $m'$ to $m$, the logarithmic derivative of \eqref{slope} with respect to $r$ decreases. Indeed its only mass-dependent term is
 \[
- 2\mathcal E(Y)\ge\mathcal E(U)+\mathcal E(V).
+ -(q-2)\frac{mr^{q-1}}{1-m+mr^q}.
 \]
-Since $D_\tau(Y)=\tfrac12(D_\tau(U)+D_\tau(V))$, the extension follows. Apply this extended inequality in \eqref{chainrule} and sum the partner energies over the blocks. Equations \eqref{localbound} and \eqref{proj} give the other term just as before. Testing one factor at a time with the stationary square root on its partner gives optimality.
+This proves concavity along the arc. Its end slopes are $A_q$ and $m^{2/q-1}$, exactly those of the two affine pieces of \eqref{env}.
+
+The tangent has intercept $C_q(r)=(1-m+mr^q)^{2/q-1}(1-m+mr^{q-1})/(1-m+mr)$. Dividing its slope by this intercept gives \eqref{tangent}. Homogeneity extends the tangent bound to every $t>0$, and continuity includes $t=0$. The infimum of these linear forms, including the limiting tangent at infinity, is \eqref{env}. This proves the concavity and monotonicity assertions. Finally $B_q(r)\ge1$ follows from $r^{q-1}\ge r$, and $(r-1)B_q(r)$ is the product of $1-m+mr$ with the increasing ratio $(r^{q-1}-1)/(1+m(r^{q-1}-1))$.
 \end{proof}
 
-\section{A trace expansion with separate block weights}\label{sec:split}
+\section{A comparison for weighted blocks}\label{comparison}
+
+Fix a positive probability vector $\pi$ with least entry $m$. Let $Z$ be partitioned into $d$ block rows and $d$ block columns, of arbitrary positive sizes. A nonnegative real array $B$ is admissible if
+\begin{equation}\label{array}
+ B_{ij}\ge(\pi_i\pi_j)^{\delta_q/2}\N{Z_{ij}}q,\qquad
+ \delta_q=\tfrac12-\tfrac1q .
+\end{equation}
+Put $V=\di(\sqrt{\pi_i})$, $t=\tr(VB)$ and $n=\HS B$, using the Frobenius norm on arrays. Cauchy--Schwarz gives $0\le t\le n$.
+
+\begin{theorem}[Weighted block comparison]\label{block}
+For every $2<q<\infty$ and every admissible $B$,
+\begin{equation}\label{blockthm}
+ \N Zq^2\le\EE_q(t,n).
+\end{equation}
+\end{theorem}
+
+An upper bound in \eqref{array} is useful because the mean $t$ of the bounding array may be known exactly. In the proof we can always arrange equality. Enlarge block row $i$ by one dimension and block column $j$ by one dimension for each pair $(i,j)$, using separate extra coordinates for different pairs. On those two coordinates add a scalar of modulus
+\[
+ \big((\pi_i\pi_j)^{-q\delta_q/2} B_{ij}^q-\N{Z_{ij}}q^q\big)^{1/q}.
+\]
+This is a direct sum at the level of each block and of the full matrix, so the full norm can only grow.
+
+Two cases of the theorem are immediate. For $t\le\sqrt m\,n$,
+\begin{equation}\label{rowbound}
+ \N Zq^2\le\sum_{ij}\N{Z_{ij}}q^2\le m^{-2\delta_q}n^2 .
+\end{equation}
+The first inequality follows by the triangle inequality at $q/2$ applied to the sum of the row Gram matrices, then to the sum of the column Gram matrices in each row. When $t=n$ the array is $nV$ and the direct sum on the diagonal gives \eqref{blockthm}. We prove the remaining cases in Sections~\ref{tracepart}--\ref{doubling}. It suffices to treat $m<1/2$. For two uniform weights use a limit from unequal weights, taking equality in \eqref{array} for the enlarged matrix. The formulas in \eqref{env} are jointly continuous up to $m=1/2$.
+
+\subsection{Passing to maps}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorem~\ref{block}]
+Take $\N{\Omega}{2\to q}=1$ by scaling, the zero case being immediate. In the eigenbasis of $\sigma$ take an input $X=(X_{ij})$ and put $U_{ij}=\HS{X_{ij}}$, $t=\tr(VU)$. For $Z=(T^{2,q}_{\sigma,\rho}\otimes\Omega)(X)$ the array
+\[
+ B=\rho U+(1-\rho)t V
+\]
+is admissible. Indeed the weights cancel on each off-diagonal block. On the diagonal, after multiplication by $\pi_i^{\delta_q}$, the output block is
+\[
+ \rho\,\Omega(X_{ii})+(1-\rho)\sqrt{\pi_i}\,
+           \Omega\Big(\sum_j\sqrt{\pi_j}\,X_{jj}\Big).
+\]
+Thus $\tr(VB)=t$ and $n^2=\HS B^2=t^2+\rho^2(\HS X^2-t^2)$. For $\rho>0$ it remains to check
+\begin{equation}\label{ratio}
+ \EE_q(t,n)\le M_q(m,\rho)^2\res_{\rho^{-2}}(t,n).
+\end{equation}
+On the two-point arc this is \eqref{scalar}, including the limit $r\to\infty$. On the inner affine piece both sides are linear in $t^2,n^2-t^2$, so the constant input and the second contact suffice. For $t\le\sqrt m\,n$ the left side is fixed at given $n$ and the right side is minimized at $t=\sqrt m\,n$. Theorem~\ref{block} proves the upper bound, and the diagonal test in Section~\ref{intro} gives equality of the norms.
+
+If $\rho=0$ then $n=t\le\HS X$. At $q=2$ the map on the first site is a Hilbert space contraction of norm one. Finally let $q$ increase to infinity. In finite dimensions the matrix norms and the maps converge uniformly on bounded sets. The suprema in \eqref{scalar} converge to the supremum with numerator $r^2$, by monotone convergence of the scalar norms. Maximizing gives $1+\rho^2(1/m-1)$.
+\end{proof}
+
+\begin{corollary}\label{other}
+Let $\Phi$ act on the diagonal by an entrywise nonnegative matrix $K$ fixing the vector $v=(\sqrt{\pi_i})_i$ on both sides, and on each off-diagonal matrix unit by a scalar of modulus at most $\rho$. Suppose $\N{K-vv^\top}{\infty}\le\rho\le1$. With $\sigma=\di(\pi)$,
+\[
+ \N{(J_{\sigma,q}J_{\sigma,2}^{-1}\Phi)\otimes\Omega}{2\to q}
+ \le M_q(m,\rho)\N{\Omega}{2\to q}.
+\]
+The bound is sharp over this class.
+\end{corollary}
+\begin{proof}
+Apply $K$ to the diagonal of $U$ and multiply its off-diagonal entries by $\rho$. The resulting admissible array has mean $t$ and squared norm at most $t^2+\rho^2(\HS X^2-t^2)$. Use monotonicity in Lemma~\ref{support}. The reset in Hilbert--Schmidt coordinates attains the bound.
+\end{proof}
+
+There is also a dual pair of exponents for which the exact product formula follows. Write $q'=q/(q-1)$. The Hilbert--Schmidt adjoint of $R=T_{\sigma,\sqrt\rho}^{2,q}$ is $T_{\sigma,\sqrt\rho}^{q',2}$. Hence $RR^*=T_{\sigma,\rho}^{q',q}$. For any such $R$,
+\[
+ \N{RR^*}{q'\to q}=\N{R}{2\to q}^2,
+\]
+by submultiplicativity and by testing $\tr(Y^*RR^*Y)=\HS{R^*Y}^2$ on a norming $Y$ of $q'$-norm one. Applying this identity to the product of the $R_i$ gives the weighted $q'\to q$ norm $\prod_i M_q(m_i,\sqrt{\rho_i})^2$.
+
+\section{A trace expansion with separate block weights}\label{tracepart}
 
 For a rectangular matrix $W$ write $\mathcal D(W)=
 \left(\begin{smallmatrix}0&W\\ W^*&0\end{smallmatrix}\right)$.
@@ -226,530 +312,499 @@ Set zero blocks to zero and take complex powers on supports, with value zero on 
 At $r=4$ this is just \eqref{boundary}. Divide \eqref{identity} by two. Each undilated block of $R$ occurs in both orientations, giving the average in \eqref{taylor}.
 \end{proof}
 
-\section{The exact scalar deficit}\label{sec:bin}
+\subsection{Keeping the two spectral weights}
 
-Write $L=(1-m)/m\ge1$ and use continuous values at $L=1$. Define, for $s\ge1$,
-\begin{align}
- F_L(s)&=s^2\log s^2-(s^2+L)\log\frac{s^2+L}{1+L},\notag\\
- k_L(s)&=\frac{L\log L}{L-1}
-       -\log\frac{(1+L)s^2}{s^2+L}-\frac{2L}{s^2+L}.\label{kernel}
-\end{align}
+Return to Theorem~\ref{block}, with $2<q\le4$, equality in \eqref{array}, and $\sqrt m\,n<t<n$. Define $b,h$ by \eqref{anchor}. Then $b,h>0$. Write
+\[
+ B=bV+\sqrt m\,hN,\qquad
+ \HS N=1,\qquad\tr(VN)=\sqrt m .
+\]
+Indeed $\HS{B-bV}^2=n^2-2bt+b^2=mh^2$. The signs of the diagonal entries of $N$ matter.
 
-\begin{lemma}\label{binary}
-For $x>1$,
-\begin{equation}\label{deficit}
- \mathcal B_L(x):=\frac{L\log L}{L-1}-\frac{F_L(x)}{(x-1)^2}
-       =\int_0^1 2(1-u)k_L(1+u(x-1))\,du\ \ge0 .
+Write $Z_{ii}=\N{Z_{ii}}q U_i$ with $\N{U_i}q=1$, choosing an arbitrary unit direction at a zero block. In Proposition~\ref{trace} take $r=q$ and $A_{ii}=b\pi_i^{1/q}U_i$. Then
+\[
+ h_{ij}^2=mh^2 N_{ij}^2(\pi_i\pi_j)^{-\delta_q},
+ \qquad H^2\le m^{2/q}h^2 .
+\]
+The first two terms on the right of \eqref{taylor} are $b^q+qb^{q-1}mh$. For the linear term we have used
+\[
+ \Re\tr(|A|^{q-2}A^*R)
+  =b^{q-1}\sum_i\sqrt{\pi_i}(B_{ii}-b\sqrt{\pi_i})=b^{q-1}mh .
+\]
+Put $e=q-2$, $\lambda=e/2$, $y=h/b$, $s=1+uy$ and $D_i=(\pi_i/m)^{1/q}\in[1,w]$. Choose $a(u)=uy$ in \eqref{lambda}. This gives
+\[
+ \Lambda_{ij}^2\le b^2m^{2/q}s
+   \big(\big((1-u)D_i+uD_j\big)^2+s-1\big).
+\]
+For $D,F>0$ define
+\[
+ P_u(D,F;s)=\frac12\sum_{\theta\in\{u,1-u\}}^{\!*}
+ \left[\frac{s}{DF}
+  \big(\big((1-\theta)D+\theta F\big)^2+s-1\big)\right]^\lambda ,
+\]
+where the two summands are counted with multiplicity. Substitution into \eqref{taylor} gives
+\begin{equation}\label{corner}
+ \frac{\N Zq^q}{b^q}\le 1+qmy+
+ q(q-1)my^2\sum_{ij}N_{ij}^2\int_0^1(1-u)P_u(D_i,D_j;1+uy)\,du.
 \end{equation}
-In particular $-\log m\le (1-m)c(m)$.
+
+For fixed $u,s$ the expression inside the power is a sum of monomials with nonnegative coefficients. Its logarithm is convex in $(\log D,\log F)$ by the log-sum-exp inequality. Positive powers preserve this logarithmic convexity and therefore give convex functions. After integration we need only the corners of $[1,w]^2$. Crucially, the convex combination of the corners can be chosen independently of $u$. For equal corners $P_u(D,D;s)\le s^e$, so the corresponding bound in \eqref{corner} is at most
+\[
+ F_q(y)=1-m+m(1+y)^q .
+\]
+For a mixed corner the bound $P_u(1,w;s)\le s^e$ can already fail near $u=0$. At $u=0$ its value is $(w^\lambda+w^{-\lambda})/2>1$. We use a second comparison before integrating.
+
+\section{The mixed corner}\label{mixedcorner}
+
+Set
+\[
+ Q(z)=1+m z(2+a_q z),\qquad W(z)=Q(z)^{q/2}.
+\]
+The scalar inequality gives $F_q(z)\le W(z)$, with equality at $0$ and $d_q$. Since $m(1+a_qz)^2=a_q Q(z)-(a_q-m)$, we have
+\begin{equation}\label{curvature}
+ \frac{W''(z)}{q(q-1)m}
+ = Q(z)^\lambda\left(a_q-\frac{e(a_q-m)}{(1+e)Q(z)}\right).
+\end{equation}
+
+For $s\ge1$ define
+\[
+ G(s)=\left[\frac{s}{w}
+ \left(s+\frac{w^2-1}{2}-c(w-1)^2\right)\right]^\lambda .
+\]
+Choose the correction $c$ by the rule
+\begin{equation}\label{choices}
+ c=\begin{cases}
+  1/6,&1<e\le2,\ s\le w,\\
+  1/5,&0<e\le1,\ s\le w,\ w\le4/3,\\
+  1/7,&0<e\le1,\ s\le w,\ w>4/3,\\
+  0,&0<e\le2,\ s>w .
+ \end{cases}
+\end{equation}
+
+\begin{lemma}\label{mixfinite}
+For every $y>0$,
+\begin{align}
+ \int_0^1(1-u)P_u(1,w;1+uy)\,du
+ &\le\int_0^1(1-u)G(1+uy)\,du ,\label{avg}\\
+ G(1+z)&\le W''(z)/(q(q-1)m)\qquad(z\ge0).\label{curv}
+\end{align}
+\end{lemma}
+
+We prove \eqref{avg} here. The proof of \eqref{curv} in Appendix~\ref{cert} reduces it to fifteen explicit polynomials with nonnegative coefficients.
+
+\begin{proof}[Proof of \eqref{avg}]
+First take $0<e\le1$. Concavity of the $e$th power and convexity of $a\mapsto\sqrt{a^2+s-1}$ give
+\[
+ P_u(1,w;s)\le
+ \left[\frac{s+\sqrt{s(s+w^2-1)}}{2\sqrt w}\right]^e.
+\]
+Indeed the two arguments of the square-root function before scaling are $1+u(w-1)$ and $w-u(w-1)$, with fixed sum. Squaring the base gives exactly the expression inside the power defining $G$ with coefficient
+\[
+ c_*(s)=\frac{(w+1)^2}{4\big(\sqrt s+\sqrt{s+w^2-1}\big)^2}.
+\]
+For $s\le w$ one has $c_*(s)\ge c_*(w)\ge1/7$. On bringing the radical to one side and squaring, the last claim reduces with $v=w-1$ to
+\[
+ 9v^4+8v^3+8v^2+224v+336\ge0 .
+\]
+For $0\le v\le1/3$ the analogous test for $1/5$ gives
+$v^4-56v^3-216v^2-160v+80\ge0$. This polynomial decreases there to $49/81$. In both tests the side compared to the radical before squaring is positive. Thus the bound holds pointwise.
+
+Now take $1<e\le2$. By concavity of the $\lambda$th power, $P_u(1,w;s)$ is at most the expression for $G(s)$ with coefficient $u(1-u)$. Use the tangent with respect to this coefficient at $1/6$. Let $G_0$ denote the expression with coefficient $1/6$ for all $s$. We have $G_0\le G$. The excess over $G_0(s)$ is at most a positive constant times
+\[
+ \big(1/6-u(1-u)\big)g(s),\qquad
+ g(s)=s^\lambda(s+K)^{\lambda-1},\quad
+ K=(w^2-1)/2-(w-1)^2/6 .
+\]
+Here $g$ is increasing and concave. Indeed $g'/g=\lambda/s+(\lambda-1)/(s+K)\ge0$, and
+\[
+ \frac{g''}{g}=(\lambda-1)
+ \left(\frac{\lambda}{s^2}+\frac{2\lambda}{s(s+K)}
+                       -\frac{2-\lambda}{(s+K)^2}\right)\le0
+\]
+since $4\lambda\ge2$. The primitive $J(u)=u(1-u)^2(3u-2)/12$ of $(1-u)(u(1-u)-1/6)$ vanishes at both ends and has negative integral. Put $h(u)=g(1+uy)$. Since $h'$ is nonnegative and decreasing, integration by parts bounds the integrated excess, up to its positive factor, by $\int_0^1 J h'\le h'(2/3)\int_0^1 J\le0$. This proves \eqref{avg}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{block} for $2<q\le4$]
+For $y\le d_q$, \eqref{avg} and \eqref{curv} bound the mixed contribution, including the two initial terms of \eqref{corner}, by $W(y)$. This gives the inner piece of \eqref{env}. For $y\ge d_q$ we need the smaller bound $F_q(y)$. Put
+\[
+ D(z)=G(1+z)-(1+z)^e,\qquad I(y)=\int_0^y (y-z)D(z)\,dz .
+\]
+At $y=d_q$, \eqref{curv} gives $q(q-1)m I(d_q)\le W(d_q)-F_q(d_q)=0$, since $W$ and $F_q$ agree to first order at zero. The sign of $D(z)$ is the sign of
+\[
+ (w+1)/2-c(w-1)-(1+z).
+\]
+It changes just once, from positive to negative, before $1+z=w$. The possible switch to $c=0$ occurs in the negative region. Writing $z_0$ for the zero, we have
+\[
+ (d_q-z_0)\int_0^{d_q}D(z)\,dz\le I(d_q).
+\]
+Thus $I'(d_q)\le0$ and $I$ continues to decrease for $y\ge d_q$. In \eqref{corner} the difference from $F_q(y)$ at the mixed corner is at most $q(q-1)m I(y)$. This proves the outer bound. The equal corners were bounded by $F_q$ throughout.
+\end{proof}
+
+\section{Halving the exponent}\label{doubling}
+
+Suppose $q>4$, put $p=q/2$ and assume Theorem~\ref{block} at $p$. Our aim is to use it on $Z^*Z$. With a uniform state, ordinary matrix multiplication controls its block norm array. With a nonuniform state, a block from a rare row to a frequent column and the reverse block incur different weights. We use both Gram matrices, whose Schatten $p$-norms are equal. This makes the cost symmetric while retaining a saving in the terms of degree three and four.
+
+Throughout this section keep $m<1/2$ and $\sqrt m\,n<t<n$. We use \eqref{anchor} and $B=bV+\sqrt m\,hN$ as before. Abbreviate
+\[
+ d=d_q,\quad a=a_q,\quad A=A_p,\quad
+ v=w^{p-1},\quad c=ma^2-a_p .
+\]
+Here $a_p=a/(w^2+1)$, since $L^{2/p}=w^4$. In particular,
+\begin{equation}\label{CD}
+ A=\frac{w^2(v^4-1)}{v^2(w^4-1)},\qquad
+ cd^2=\frac{2(w^2v^2-1)w^2(v^2-1)}{(1+w^2v^2)(w^2+1)}>0 .
+\end{equation}
+
+\subsection{What squaring costs on two atoms}
+
+The values $b+h,b$ square to $(b+h)^2,b^2$. Write $t_0,n_0$ for the mean and root mean square of this new pair. Thus $t_0=n^2$ and $n_0^2=m(b+h)^4+(1-m)b^4$. We have the identity
+\begin{equation}\label{exactgap}
+ \res_{A_q}(t,n)^2-\res_A(t_0,n_0)=mh^2 c(h-db)^2 .
+\end{equation}
+To check it, square $b^2+2mbh+ma h^2$ and subtract
+\[
+ b^4+2mb^2(2bh+h^2)+ma_p(2bh+h^2)^2 .
+\]
+Use $m(ad+2)=1$ and $a_p=a/(d+2)$. The square in \eqref{exactgap} vanishes exactly at the second contact for positive $h$. This is where estimates based solely on the smallness of a perturbation lose their force.
+
+\subsection{The two orientations}
+
+Set $D_i=(\pi_i/m)^{1/q}$, $P=\di(D_i^{-1})$ and $R=\di(D_i^{1-p})$. For $Z^*Z$, a block norm array admissible at exponent $p$ is
+\begin{equation}\label{F}
+ F=m^{-1/2}P^{1/2}B^\top R B P^{1/2}.
+\end{equation}
+Indeed, the $(i,j)$ block of $Z^*Z$ is $\sum_k Z_{ki}^* Z_{kj}$. Apply Schatten H\"older to each product, using $2p=q$. The remaining weights on $i,j$ are $\pi_i^{-1/(2q)},\pi_j^{-1/(2q)}$ and the middle weight is $\pi_k^{-\delta_q}$, giving \eqref{F}. For $ZZ^*$ use the same formula with $B$ transposed. No symmetry of $B$ is assumed.
+
+Denote arithmetic averaging over these two choices by $\avg$. In the first orientation write
+\begin{align}
+ F&=b^2V+\sqrt m\,bhJ+\sqrt m\,h^2K,\notag\\
+ J_{ij}&=\sqrt{D_i/D_j}\,N_{ij}+\sqrt{D_j/D_i}\,N_{ji},
+ &K&=P^{1/2}N^\top R N P^{1/2} .\label{JK}
+\end{align}
+For the other replace $N$ everywhere by $N^\top$. Define $t_F=\tr(VF)$, $n_F=\HS F$. In either orientation $\tr(VJ)=2\sqrt m$.
+
+For an ordered pair $(i,j)$ put $r=\max(D_i,D_j)/\min(D_i,D_j)$ and $k=r^{p-1}$. Use $\mathbb E$ for averaging with the fixed probability weights $N_{ij}^2$ and set
+\begin{equation}\label{losses}
+ G=\mathbb E\frac{(k-1)^2}{k},\qquad
+ H=\mathbb E\frac{(r-1)^2}{r},\qquad
+ \eta=\tfrac12\mathbb E(1-1/k).
+\end{equation}
+
+\begin{lemma}\label{average}
+For every $D\ge1$,
+\begin{align}
+ \avg\,\res_D(t_F,n_F)-\res_D(t_0,n_0)
+ \le mh^2\big[b^2(G+DH)-D\eta(4bh+h^2)\big].\label{averaged}
+\end{align}
 \end{lemma}
 
 \begin{proof}
-Let $G(x)=(L\log L/(L-1))(x-1)^2-F_L(x)$. We have $G(1)=G'(1)=0$, $G''(x)=2k_L(x)$ and
+In the first orientation,
 \[
- G'''(x)=-\frac{4L(L-x^2)}{x(x^2+L)^2}.
+ \frac{\tr(VK)}{\sqrt m}=\sum_{ij}(D_j/D_i)^{p-1}N_{ij}^2.
 \]
-Taylor's formula gives the identity. When $L=1$, $G''$ increases from zero. For $L>1$, substitution gives $G(L)=G'(L)=0$. Also $G''(1)>0$ since $\log L>2(L-1)/(1+L)$, as follows by differentiation. The function $G''$ strictly decreases up to $x=\sqrt L$ and then strictly increases. By Rolle's theorem $G'$ has a zero in $(1,L)$ besides its zeros at $1,L$. Consequently $G''$ has exactly two zeros, one between each successive pair of these three zeros of $G'$. Thus $G$ first increases, then decreases to zero at $L$, then increases. This proves \eqref{deficit}. Letting $x$ tend to infinity gives the final assertion since $L\log L/(L-1)=(1-m)c(m)$.
+Averaging replaces each power by $(k+1/k)/2$. Hence
+\[
+ \avg\,t_F=t_0+mh^2G/2,\qquad
+ \avg\,t_F^2\ge t_0^2+t_0mh^2G .
+\]
+Expanding the square of $J$ and using $\sum N_{ij}N_{ji}\le1$ gives $\avg\,\HS J^2\le4+H$.
+
+For the two higher terms put $S=N^\top R N\ge0$. The two summands in $J$ have equal pairing with the symmetric matrix $K$. By \eqref{JK},
+\[
+ \tfrac12\langle J,K\rangle_F=\langle NP,S\rangle_F\le\HS S\le\tr S,
+ \qquad \HS K^2\le\HS S^2\le(\tr S)^2\le\tr S .
+\]
+Here $\langle\cdot,\cdot\rangle_F$ is the real Frobenius pairing, $\HS{NP}\le1$ and $\tr S\le1$. On averaging, a pair contributes $(D_i^{1-p}+D_j^{1-p})/2\le(1+1/k)/2$ to the trace per unit weight. Therefore each of the two quantities on the left has average at most $1-\eta$.
+
+Expand the squared norm in \eqref{JK}. Subtracting $n_0^2$ now gives
+\[
+ \avg\,n_F^2-n_0^2\le
+ mh^2\big[b^2(G+H)-\eta(4bh+h^2)\big].
+\]
+Multiply by $D$ and use the estimate for $\avg\,t_F^2$ with coefficient $-(D-1)$. Since $t_0\ge b^2$, the coefficient on $b^2G$ reduces to one.
 \end{proof}
 
-The function $k_L$ can be negative even though its average in \eqref{deficit} is nonnegative. This distinction will matter at the corners corresponding to equal weights.
+\subsection{Controlling the loss}
 
-For $w_1,w_2,s\ge1$ and $0\le u\le1$ put
-\begin{align}
- d_{12}&=(1-u)w_1+uw_2,\qquad d_{21}=(1-u)w_2+uw_1,\notag\\
- \psi(w_1,w_2;s,u)
- &=\frac12\log\frac{(d_{12}^2+s-1)(d_{21}^2+s-1)}
-                            {s^2 w_1^2 w_2^2}.\label{psi}
-\end{align}
-
-\begin{lemma}[Mixed weights]\label{mixed}
-For every $w>1$, $s\ge1$ and $0\le u\le1$,
-\begin{equation}\label{point}
- \psi(1,w;s,u)\le k_{w^2}(s).
-\end{equation}
+\begin{lemma}\label{twoloss}
+The quantities in \eqref{losses} satisfy
+\[
+ 2(G+AH)\le cd^2,\qquad G+AH\le 2Ad\eta .
+\]
 \end{lemma}
 
 \begin{proof}
-Use $z=1/w$, $v=w/s$, so $0<z<1$ and $zv\le1$. Put
+For $r>1$ the expression
 \[
- B(z)=\frac{(1-z)(1+3z)}4,\quad M=z+B(z)v,\quad
- E=z^2+z(1-z^2)v .
+ P(r)=\frac{(k-1)^2}{k}+A\,\frac{(r-1)^2}{r}
 \]
-With $T=4u(1-u)$, direct multiplication gives
+increases with $r$. So does $P(r)/(1-1/k)$. Its first term is $k-1$, and in the second term the factor
 \[
- \exp(2\psi)=(1-T)E+TM^2-\frac{(1-z)^4v^2}{16}T(1-T).
+ \frac{(r-1)^2}{r(1-1/k)}
+  =(r-1)\frac{1-1/r}{1-(1/r)^{p-1}}
 \]
-Indeed the two normalized factors are $z+v[(z+(1-z)u)^2-z^2]$ and its value at $1-u$. It suffices to bound $M$ and $\sqrt E$ separately.
+increases by convexity of $x^{p-1}$, applied to the secant from $1/r$ to $1$. Since $1\le r\le w$, it suffices to check
+\[
+ 2P(w)\le cd^2,\qquad P(w)\le Ad(1-1/v).
+\]
+At $r=1$ the original pointwise inequalities hold by equality.
 
-Since $-\log z\ge2(1-z)/(1+z)$, the right side of \eqref{point} is
+For clarity we give the small polynomial test for both endpoints. On using \eqref{CD}, the differences $cd^2-2P(w)$ and $Ad(1-1/v)-P(w)$ are respectively
+\[
+ \frac{2(v-1)(vw-1)U}{v^2(w+1)(w^2+1)(v^2w^2+1)},\qquad
+ \frac{(v-1)W}{v^3(w+1)(w^2+1)}
+\]
+with
 \begin{align*}
- \log\frac{1+v^2}{1+z^2}-\frac{2z^2\log z}{1-z^2}-\frac{2v^2}{1+v^2}
- &\ge \log(1+v^2)-\frac{2v^2}{1+v^2}+b(z),\\
- b(z)&=\frac{4z^2}{(1+z)^2}-\log(1+z^2).
+ U={}&v^4(w^4+w^2)+v^2(w^4+w^2-w+1)-v(w+1)^2+w^2-w,\\
+ W={}&v^4(w^3+w)-v^3(w^3+2w^2+1)+v^2(w^3+2w+1)\\
+     &{}-v(w^2-w)-w^3-w^2 .
 \end{align*}
-The lower bound decreases in $v$ up to $v=1$, whereas both $M$ and $E$ increase. Thus it suffices to treat $1\le v\le1/z$. In this range
-\[
- M^2-E=\frac{v(1-z)^2}{16}\big[(1+3z)^2v-8z\big]\ge0 ,
-\]
-because $(1+3z)^2-8z=(1-z)^2+8z^2$.
-
-Let $g(z,v)$ be the lower bound minus $\log M$. At fixed $v$ its derivative in $z$ is nonpositive, by the two identities below.
-\begin{align*}
- \frac{1+B'(z)v}{z+B(z)v}-\frac{2(1-z)}{(1+z)^2}
-   &=\frac{(1+3z^2)(1-zv)}{(1+z)^2(z+B(z)v)},\\
- \frac{2(1-z)}{(1+z)^2}-b'(z)
-   &=\frac{2(1-z)^3}{(1+z)^3(1+z^2)} .
-\end{align*}
-Increase $z$ to $1/v$. On the resulting boundary
-\[
- g(z,1/z)=\log4-\log z-2\log(1+z)+\frac{4z^2}{(1+z)^2}-\frac2{1+z^2}.
-\]
-Its derivative is
-\[
- -\frac{(1-z)^2(1+7z+10z^2+14z^3+5z^4+3z^5)}
-           {z(1+z)^3(1+z^2)^2}.
-\]
-The boundary value is zero at $z=1$, so $g$ is nonnegative throughout the required region.
+In $U$ substitute $w=1+x$, $v=1+y$. In $W$ substitute $w=1+x$, $v=1+x+y$. Expansion gives respectively 24 and 28 positive coefficients and no negative ones. This applies because $v\ge w>1$. Averaging proves the claims.
 \end{proof}
 
-\begin{corollary}\label{corners}
-For $1\le w_i,w_j\le\sqrt L$ and $x>1$,
-\begin{equation}\label{integral}
- \int_0^1 2(1-u)\psi(w_i,w_j;1+u(x-1),u)\,du\le\mathcal B_L(x).
-\end{equation}
-\end{corollary}
+\begin{proof}[Completion of Theorem~\ref{block}]
+The induction hypothesis gives $\N Zq^4\le\EE_p(t_F,n_F)$ for \emph{each} orientation. We may therefore take a common supporting line and then average.
 
+First use the line $\res_A$. Write $P_0=G+AH$. By Lemma~\ref{twoloss},
+\[
+ b^2P_0-A\eta(4bh+h^2)
+ \le P_0(b-h/d)^2\le c(h-db)^2 .
+\]
+The first inequality uses $P_0\le2Ad\eta$ on the cross term. Lemma~\ref{average} and \eqref{exactgap} now give
+$\N Zq^4\le\res_{A_q}(t,n)^2$. This suffices for $h\le db$.
+
+If $h\ge db$, set $y=h/b$ and $s=(1+y)^2\ge w^4=L^{2/p}$. Take the line \eqref{tangent} for exponent $p$ at ratio $s$. Write $D=B_p(s)$. We claim
+\begin{equation}\label{balance}
+ G+DH\le D\eta(4y+y^2).
+\end{equation}
+If $D\ge A$, multiply the second inequality of Lemma~\ref{twoloss} by $D/A$ and use $y\ge d$. If $D<A$, then $G+DH\le2Ad\eta$, and Lemma~\ref{support} gives
+\[
+ D(2y+y^2/2)\ge D(s-1)/2\ge A(w^4-1)/2\ge Ad .
+\]
+This proves \eqref{balance}. In Lemma~\ref{average} the entire right side is now nonpositive. The squared binary values have ratio exactly $s$, so the tangent is exact there. Consequently
+\[
+ \N Zq^4\le C_p(s)\,\avg\,\res_D(t_F,n_F)
+ \le C_p(s)\res_D(t_0,n_0)
+ =\big((1-m)b^q+m(b+h)^q\big)^{4/q}.
+\]
+This gives the outer piece of \eqref{env}. Iterated halving reaches $(2,4]$ after finitely many steps.
+\end{proof}
+
+\section{The logarithmic Sobolev endpoint}\label{entropy}
+
+In the coordinates $X=\sigma^{1/4} A\sigma^{1/4}$, the map at $\rho=0$ is the orthogonal projection onto $\sqrt\sigma$ in Hilbert--Schmidt space. For a product $\Sigma=\bigotimes_{i=1}^n\sigma_i$ with local dimensions at least two, the corresponding projections are
+\[
+ P_i X=\sqrt{\sigma_i}\otimes\tr_i\big[(\sqrt{\sigma_i}\otimes I)X\big].
+\]
+Here $\tr_i$ traces out site $i$ and the tensor factors are returned to their original positions. Write $m_i=\lambda_{\min}(\sigma_i)$ and put
+\[
+ c(m)=\frac{\log((1-m)/m)}{1-2m}\quad(0<m<1/2),\qquad c(1/2)=2 .
+\]
+For a density matrix $\omega$ use $D(\omega\|\Sigma)=\tr[\omega(\log\omega-\log\Sigma)]$, with $0\log 0=0$.
+
+\begin{theorem}\label{LS}
+Let the independent resets have rates $\gamma_i>0$. Every matrix $X$ of Hilbert--Schmidt norm one satisfies
+\begin{equation}\label{sharp}
+ \frac{D(XX^*\|\Sigma)+D(X^*X\|\Sigma)}2
+ \ \le\ \sum_{i=1}^n c(m_i)\HS{X-P_iX}^2 .
+\end{equation}
+In particular the largest $\alpha$ such that
+\[
+ \alpha D(X^2\|\Sigma)\le\sum_i\gamma_i\HS{X-P_iX}^2
+ \qquad (X\ge0,\ \HS X=1)
+\]
+is $\min_i\gamma_i/c(m_i)$.
+\end{theorem}
+
+For identical sites and unit rates this answers the question stated in \cite{zoo}. Beigi, Datta and Rouz\'e \cite[Theorem~25]{bdr} computed the one-site constant and treated products of qubit resets. We include a proof at the level of local entropies, since it allows a different semigroup on the remaining factors.
+
+\subsection{Resolving a site}
+
+Let $X=(X_{ij})$ resolve one site, in the eigenbasis of its state. Write $p_i$ for the eigenvalues, $m=\min_i p_i$ and $b_{ij}=\HS{X_{ij}}$. If $\HS X=1$, the numbers $b_{ij}^2$ form a probability distribution. For $\HS U=1$, let $S(U)$ be the entropy of its squared singular values,
+\[
+ S(U)=-\tr\big[U^*U\log(U^*U)\big].
+\]
+Define the entropy loss and the weighted local contribution by
+\begin{align}
+ \ell(X)&=S(X)-\sum_{ij}b_{ij}^2 S(X_{ij}/b_{ij}),\label{ell}\\
+ E_p(X)&=-\ell(X)-\sum_{ij}b_{ij}^2\log\sqrt{p_i p_j} .\label{localE}
+\end{align}
+Terms in \eqref{ell} and \eqref{localE} with $b_{ij}=0$ are set to zero. The loss $\ell$ is nonnegative. Indeed, splitting $X$ into block rows decomposes $X^*X$ into a mixture of the normalized row densities. Within each row use the density on the other side to split into blocks. Entropy concavity applies at both steps, since the two densities of every rectangular matrix have the same nonzero spectrum.
+
+\begin{theorem}\label{local}
+For every matrix of Hilbert--Schmidt norm one, partitioned into $d$ block rows and columns, put $t=\sum_i\sqrt{p_i}\,b_{ii}$. Then
+\begin{equation}\label{localbound}
+ E_p(X)\le c(m)(1-t^2).
+\end{equation}
+For $\sqrt m\le t\le 2\sqrt{m(1-m)}$ a sharper bound is
+\begin{equation}\label{nonlinear}
+ E_p(X)\le (1-m)b^2\log b^2+m(b+h)^2\log(b+h)^2,
+\end{equation}
+with $b,h$ from \eqref{anchor} at $n=1$. The bound in \eqref{nonlinear} is attained throughout this interval by scalar diagonal blocks.
+\end{theorem}
 \begin{proof}
-For fixed $s,u$, the function $\psi$ is convex in $(\log w_i,\log w_j)$. Each numerator factor is a sum of monomials with nonnegative coefficients, so its logarithm is a log-sum-exp, and the denominator contributes an affine function. The integral is convex in the same variables. At a corner with $w_i=w_j=w$, the integrand before weighting is $\log((w^2+s-1)/(s w^2))\le0$. Use Lemma~\ref{binary} there. At either remaining corner integrate \eqref{point} with $w=\sqrt L$ and use the identity in \eqref{deficit}. This also treats $L=1$ by the equal-corner case.
-\end{proof}
-
-\section{From the trace expansion to entropy}\label{sec:finish}
-
-\begin{proof}[Proof of Theorem~\ref{local}]
-Write $t=\sum_i\sqrt{p_i} b_{ii}$. By Cauchy--Schwarz, $0\le t\le1$. If $t\le\sqrt m$, nonnegativity of $\ell$ gives $E_p(X)\le-\log m\le c(m)(1-t^2)$ by Lemma~\ref{binary}. If $t=1$, all off-diagonal blocks vanish and $b_{ii}=\sqrt{p_i}$. The singular values are then a disjoint union over diagonal blocks, giving $\ell(X)=-\sum_i p_i\log p_i$ and $E_p(X)=0$.
-
-\emph{Matching the scalar input.}
-Suppose $\sqrt m<t<1$. Choose
+Write $X_{ij}=b_{ij}U_{ij}V_{ij}$ in normalized polar form on the nonzero blocks. For $r\ge2$ take
 \[
- h=\sqrt{\frac{1-t^2}{m(1-m)}},\qquad b=t-mh>0,\qquad x=1+h/b .
+ Z_{ij}(r)=b_{ij}(p_i p_j)^{(2-r)/(4r)}U_{ij}V_{ij}^{2/r}
 \]
-The two scalar values $b+h$ and $b$ with masses $m,1-m$ have mean $t$ and second moment one. Set
+and set zero blocks to zero. Then $Z(2)=X$, and the array in \eqref{array} at equality is the fixed array $(b_{ij})$. Differentiation at two gives
 \[
- e_{ij}=b_{ij}-b\sqrt{p_i}\,\mathbf1_{\{i=j\}},\qquad
- \sum_{ij}e_{ij}^2=1-2bt+b^2=mh^2 .
+ 2\left.\frac{d}{dr}\tr|Z(r)|^r\right|_{r=2}=E_p(X).
 \]
-Thus the distance from the block norm array to the diagonal array $b\,\di(\sqrt{p_i})$ exactly matches the scalar residual.
-
-\emph{A path preserving block directions.}
-Write $X_{ij}=b_{ij}U_{ij}V_{ij}$ in normalized polar form. For a zero block choose any matrix $U_{ij}V_{ij}$ of Hilbert--Schmidt norm one in polar form. Put $W_{ij}(r)=U_{ij}V_{ij}^{2/r}$, so that $\N{W_{ij}(r)}r=1$. Use
-\begin{align*}
- Z_{ij}(r)&=b_{ij}(p_i p_j)^{(2-r)/(4r)}W_{ij}(r),\\
- A_{ii}(r)&=b\,p_i^{1/r}W_{ii}(r),\qquad A_{ij}(r)=0\quad(i\ne j).
-\end{align*}
-In particular $Z(2)=X$. Differentiating the trace gives
-\begin{equation}\label{pathderiv}
- 2\left.\frac{d}{dr}\tr |Z(r)|^r\right|_{r=2}=E_p(X).
-\end{equation}
 To see this, the exponent contributes $-S(X)$ after doubling. Twice the path contribution is $4\Re\tr X^*Z'(2)$. In each block the derivative of the normalized direction contributes $b_{ij}^2S(X_{ij}/b_{ij})$ to this last expression, and the prefactor contributes $-b_{ij}^2\log\sqrt{p_i p_j}$. This also holds for singular inputs. On the dilation the scalar function $(r,y)\mapsto |y|^r$ is continuously differentiable near $r=2$, including at $y=0$. The trace derivative in the matrix variable follows, for example, by uniformly approximating its scalar derivative by polynomials on a compact interval and integrating. The block paths use fixed supports.
 
-Let $R=Z-A$ and set
+The same derivative is obtained from $\N{Z(r)}r^2$ because the trace at $2$ is one. By Lemma~\ref{support} and Theorem~\ref{block},
 \[
- H_r^2=\sum_{ij}e_{ij}^2(p_i p_j)^{(2-r)/(2r)} .
+ \N{Z(r)}r^2\le t^2+A_r(1-t^2),\qquad
+ A_2=1,\quad 2A'_2=c(m),
 \]
-Here $H_r$ is exactly $H$ in Proposition~\ref{trace} and $H_2^2=mh^2$. The first two terms of \eqref{taylor} are $b^r+r b^{r-1}(t-b)$ since
-\[
- \tr\big[|A|^{r-2}A^*R\big]=b^{r-1}\sum_i\sqrt{p_i}(b_{ii}-b\sqrt{p_i}).
-\]
-These are also the first two terms of the scalar expansion
-\begin{align}
- F(r)&=(1-m)b^r+m(b+h)^r\notag\\
- &=b^r+r b^{r-1}(t-b)
-       +r(r-1)mh^2\int_0^1(1-u)(b+uh)^{r-2}\,du .\label{scalarpath}
-\end{align}
+where the last identity follows directly from \eqref{params}. This proves \eqref{localbound}. For the stated interval in \eqref{nonlinear}, $h\ge (L-1)b\ge d_r b$. Differentiating the outer piece of \eqref{env} gives \eqref{nonlinear}. To attain it put the larger value $b+h$ on one least atom, put $b$ on the others and multiply each value by the square root of its probability.
+\end{proof}
 
-\emph{Comparing the remainders.}
-In \eqref{lambda} choose $a=uh/b$, so that $s=1+a=1+u(x-1)$. The expression $u^2H_r^2/a$ extends continuously to zero. With $w_i=\sqrt{p_i/m}$, write $d_{ij}=(1-u)w_i+uw_j$. We get
-\begin{equation}\label{limit}
- \Lambda_{ij}(2)^2=s b^2m(d_{ij}^2+s-1).
+\subsection{Products and a KMS-symmetric partner}\label{chain}
+
+For any faithful state $\tau$ and any square matrix $X$ with $\HS X=1$, abbreviate the left side of \eqref{sharp} for that state to $D_\tau(X)$. Thus
+\[
+ D_\tau(X)=-S(X)-\tfrac12\tr\big[(XX^*+X^*X)\log\tau\big] .
+\]
+Let $\sigma=\di(p_i)$ and partition $X$ according to the first factor of $\sigma\otimes\tau$. Each block now acts on the second system. The logarithm of the product splits as a sum. Expanding the traces gives the exact chain rule
+\begin{equation}\label{chainrule}
+ D_{\sigma\otimes\tau}(X)=E_p(X)+\sum_{ij}b_{ij}^2D_\tau(X_{ij}/b_{ij}).
 \end{equation}
-Subtract \eqref{scalarpath} from \eqref{taylor} and write $mh^2=\sum e_{ij}^2$ in the scalar integral. The factor multiplying $e_{ij}^2$ inside the difference of the two integrals, apart from $r(r-1)(1-u)$, is
+The first projection satisfies
+\begin{equation}\label{proj}
+ \HS{P_1X}=\HS{\sum_i\sqrt{p_i}\,X_{ii}}\le t .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{LS} from Theorem~\ref{local}]
+Use \eqref{localbound} and \eqref{proj} on the first term of \eqref{chainrule}. This gives a bound $c(m)\HS{X-P_1X}^2$. Apply induction to each normalized block in the second term. For every remaining site $k$, $P_k$ acts block by block, so its squared distances add up to $\HS{X-P_kX}^2$. The induction starts with a one-dimensional auxiliary system, where $D_\tau$ vanishes. Retaining arbitrary matrices in \eqref{sharp} is essential here since even the blocks of a positive input can fail to be self-adjoint.
+
+For sharpness take $\sqrt{\sigma_j}$ at all sites except one, say $i$. At that site write $p_1=m=m_i$ and use a positive diagonal matrix with squared entries
 \[
- (p_i p_j)^{(2-r)/(2r)}
-     \frac{\Lambda_{ij}(r)^{r-2}+\Lambda_{ji}(r)^{r-2}}2
-       -(b+uh)^{r-2}.
+ 1-m,\qquad \frac{m p_j}{1-m}\quad (2\le j\le d).
 \]
-It vanishes at $r=2$. Twice its derivative there equals
+Its relative entropy is $(1-2m)\log((1-m)/m)$ and its squared distance to the projection is $(1-2m)^2$. The same example gives equality in \eqref{localbound}. When $m=1/2$, take squared entries $1/2\pm\varepsilon$. The entropy is $2\varepsilon^2+O(\varepsilon^4)$ and the squared distance is $\varepsilon^2+O(\varepsilon^4)$. Testing a minimizing site proves the formula for the rates.
+\end{proof}
+
+The partner in \eqref{chainrule} may have dynamics quite different from a reset. Here is a useful consequence. For a quantum Markov semigroup $\Phi_s$ with faithful invariant state $\tau$, put $J(A)=\tau^{1/4} A\tau^{1/4}$. We use KMS symmetry to mean self-adjointness of $T_s=J\Phi_s J^{-1}$ on Hilbert--Schmidt space. Write $T_s=e^{-s\mathcal L}$ and $\mathcal E(Y)=\tr[Y^*\mathcal L(Y)]$. The semigroup is completely positive in these coordinates and fixes $\sqrt\tau$.
+
+\begin{corollary}\label{partner}
+Suppose the partner obeys $\alpha D_\tau(Y)\le\mathcal E(Y)$ for positive $Y$ with $\HS Y=1$, with optimal $\alpha>0$. On adjoining an independent reset of rate $\gamma$ and smallest stationary weight $m$, the optimal order-two constant becomes $\min\{\alpha,\gamma/c(m)\}$.
+\end{corollary}
+
+\begin{proof}
+We first extend the partner inequality to general matrices. Put $U=|Y^*|$ and $V=|Y|$. By polar decomposition the two matrices
 \[
- \log\frac{\Lambda_{ij}(2)\Lambda_{ji}(2)}{\sqrt{p_i p_j}\,(b+uh)^2}
-   =\psi(w_i,w_j;s,u)
+ C_\pm=\begin{pmatrix} U&\pm Y\\ \pm Y^*& V\end{pmatrix}
 \]
-by \eqref{limit}. The factors $\Lambda_{ij}$ stay uniformly positive and continuous up to $u=0$ for $r$ near two. The difference quotients therefore converge uniformly. Both traces have value one at two and the upper bound agrees there. Taking right derivatives gives
+are positive. Hence $\tr[C_-(\id_2\otimes T_s)(C_+)]\ge0$ for $s\ge0$, with equality at zero. Differentiation at zero gives
+\[
+ 2\mathcal E(Y)\ge\mathcal E(U)+\mathcal E(V).
+\]
+Since $D_\tau(Y)=\tfrac12(D_\tau(U)+D_\tau(V))$, the extension follows. Apply this extended inequality in \eqref{chainrule} and sum the partner energies over the blocks. Equations \eqref{localbound} and \eqref{proj} give the other term just as before. Testing one factor at a time with the stationary square root on its partner gives optimality.
+\end{proof}
+
+\appendix
+\section{A polynomial certificate for the curvature comparison}\label{cert}
+
+This appendix proves \eqref{curv}. The calculation has two steps. A tangent inequality removes the nonintegral power, leaving a quadratic in the distance from the constant input. We then bound its three coefficients by rational functions and check the resulting polynomials. After denominators are cleared, the certificate uses only integer arithmetic. We give the substitutions and a coefficient recurrence so that the test can be reproduced independently of the supplied program.
+
+\subsection{Removing the power}
+
+Keep $e=q-2\in(0,2]$, $s=1+z$, $\lambda=e/2$. For the rest of this appendix write
+\[
+ x=1/w,\qquad u=1-x,\qquad v=xz,\qquad
+ K=(1-x^2)/2-cu^2 .
+\]
+Here $u$ is a spectral variable. It is unrelated to the variable of integration in \eqref{avg}. Use $\tau=u$ for the three cases with $c>0$ and $\tau=2u/3$ when $c=0$. In the latter case we need only $v\ge u$ because $s\ge w$. Define
+\[
+ R=x^e,\quad X=1+x^2R,\quad
+ g=\frac{x^2(1-R)}{e(1-x^2)},\quad J=\frac{x^2R^2}{X}.
+\]
+We have $m=x^2R/X$, $Ra_q=1+eg$, $Rm=J$, and
+\[
+ Q=1+\frac{2xRv+(1+eg)v^2}{X}.
+\]
+By \eqref{curvature}, on raising \eqref{curv} to the power $2/e$ and multiplying by $x^2$, the desired inequality becomes
+\begin{equation}\label{target}
+ (x+v)(x^2+xv+K)\le Q\,Y^{2/e},\qquad
+ Y=1+eg-\frac{e(1+eg-J)}{(1+e)Q}>0 .
+\end{equation}
+Write $U=\exp(e\tau)$ and $H=(U-1)/e$. The tangent to $y^{2/e}$ at $1$ gives
 \begin{align*}
- E_p(X)-2F'(2)
- &\le\sum_{ij}e_{ij}^2\int_0^1 2(1-u)\psi(w_i,w_j;s,u)\,du\\
- &\le mh^2\mathcal B_L(x).
+ \exp(2\tau)QY^{2/e}
+ &\ge Q\left(1+\frac{2}{e}(UY-1)\right)\\
+ &= 1+\frac{2}{1+e}\big(H-1+U(g+J)\big)
+   +\big(1+2H+2Ug\big)\frac{2xRv+(1+eg)v^2}{X}.
 \end{align*}
-In the last line we used $m\le p_i\le1-m$ and Corollary~\ref{corners}. Finally $b^2(x^2+L)=1+L$, so
+The choice of $\tau$ leaves separate coefficients for the constant term and the quadratic increase with $v$. In particular, every occurrence of $g,J,H,U$ on the right has a nonnegative multiplier.
+
+\subsection{Polynomial bounds}
+
+Write $e=k+f$ with $k\in\{0,1\}$, $0\le f\le1$, taking $k=0$ at $e=1$. Put
 \[
- 2F'(2)=mb^2F_L(x),\qquad
- mh^2\mathcal B_L(x)=c(m)(1-t^2)-mb^2F_L(x).
+ P_0=1,\quad P_j=\frac{j-f}{j}\,u P_{j-1}\quad(1\le j\le7),\qquad
+ I=\sum_{j=0}^7 P_j,\quad S=\sum_{j=0}^7\frac{P_j}{j+1}.
 \]
-Adding these two quantities proves \eqref{localbound}.
-\end{proof}
-
-The comparison uses the entire scalar deficit only after integrating. Estimating the logarithmic error by its pointwise maximum over the four corners would ignore the negative portion of $k_L$ and lose equality at $x=L$.
-
-\section{Finite exponents and the two lowest eigenvalues}\label{sec:norms}
-
-We now ask for the full norm at a prescribed exponent $q>2$ and attenuation $0\le\rho\le1$. King \cite{king} proved the two-by-two compression inequality used below. His work on unital qubit channels \cite{kingsemigroup} gives multiplicativity across the Hilbert space exponent for that class. King, Nathanson and Ruskai \cite{knr} proved multiplicativity for entrywise positive maps at even integral output exponents with input exponent two. Wolff \cite[proof of Theorem~3.1]{wolff} reduced a finite-space hypercontractivity problem to two-point norms. We will identify a least atom for the full classical norm by a dual argument.
-
-Fix a positive definite state $\sigma$ on $\C^d$, $d\ge 2$, with eigenvalues
-$0<\pi_1\le\cdots\le\pi_d$. Put $m=\pi_1$, and let $b=\pi_3$ if $d\ge 3$ and $b=+\infty$ if $d=2$. At short times the channel is close to the identity. Even so, passing from a weighted $2$-norm to a higher weighted norm can amplify some matrix entries substantially. In unweighted coordinates, entry $(i,j)$ off the diagonal is multiplied by
-\begin{equation}\label{entry}
- \rho\,(\pi_i\pi_j)^{-\delta/2},\qquad \delta=\tfrac12-\tfrac1q .
-\end{equation}
-The largest multiplier can be as large as $\rho m^{-\delta}$, the scale already forced by the diagonal input at a least likely atom. Estimating all off-diagonal blocks by a single smoothness constant would therefore lose a factor even if just two atoms have small probability.
-
-We retain the full matrix on the first two coordinates. The next largest multiplier in \eqref{entry} is at most $\rho(mb)^{-\delta/2}$. The saving $(m/b)^{\delta/2}$ pays for the sharp quadratic estimate on all the remaining blocks at once. This gives an exact result even for nonintegral $q$, where replacing every block by its norm can reverse the desired inequality \cite[Appendix~E]{dong}.
-
-For the weighted norm put
+The binomial series of $(1-u)^{f-1}$ has the nonnegative terms $P_j$. Truncating it and integrating the truncation from $0$ to $u$ give, respectively,
 \[
- J_{\sigma,s}(A)=\sigma^{1/(2s)}A\sigma^{1/(2s)},\qquad
- \N{A}{s,\sigma}=\N{J_{\sigma,s}(A)}{s}.
+ R_-=x^{k+1}I\le R\le x^k(1-fuS)=R_+ .
 \]
-Thus the weighted $p\to q$ norm of $\Delta_{\sigma,\rho}$ is the ordinary induced Schatten norm of
-\begin{equation}\label{T}
- T^{p,q}_{\sigma,\rho}=J_{\sigma,q}\,\Delta_{\sigma,\rho}\,J_{\sigma,p}^{-1}.
-\end{equation}
-The auxiliary map below may itself include weights by the same change of variables.
-
-\begin{theorem}\label{main}
-Let $2<q<\infty$, $r=q/(q-1)$ and
+For the upper bound use $1-x^f=f\int_0^u(1-t)^{f-1}\,dt$. Substituting $R_+$ into $g$ and cancelling common factors gives $g\ge G/d$ with
 \[
- R(q)=\frac14(q-1)^{2q/(q-2)}.
-\]
-If $b/m\ge R(q)$, then for every $0\le\rho\le1$ and every completely positive map $\Omega$ between matrix algebras,
-\begin{equation}\label{factor}
- \N{T^{2,q}_{\sigma,\rho}\otimes\Omega}{2\to q}
- = M_q(m,\rho)\,\N{\Omega}{2\to q},
-\end{equation}
-where
-\begin{equation}\label{scalar}
- M_q(m,\rho)^2=
- \sup_{s\ge1}\frac{(1-m+ms)^2+\rho^2m(1-m)(s-1)^2}
- {(1-m+ms^r)^{2/r}} .
-\end{equation}
-In particular the norm of any tensor product of qualifying factors, with possibly different states and times, is the product of their classical two-point norms.
-\end{theorem}
-
-The exact range of hypercontractivity at these exponents follows by setting the right side of \eqref{scalar} equal to one. In a product, each factor must satisfy
-\begin{equation}\label{threshold}
- \rho^2\ \le\
- \inf_{s>1}\frac{(1-m+ms^r)^{2/r}-(1-m+ms)^2}{m(1-m)(s-1)^2}.
-\end{equation}
-The right side of \eqref{threshold} has a closed form. Write $u=1-2/q$ and $x=\frac12\log((1-m)/m)$. The two-point theorem of Oleszkiewicz \cite{olesz}, in the form stated in \cite[Section~2]{wolff} and \cite[Theorem~4.1]{dong}, gives
-\begin{equation}\label{exact}
- \rho_q(m)^2
- =\frac{\sinh((1-u)x)}{\sinh((1+u)x)},
-\end{equation}
-where at $m=1/2$ the quotient has its continuous value $1/(q-1)$.
-No single factor can compensate for another one, since constants already give norm one. The condition in Theorem~\ref{main} is sufficient. For example, $R(5/2)=(3/2)^{10}/4<15$. Thus a qutrit of weights $(1,1,15)/17$ satisfies \eqref{factor} at $q=5/2$ although its largest off-diagonal multiplier coincides with $\rho m^{-\delta}$.
-
-
-A separate condition suffices at the threshold for all $q$ (Corollary~\ref{allq}). When the least eigenvalue has multiplicity at least three, Corollary~\ref{repeated} uses the next distinct eigenvalue in both separation criteria.
-
-\section{A sharp quadratic estimate across blocks}\label{sec:block}
-
-A single scalar constant will suffice for off-diagonal blocks of all sizes. For $1<u<\infty$ put
-\begin{equation}\label{C}
- C_u=(u-1)2^{2/u-1}.
-\end{equation}
-
-\begin{lemma}\label{pair}
-If $A=\left(\begin{smallmatrix}x&z\\z&y\end{smallmatrix}\right)\ge0$ is real and $u\ge2$, then
-\begin{equation}\label{scalarupper}
- \N{A}{u}^2\le(x^u+y^u)^{2/u}+2C_u z^2 .
-\end{equation}
-The inequality reverses for $1<u\le2$. The constants on both sides of two are sharp.
-\end{lemma}
-\begin{proof}
-Keep $x,y$ fixed and use $w=z^2$ as variable on $[0,xy]$. The eigenvalues are $\lambda_\pm=(x+y\pm\sqrt{(x-y)^2+4w})/2$. At interior points
-\begin{align*}
- \frac{d}{dw}\N{A}{u}^2
- &=2\N{A}{u}^{2-u}
- \frac{\lambda_+^{u-1}-\lambda_-^{u-1}}{\lambda_+-\lambda_-}\\
- &=2(u-1)\N{A}{u}^{2-u}
- \int_0^1 \big(t\lambda_++(1-t)\lambda_-\big)^{u-2}\,dt .
-\end{align*}
-The integral of the $u$th power of the affine function is at most $(\lambda_+^u+\lambda_-^u)/2$ by convexity. Apply Jensen's inequality to the power $(u-2)/u$ of that $u$th power. For $u\ge2$ the power is increasing and concave, so the derivative is at most $2C_u$. For $1<u<2$ it is decreasing and convex, giving the opposite bound. Integrating and taking limits proves the claim. When $x=y>0$, the right derivative at $w=0$ equals $2C_u$.
-\end{proof}
-
-For a partition $\calP$ of an index set into groups write $X_{gh}$ for the block from group $h$ to group $g$. The matrix inside each group may have arbitrary size. We shall use
-\[
- B_u(X)=\left(\sum_{g\in\calP}\N{X_{gg}}{u}^u\right)^{2/u},
- \qquad
- Q_u(X)=\sum_{g\ne h}\N{X_{gh}}{u}^2 .
-\]
-
-\begin{proposition}\label{block}
-Every positive semidefinite block matrix $X$ satisfies
-\begin{align}
- \N{X}{u}^2&\le B_u(X)+C_u Q_u(X) &&(2\le u<\infty),\label{up}\\
- \N{X}{u}^2&\ge B_u(X)+C_u Q_u(X) &&(1<u\le2).\label{low}
-\end{align}
-The constants are optimal even when the groups are singletons.
-\end{proposition}
-\begin{proof}
-In the case of two groups, replacing each block by its Schatten $u$-norm gives a positive two-by-two matrix. King's theorem \cite[Theorem~1]{king} compares its norm to that of $X$ in exactly the direction required in each range. Zero padding permits unequal sizes. Apply Lemma~\ref{pair}.
-
-For the induction step split off the first group. In the remaining diagonal block the induction hypothesis enters as the second argument of
-\[
- (a,v)\longmapsto(a^{u/2}+v^{u/2})^{2/u},\qquad
- a=\N{X_{11}}{u}^2 .
-\]
-For $u\ge2$ increasing $v$ by $h\ge0$ increases this function by at most $h$, and for $u\le2$ by at least $h$. This follows by differentiation on the positive quadrant and continuity on its boundary.
-
-The off-diagonal block at this split is a block row $Z=(X_{1g})_{g\ne1}$. We have
-\[
- \N{Z}{u}^2=\N{\sum_{g\ne1}X_{1g}X_{1g}^*}{u/2}.
-\]
-The triangle inequality bounds this from above by the sum of the squared block norms when $u\ge2$. For $u<2$ the reverse triangle inequality holds on positive matrices. Indeed, for $0<v<1$ normalize each nonzero positive summand by its Schatten $v$-quasinorm and apply concavity of $\tr A^v$ with the corresponding normalized weights. Combining the estimates proves the induction. Sharpness follows from the scalar two-group case.
-\end{proof}
-
-\section{When only disjoint pairs need full compression}
-
-We first prove a multiplicativity criterion for a larger class of maps. All exponents in this section satisfy $1<p\le2\le q<\infty$. Suppose $\Phi$ is completely positive on $M_d$ and has the form
-\begin{equation}\label{form}
- (\Phi X)_{ii}=\sum_j k_{ij}X_{jj},\qquad
- (\Phi X)_{ij}=w_{ij}X_{ij}\quad (i\ne j),
-\end{equation}
-where $k_{ij}\ge0$. The coefficients $w_{ij}$ may be complex. Choose a partition $\calP$ into singletons and pairs. Let $\mathcal A_{\calP}$ be the algebra of matrices that are block diagonal for $\calP$, and set
-\begin{equation}\label{partition}
- L_{\calP}=\N{\Phi|_{\mathcal A_{\calP}}}{p\to q},
- \qquad W_{\calP}=\max_{\substack{i,j\text{ in}\\\text{different groups}}}|w_{ij}|,
-\end{equation}
-where the maximum of the empty family is zero.
-
-\begin{theorem}\label{criterion}
-For every completely positive $\Omega$,
-\begin{equation}\label{estimate}
- L_{\calP}\N{\Omega}{p\to q}
- \ \le\ \N{\Phi\otimes\Omega}{p\to q}
- \ \le\ \max\left\{L_{\calP},\sqrt{C_q/C_p}\,W_{\calP}\right\}\N{\Omega}{p\to q}.
-\end{equation}
-Consequently, if $\sqrt{C_q/C_p}\,W_{\calP}\le L_{\calP}$, the norm factors with every completely positive map, and $\N{\Phi}{p\to q}=L_{\calP}$.
-\end{theorem}
-
-\begin{proof}
-The lower bound follows from simple tensors. For the upper bound we may suppose $\N{\Omega}{p\to q}=1$, the zero map being immediate. A completely positive map $\Lambda$ attains its induced norm on a positive input. In fact, by polar decomposition
-\[
- \begin{pmatrix}|X^*|&X\\X^*&|X|\end{pmatrix}\ \ge\ 0.
-\]
-Apply $\Lambda$ to each block. The upper right block of the result factors as $\Lambda(|X^*|)^{1/2}K\Lambda(|X|)^{1/2}$ for a contraction $K$ by the Schur complement and a limit. H\"older's inequality gives $\N{\Lambda(X)}{q}^2\le \N{\Lambda(|X^*|)}{q}\N{\Lambda(|X|)}{q}$.
-
-Take $X\ge0$ and $Y=(\Phi\otimes\Omega)(X)$. Use the partition on the first tensor factor. Define the scalar matrix $A$ by
-\[
- A_{ij}=\begin{cases}
-   \N{X_{ij}}{p}&i,j\text{ in the same group},\\
-   0&\text{otherwise}.
+ (G,d)=
+ \begin{cases}
+ (x^2 S,\,1+x),&k=0,\\
+ (x^2(1+xfS),\,e(1+x)),&k=1.
  \end{cases}
 \]
-Here $X_{ij}$ denotes a block indexed by \emph{individual} coordinates on the first factor, while $X_{gh}$ denotes a block indexed by groups. King's theorem on each diagonal pair gives $A\ge0$ and
-\begin{equation}\label{eq:A}
- \N{A}{p}^2\le B_p(X).
-\end{equation}
-
-For a group $g$ the entries of the norm compression $(\N{Y_{ij}}{q})_{i,j\in g}$ are bounded by the corresponding absolute entries of $(\Phi A)_{gg}$. Indeed, on the diagonal we use $k_{ij}\ge0$ and the triangle inequality. Off the diagonal we use $\N{w_{ij}\Omega(X_{ij})}{q}\le |w_{ij}|A_{ij}$. Both comparison matrices are positive. Removing the phase of the off-diagonal entry of a positive two-by-two matrix preserves its spectrum. Its Schatten $q$-norm is increasing in each diagonal entry by eigenvalue monotonicity and in the absolute off-diagonal entry by the derivative in Lemma~\ref{pair}. Increase the diagonals first to stay in the positive cone. King's theorem now yields
-\begin{equation}\label{eq:B}
- B_q(Y)\le\N{\Phi A}{q}^2\le L_{\calP}^2 B_p(X).
-\end{equation}
-
-For $g\ne h$ we use
-\begin{equation}\label{rect}
- \N{Y_{gh}}{q}^2
- \le\sum_{\substack{i\in g\\j\in h}}\N{Y_{ij}}{q}^2
- \le W_{\calP}^2\sum_{\substack{i\in g\\j\in h}}\N{X_{ij}}{p}^2
- \le W_{\calP}^2\N{X_{gh}}{p}^2 .
-\end{equation}
-The first and last inequalities follow by applying the row estimate in Proposition~\ref{block} first to block columns and then to block rows. This step requires no positivity of $X_{gh}$. Thus
+Thus $X\le X_+=1+x^2R_+$ and $J\ge x^2R_-^2/X_+$. Also
 \begin{align*}
- \N{Y}{q}^2&\le L_{\calP}^2B_p(X)+C_q W_{\calP}^2Q_p(X)\\
- &\le\max\{L_{\calP}^2,C_qW_{\calP}^2/C_p\}\N{X}{p}^2
+ H&\ge H_-=\tau+e\tau^2/2+e^2\tau^3/6+e^3\tau^4/24,\qquad
+ U\ge U_-=1+eH_-,\\
+ \exp(2\tau)&\le E_+=1+2\tau+2\tau^2+4\tau^3/3+10\tau^4/9 .
 \end{align*}
-by \eqref{up} and \eqref{low}. This proves the claimed bound.
-\end{proof}
+For the upper bound sum the series from degree four using the ratio bound $2/5$.
 
-The criterion already gives a result for generalized depolarization across the whole range $1<p\le2\le q<\infty$, $p<q$. It reduces an unrestricted product to a one-site optimization on a single pair and the diagonal.
-\begin{corollary}\label{pq}
-Put $\eta=1/p-1/q>0$. If
-\begin{equation}\label{ratio}
- \frac{b}{m}\ge\frac14\left(\frac{q-1}{p-1}\right)^{1/\eta},
-\end{equation}
-then $T_{\sigma,\rho}^{p,q}$ is multiplicative with every completely positive $\Omega$ at $p\to q$, for every $0\le\rho\le1$. Its one-site norm is attained on a positive matrix supported on the diagonal and the first pair $(1,2),(2,1)$.
-\end{corollary}
-\begin{proof}
-The transformed map is
-\begin{equation}\label{weighted}
- T_{\sigma,\rho}^{p,q}(X)
- =\rho\,\sigma^{-\eta/2}X\sigma^{-\eta/2}
- +(1-\rho)\tr(\sigma^{1-1/p}X)\sigma^{1/q}.
-\end{equation}
-It has form \eqref{form} in an eigenbasis of $\sigma$. Put the first two coordinates together and leave all others separate. The input $E_{11}$ gives $L_{\calP}\ge\rho m^{-\eta}$. Every remaining off-diagonal multiplier is at most $\rho(mb)^{-\eta/2}$. Since $C_q/C_p=4^{-\eta}(q-1)/(p-1)$, condition \eqref{ratio} gives the desired comparison in Theorem~\ref{criterion}.
-\end{proof}
-
-One can often check the criterion beyond \eqref{ratio} at a prescribed time. For example, $L_{\calP}\ge1$ by testing $X=\sigma^{1/p}$. Thus the same conclusion holds for every spectrum once $\rho\le (mb)^{\eta/2}\sqrt{C_p/C_q}$ when $d\ge3$.
-
-\section{Evaluation of the one-site norm}\label{sec:single}
-
-The reduction to two atoms takes place in the dual problem. There the output exponent is two, so the only possible gain from a change of basis can be tested by a quadratic expression.
-
-\begin{lemma}\label{commute}
-For every faithful $\sigma$ and $2<q<\infty$, the one-site norm of $T_{\sigma,\rho}^{2,q}$ is the norm of its restriction to the diagonal in an eigenbasis of $\sigma$.
-\end{lemma}
-\begin{proof}
-With respect to the ordinary trace pairing, the adjoint of $T_{\sigma,\rho}^{2,q}$ is $T_{\sigma,\rho}^{r,2}$, where $r=q/(q-1)$. It suffices to optimize over $X\ge0$ with $\N{X}{r}=1$. Expanding \eqref{weighted} gives, for $B=\sigma^{1/2-1/r}$,
-\begin{equation}\label{square}
- \HS{T_{\sigma,\rho}^{r,2}(X)}^2
- =\rho^2\tr(BXBX)+(1-\rho^2)\big(\tr\sigma^{1-1/r}X\big)^2.
-\end{equation}
-The first trace is bounded above by $\tr(B^2X^2)$ since the difference equals $\HS{BX-XB}^2/2$. Diagonalize $X=U\di(x)U^*$ in the eigenbasis of $\sigma$. For fixed eigenvalues this bound is convex in the doubly stochastic matrix $(|U_{ij}|^2)_{ij}$. The first term is linear and the second is a square of a real linear function. By the Birkhoff--von Neumann theorem the upper bound reaches its maximum at a permutation, where the commutator vanishes. Duality on the diagonal completes the proof.
-\end{proof}
-
-\begin{lemma}\label{atom}
-Let $\pi$ be a positive probability vector with least atom $m$ and let $1<r<2$. Then
-\[
- \sup_{f\ge0,\ f\ne0}
- \frac{\rho^2\mathbb E_\pi f^2+(1-\rho^2)(\mathbb E_\pi f)^2}
- {(\mathbb E_\pi f^r)^{2/r}}= M_q(m,\rho)^2,\qquad q=r/(r-1).
-\]
-\end{lemma}
-\begin{proof}
-The case $\rho=0$ follows from Jensen's inequality. For $\rho=1$ the supremum is $m^{1-2/r}$, attained on a least atom. This follows by writing the input in coordinates $\pi_i^{1/r}f_i$ and using $\N{\cdot}{\ell_2}\le\N{\cdot}{\ell_r}$. These values also follow from \eqref{scalar} at $s=1$ and as $s\to\infty$, respectively.
-
-Let $0<\rho<1$. A maximizer on $\mathbb E f^r=1$ is strictly positive. Increasing a zero entry by $\epsilon$ improves the numerator to first order while changing the denominator by $O(\epsilon^r)$. If the maximizer is nonconstant, its entries solve
-\[
- \rho^2 x+(1-\rho^2)\mathbb E f=\lambda x^{r-1}
-\]
-for some $\lambda>0$. The left side minus the right is strictly convex and has at most two positive zeros. After rescaling, the values are $1$ and $s>1$, and the mass $a$ of the larger value is at least $m$.
-
-We may now maximize over the larger set $m\le a\le1$, $1\le s\le\infty$. Put
-\[
- u=1-a+as,\qquad N=\rho^2(1-a+as^2)+(1-\rho^2)u^2,\qquad
- V=1-a+as^r .
-\]
-The quotient $N/V^{2/r}$ extends continuously to $s=\infty$ by homogeneity. When $a<1$ a maximum there is excluded by the zero-entry argument. At $a=1$ or $s=1$ the quotient is one. At any interior maximum the function
-\[
- g(x)=\rho^2 x+(1-\rho^2)u-(N/V)x^{r-1}
-\]
-vanishes at $s$ by stationarity in $s$, and at $1$ by $(1-a)g(1)+as g(s)=0$. Consequently
-\[
- \frac{\partial}{\partial a}\log(N/V^{2/r})=\frac{2}{N}\int_1^s g(x)\,dx<0
-\]
-by strict convexity. An interior maximum is impossible. Thus $a=m$ suffices, and this value can be realized on the original space.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{main}]
-For a positive diagonal input to \eqref{square} put $X_{ii}=\pi_i^{1/r}f_i$. Lemmas~\ref{commute} and \ref{atom} give the one-site formula. Apply Corollary~\ref{pq} at $p=2$ to conclude.
-\end{proof}
-
-\subsection{The exact two-point threshold}
-
-We give a short verification of the classical formula \eqref{exact} of Oleszkiewicz \cite{olesz}. It also identifies the nonconstant input that fixes the sharp time. For $m<1/2$ put $a=1-m$, $k=a/m$, and $s_0=k^{2/r}>1$. Write
-\[
- H(s)=(a+ms^r)^{2/r}-(a+ms)^2-\rho^2 ma(s-1)^2 .
-\]
-At $\rho^2=(k^2-s_0)/(k(s_0-1))$, which equals \eqref{exact}, both $1$ and $s_0$ are double zeros. In fact $a+ms_0^r=k$, and at $s_0$ the first term and the subtracted quadratic have common value $s_0$ and common derivative $2a$.
-
-To see why two contacts suffice, differentiate once more than the degree of the quadratic. For $s>0$,
-\[
- H'''(s)=2ma(r-1)(r-2)s^{r-3}
- (a+ms^r)^{2/r-3}(a-ms^r).
-\]
-Thus $H''$ first decreases and then increases. Rolle's theorem gives a zero of $H'$ strictly between the two contacts, so $H''$ has two distinct zeros between them. It follows that $H''$ is positive at both contacts. There is no other zero of $H$ in $(0,\infty)$, since another zero would force at least three distinct zeros of $H''$. Hence $H\ge0$. A larger $\rho$ fails at $s_0$. At $m=1/2$ take the limit in the inequality and use $s\downarrow1$ in \eqref{threshold} for necessity.
-
-\subsection{One spectral condition for the whole hypercontractive region}
-
-The bound $R(q)$ tends to infinity with $q$. This is a cost of treating every $\rho$ simultaneously. At the hypercontractive threshold the explicit two-point formula \eqref{exact} gives a finite separation valid for all $q$.
-
-\begin{corollary}\label{allq}
-Suppose
-\begin{equation}\label{unif}
- \frac bm\ \ge\ \big[(1-m)c(m)\big]^2 .
-\end{equation}
-For every $2<q<\infty$ and every tensor power, the weighted $2\to q$ norm equals one exactly when $\rho\le \rho_q(m)$. In that range \eqref{factor} holds for every completely positive $\Omega$. The same sitewise criterion applies to mixed products of channels satisfying \eqref{unif}.
-\end{corollary}
-\begin{proof}
-Necessity follows by restriction to diagonal inputs at a single site. Conversely, let $\rho\le\rho_q(m)$. By Lemmas~\ref{commute} and \ref{atom} and the two-point theorem, $L_{\calP}=1$ for the partition of Corollary~\ref{pq} at $p=2$. If $d=2$ there is a single group and Theorem~\ref{criterion} applies. Otherwise $m<1/2$. Use $u,x$ from \eqref{exact} and put
-\[
- f(t)=\log\frac{\sinh(tx)}{tx},\qquad f(0)=0 .
-\]
-Since $C_q=2^{-u}(1+u)/(1-u)$, we have
-\begin{equation}\label{price}
- \log\big(C_q \rho_q(m)^2(mb)^{-u/2}\big)
- =-u\log(2\sqrt{mb})-\big[f(1+u)-f(1-u)\big].
-\end{equation}
-
-The derivative $f'$ is concave on $[0,2]$. Indeed,
-\[
- f'''(t)=2x^3\frac{\cosh(tx)}{\sinh^3(tx)}-\frac{2}{t^3}\le0
- \quad(t>0).
-\]
-For the sign, the logarithmic derivative of $(\sinh y/y)^3/\cosh y$ has the sign of $h(y)$, where
-\[
- h(y)=y(3+2\sinh^2 y)-3\sinh y\cosh y,\qquad
- h'(y)=4\sinh y\,(y\cosh y-\sinh y)\ge0 .
-\]
-Since $h(0)=0$, the ratio increases from one.
-
-By concavity the sum $f'(1+s)+f'(1-s)$ decreases for $0\le s\le1$. Averaging on $[0,u]$ gives
-\[
- \frac{f(1+u)-f(1-u)}{u}
- \ge f(2)-f(0)=\log\frac{\sinh(2x)}{2x}.
-\]
-Now $x/\sinh(2x)=m(1-m)c(m)$, so \eqref{unif} makes the right side of \eqref{price} nonpositive. Thus $C_q W_{\calP}^2\le1$ and Theorem~\ref{criterion} applies.
-\end{proof}
-
-For example, the state with weights $(1,2,10)/13$ satisfies \eqref{unif}. Its entire $2\to q$ hypercontractive region in every tensor power is given by \eqref{exact}. The uniform-in-time condition in Theorem~\ref{main} fails for every $q>2$ in this example, since $\log(q-1)\ge 2(q-2)/q$ gives $R(q)\ge e^4/4$.
-
-\subsection{A lowest eigenspace of arbitrary dimension}\label{higherblock}
-
-When $m$ has multiplicity $h\ge3$, the estimate on the first pair leaves other entries with multiplier $\rho m^{-\eta}$. Here a result of Fang \cite[Theorem~3.1 and Appendix~B]{fang} allows us to keep the entire lowest eigenspace. We explain the comparison since the reset term now receives contributions from every other eigenspace.
-
-\begin{corollary}\label{repeated}
-Suppose $\pi_1=\cdots=\pi_h=m$, $h\ge3$, and write $b_*=\pi_{h+1}$ if $h<d$, $b_*=+\infty$ otherwise. Theorem~\ref{main}, Corollary~\ref{pq} and Corollary~\ref{allq} remain true with $b_*$ in place of $b$. The one-site norm in Corollary~\ref{pq} is attained on a diagonal input in this case.
-\end{corollary}
-
-\begin{proof}
-We use the partition with first group $G=\{1,\ldots,h\}$ and all other groups singletons. The following consequence of \cite[Theorem~3.1]{fang} describes the needed scalar replacement. For an $h\times h$ array of blocks $Z$ and $1<r\le2$, set
-\[
- \mathcal B_r(Z)=(\N{Z_{ij}}{r})_{ij},\qquad
- n=\HS{\mathcal B_r(Z)},\qquad s=\max\{n,\tr \mathcal B_r(Z)\}.
-\]
-There is a unique nonnegative vector $x_r(Z)=(a,b_0,\ldots,b_0)$ with $a\ge b_0$, Euclidean norm $n$ and sum $s$. Fang's comparison gives $\N{x_r(Z)}{\ell_r}\le\N{Z}{r}$. For two arrays, write $B=\mathcal B_r(Z)$, $C=\mathcal B_v(W)$ and $x=x_r(Z)$, $y=x_v(W)$, where $r,v\le2$. Then
-\begin{equation}\label{fangpair}
- \sum_{i,j} B_{ij} C_{ij}\le x\cdot y,\qquad
- \tr B\le\sum_i x_i,\qquad \tr C\le\sum_i y_i .
-\end{equation}
-Indeed, for nonzero arrays let $\theta,\phi$ be the angles of $B,C$ with $I/\sqrt h$ in the Frobenius inner product. The left side of the first inequality is at most $\HS B\HS C\cos(\theta-\phi)$ by orthogonal projection. The corresponding angles for $x,y$ with the normalized constant vector are clipped above at $\arccos(1/\sqrt h)$, which decreases their absolute difference. Their orthogonal components are nonnegative multiples of the same vector. This proves \eqref{fangpair}.
-
-Take $X\ge0$, $\N{\Omega}{p\to q}=1$ and $Y=(T_{\sigma,\rho}^{p,q}\otimes\Omega)X$, with $1<p\le2\le q$ and $\eta=1/p-1/q>0$. Form the vector $z$ by taking $x_p(X_{GG})$ on $G$ and $\N{X_{ii}}{p}$ elsewhere, and put $A=\di(z)$. Then $\N{A}{p}^2\le B_p(X)$ in the notation of Section~\ref{sec:block}. Write $v=\sum_i\pi_i^{1-1/p}z_i$. By the triangle inequality and \eqref{fangpair},
-\[
- \N{\sum_i\pi_i^{1-1/p}\Omega(X_{ii})}{q}\le v .
-\]
-For any $W$ on the first group with $\N{W}{q'}=1$, let $y=x_{q'}(W)$. Blockwise trace duality and \eqref{fangpair} yield
+Subtract $\exp(2\tau)$ times the left side of \eqref{target} from the tangent lower bound. The bounds just proved apply termwise since $x,v,K$ are nonnegative. After multiplication by the positive factor $(1+e)d^2X_+$ a lower bound for the difference is
+$Av^2+Bv+C$, where, writing $L_0=(1+2H_-)d+2U_-G$,
 \begin{align*}
- |\tr W^*Y_{GG}|
- &\le \rho m^{-\eta}\sum_{i\in G}z_i y_i
-       +(1-\rho)m^{1/q}v\sum_{i\in G}y_i\\
- &\le \N{(T_{\sigma,\rho}^{p,q}A)_{GG}}{q}.
+ A&=(1+e)\big[(d+eG)L_0-xX_+E_+d^2\big],\\
+ B&=(1+e)d\big[2xR_-L_0-(2x^2+K)X_+E_+d\big],\\
+ C&=X_+d\big[(1+e)d+2((H_--1)d+U_-G)\\
+   &\hspace{36mm}{}-(1+e)x(x^2+K)E_+d\big]+2U_-x^2R_-^2d^2 .
 \end{align*}
-For the last inequality use $\N{y}{\ell_{q'}}\le1$. The singleton bounds follow directly. If $L$ is the norm on diagonal inputs, we have proved $B_q(Y)\le L^2 B_p(X)$. The remaining blocks obey \eqref{rect} with $W_{\calP}\le\rho(mb_*)^{-\eta/2}$, interpreted as zero when $h=d$. Thus the proof of Theorem~\ref{criterion} gives the upper bound $\max\{L,\sqrt{C_q/C_p}\,W_{\calP}\}$.
+For $c>0$ it suffices to check $A,C,4AC-B^2\ge0$. For $c=0$ set $v=u+y$ and check $A,B+2uA,C+uB+u^2A\ge0$.
 
-Now $L\ge\rho m^{-\eta}$ by testing $E_{11}$, proving the extension of Corollary~\ref{pq}. At $p=2$ the value of $L$ is given by Lemma~\ref{atom}, as in Theorem~\ref{main}. At the threshold the proof of Corollary~\ref{allq} applies verbatim to $b_*$ for $h<d$, and for $h=d$ there are no cross-group blocks.
-\end{proof}
+\subsection{The finite sign check}
+
+Each row below gives the three polynomials in the order just specified. On an interval $a/d_0\le u\le b/d_0$ substitute
+\[
+ u=\frac{a+bY}{d_0(1+Y)},\qquad f=\frac{Z}{1+Z}.
+\]
+For each polynomial clear the two denominators to its respective degrees in $u,f$. All coefficients are nonnegative. The last three columns count strictly positive coefficients.
+\[
+\begin{array}{cccrrr}
+ k&c&(a,b,d_0)&\text{first}&\text{second}&\text{third}\\ \hline
+ 0&1/5&(0,1,4)&482&460&1799\\
+ 0&1/7&(1,4,4)&483&500&1880\\
+ 0&0&(0,1,1)&482&483&483\\
+ 1&1/6&(0,1,1)&575&550&2156\\
+ 1&0&(0,1,1)&575&575&575
+\end{array}
+\]
+To verify the table, apply the following rule one variable at a time. In degree $N$ replace a monomial of degree $i$ by the coefficient list
+\[
+ T_{i,j}=d_0^{N-i}\sum_{h=0}^i
+ \binom ih a^{i-h}b^h\binom{N-i}{j-h},
+ \qquad 0\le j\le N ,
+\]
+where out-of-range binomial coefficients vanish and $0^0=1$. For $f$ take $(a,b,d_0)=(0,1,1)$. Add the lists with the original coefficients. The largest bidegree is $(50,43)$. The file \texttt{checks/curvature.py} implements exactly this expansion and rejects any negative coefficient. Continuity covers endpoints of the two substitutions. This proves \eqref{target} and completes the proof of Lemma~\ref{mixfinite}.
 
 \section*{Acknowledgment}
-Zirun Nie set the research objective and requested a thorough examination of the open problem, prior results and proof. Astra, an OpenAI Codex assistant, selected the problem, developed the constructions and proofs in both versions, checked the literature, drafted and revised the paper, and wrote and ran the numerical tests and Lean proofs. The Lean files verify the pointwise estimate in Lemma~\ref{mixed}. The matrix arguments and the tensorization theorems are proved in the text.
+Zirun Nie set the research objective and requested a thorough examination of the open problem, related results and proof. Astra, an OpenAI Codex assistant, selected the problem, developed the arguments in all three versions, checked the literature, wrote and revised the manuscript, and produced and ran the exact polynomial checks, numerical tests and Lean proofs. The new Lean files check the scalar endpoint bounds and energy algebra of Section~\ref{doubling}. The trace inequality, the matrix estimates used in averaging, the calculation in Appendix~\ref{cert} and the main theorems are outside that formalization.
 
 \Needspace{14\baselineskip}
 \begin{thebibliography}{99}

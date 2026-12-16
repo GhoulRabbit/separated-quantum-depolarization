@@ -1,0 +1,19 @@
+855 two point comparison
+703 attainment on outer arc
+3420 rectangular block theorem
+684 rectangular transpose partner
+360 below sharp time threshold
+2112 binary square
+4224 ordered expansion
+2112 linear term
+2112 cubic term
+2112 quartic term
+2112 local loss, distance
+2112 local loss, saving
+2112 averaged trace
+2112 support at contact
+7564 auxiliary envelope
+1670 support beyond contact
+1670 outer tangency
+3500 array after squaring
+Passed 41546 checks.

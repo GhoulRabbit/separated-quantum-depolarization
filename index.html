@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sharp logarithmic Sobolev constants for generalized quantum depolarization · Zirun Nie</title>
-<meta name="description" content="Exact order-two log-Sobolev tensorization for independent qudit resets with any full-rank stationary states. Dong et al., Section 1.4. QIQCOP op_3966c7ac3eee354b.">
-<meta name="citation_title" content="Sharp logarithmic Sobolev constants for generalized quantum depolarization">
+<title>Exact hypercontractivity for generalized quantum depolarization · Zirun Nie</title>
+<meta name="description" content="Can the weighted 2-to-q norm of a qudit reset tensorize exactly for every real q and nonuniform stationary state? Yes, even with any linear partner. Dong et al. §1.4, QIQCOP op_3966c7ac3eee354b. 广义量子退极化的精确超压缩性。">
+<meta name="citation_title" content="Exact hypercontractivity for generalized quantum depolarization">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/17">
 <meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/separated-quantum-depolarization/paper.pdf">
@@ -22,24 +22,25 @@ a{overflow-wrap:anywhere} .result{font-size:1.13em;text-align:center;padding:.4e
 </head>
 <body>
 <main>
-<h1>Sharp logarithmic Sobolev constants for generalized quantum depolarization</h1>
-<p class="by">Zirun Nie · Qiuzhen College, Tsinghua University<br>17 December 2026 · Version 2.0</p>
-<nav><a href="paper.pdf">Paper</a> · <a href="paper.tex">TeX</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v2.0/lean">Lean proofs</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v2.0/checks">Numerical checks</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization">Repository</a></nav>
-<h2>Does the sharp qudit log-Sobolev constant tensorize for an arbitrary full-rank stationary state?</h2>
-<p>Yes. For independent generalized depolarizing semigroups the sharp order-two logarithmic Sobolev constant equals the smallest individual constant. Site <i>i</i> resets to its stationary expectation at rate γ<sub>i</sub>. Write <i>m</i><sub>i</sub> for the smallest eigenvalue of its stationary state.</p>
-<p class="result">α<sub>2</sub> = min<sub>i</sub> γ<sub>i</sub> (1 − 2<i>m</i><sub>i</sub>) / log((1 − <i>m</i><sub>i</sub>) / <i>m</i><sub>i</sub>)</p>
-<p>The quotient at 1/2 is 1/2. Theorem 1.1 permits arbitrary finite products of different local dimensions and arbitrary spectra. Theorem 1.2 gives a weighted entropy inequality for rectangular blocks. Corollary 2.1 allows a KMS-symmetric quantum Markov partner with a positive order-two constant.</p>
-<h2>Question and method</h2>
-<p>Yangjing Dong, Li Gao, Fengning Ou, Penghui Yao and Haigang Zhou ask about optimal constants in dimension three and higher in <a href="https://arxiv.org/abs/2606.17729v3">Section 1.4</a>. The result here addresses the generalized depolarizing case, as formulated in <a href="https://qiqc-op.com/problem/op_3966c7ac3eee354b/">QIQCOP op_3966c7ac3eee354b</a>. The larger class of positive off-diagonal scaling maps lies beyond this theorem.</p>
-<p>Even three almost equal low weights cause a loss in a proof that isolates a pair. The new argument keeps both spectral weights throughout a trace expansion. The excess at unequal weights is absorbed by the exact deficit of a binary inequality. The <a href="lean/verification.txt">Lean rebuild</a> verifies Lemma 4.2, the real-variable mixed-weight estimate. The operator theorems are proved in the paper. The <a href="checks/weighted-results.txt">finite tests</a> include nonuniform spectra and complex inputs.</p>
+<h1>Exact hypercontractivity for generalized quantum depolarization</h1>
+<p class="by">Zirun Nie · Qiuzhen College, Tsinghua University<br>17 December 2026 · Version 3.0</p>
+<nav><a href="paper.pdf">Paper</a> · <a href="paper.tex">TeX</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v3.0/checks">Exact certificate and tests</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v3.0/lean">Lean</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization">Repository</a></nav>
+<h2>Does quantum hypercontractivity tensorize exactly for qudit resets with nonuniform stationary states?</h2>
+<p>Yes. Let Δ(A) = ρA + (1−ρ) Tr(σA)I with 0 ≤ ρ ≤ 1 and σ a full-rank density matrix. Define the weighted p-norm by taking the Schatten p-norm of σ<sup>1/(2p)</sup>Aσ<sup>1/(2p)</sup>. For every real q ≥ 2 the weighted 2 → q norm is the classical two-point norm with smaller mass m, the least eigenvalue of σ. The norm multiplies on tensoring with any linear map between matrix spaces. Theorem 1.1 covers every attenuation.</p>
+<h2>What is the sharp time for independent resets?</h2>
+<p>For 2 &lt; q &lt; ∞ and m &lt; 1/2, let L = (1−m)/m and A = ((L−1)/(L<sup>2/q</sup>−1) − m)/(1−m). Use A = q−1 at m = 1/2. A product has norm one exactly when each factor satisfies ρ² A ≤ 1. For ρ = exp(−γt) the first time is the largest log(A)/(2γ) among the sites.</p>
+<p>In the order-two logarithmic Sobolev inequality, with natural logarithms and entropy of the square, the sharp product constant is the least γ(1−2m)/log((1−m)/m) among the sites, using γ/2 at m = 1/2. Theorem 7.1 also covers nonsymmetric inputs through the average of the two relative entropies.</p>
+<h2>Source of the question</h2>
+<p>Yangjing Dong, Li Gao, Fengning Ou, Penghui Yao and Haigang Zhou asked for optimal constants beyond qubits in <a href="https://arxiv.org/abs/2606.17729v3">Section 1.4</a>. The paper answers the generalized depolarizing case. The order-two endpoint is also <a href="https://qiqc-op.com/problem/op_3966c7ac3eee354b/">QIQCOP op_3966c7ac3eee354b</a>. For the tracial block comparison see <a href="https://arxiv.org/abs/2610.00187v2">Kun Fang, Theorem 3.1 and Proposition B.1</a>.</p>
 <section lang="zh-CN">
-<h2>任意满秩平稳态下，量子退极化的二阶对数索博列夫常数能否精确张量化？</h2>
-<p>可以。各位置独立重置时，整个系统的最优常数等于各位置最优常数的最小值。各位置的维数、重置速率和平稳态可以不同。第二版去掉了对几个最小特征值之间距离的要求。有限指数下的加权范数乘法性仍有单独的谱条件，详见第六至九节。</p>
+<h2>任意满秩平稳态下，广义量子退极化的超压缩性是否精确张量化？</h2>
+<p>任意有限维、任意实指数 q ≥ 2 都成立。一个站点的加权 2 → q 范数只依赖最小特征值、指数与衰减系数。它等于较小原子具有该质量的经典二点范数。旁边接任意矩阵空间之间的线性映射，联合范数仍等于二者的乘积。二阶对数索博列夫常数也精确张量化。</p>
 </section>
+<h2>Verification</h2>
+<p>Appendix A gives a finite polynomial proof of the curvature estimate. Two programs check the coefficients independently. The new Lean files verify scalar estimates in the exponent-halving step. The matrix arguments appear in the paper. The acknowledgment describes Astra’s contributions.</p>
 <h2>Citation</h2>
-<blockquote>Zirun Nie. <i>Sharp logarithmic Sobolev constants for generalized quantum depolarization.</i> Version 2.0, 17 December 2026. https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v2.0</blockquote>
-<p><a href="CITATION.cff">CITATION.cff</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v2.0">Version 2.0</a></p>
-<p>First version, 15 December 2026. <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v1.0"><i>Sharp tensorization for quantum depolarization with a separated lower spectrum</i></a>. The original paper, its checks and the date of the first version remain in the history.</p>
+<blockquote>Zirun Nie. “Exact hypercontractivity for generalized quantum depolarization.” Version 3.0, 17 December 2026. https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v3.0</blockquote>
+<p><a href="CITATION.cff">Citation file</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v3.0">Version 3.0</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v2.0">Version 2.0</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v1.0">Version 1.0</a></p>
 </main>
 </body>
 </html>
