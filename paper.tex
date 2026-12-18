@@ -1,17 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,needspace}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=5000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -35,14 +29,19 @@
 \newcommand{\TrF}{\operatorname{Tr}}
 \newcommand{\Vv}{\mathsf V}
 \hypersetup{pdftitle={Exact hypercontractivity for generalized quantum depolarization},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Exact hypercontractivity for generalized\\quantum depolarization\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-17 December 2026 \quad Version 3.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Exact hypercontractivity\\ for generalized quantum depolarization\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 3.0, 17 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 We compute the weighted $2\to q$ norm of a quantum reset at every noise level, for every faithful stationary state and every real $q\ge2$. It is the classical norm on two atoms, one of mass equal to the smallest eigenvalue of the state. The norm multiplies under tensoring with any linear map between matrix spaces. The proof bounds a block matrix by a concave majorant of a two-point moment. For $2<q\le4$, a trace expansion retains the two spectral weights of each block. An exact polynomial calculation bounds the contribution of unequal weights. For $q>4$, applying the comparison to both $Z^*Z$ and $ZZ^*$ reduces the exponent by half. The result gives sharp hypercontractive times for products of different resets and recovers the optimal order-two logarithmic Sobolev inequality.
 
