@@ -1,4 +1,4 @@
-# What the formal proofs cover
+# Formal verification of the hypercontractivity estimates
 
 The [current paper](../paper.pdf) contains the full proofs. The Lean project verifies nine real-variable statements in the doubling argument and retains 25 earlier results on the logarithmic endpoint. All modules are rebuilt together.
 
