@@ -198,7 +198,7 @@ Two cases of the theorem are immediate. For $t\le\sqrt m\,n$,
 \end{equation}
 The first inequality follows by the triangle inequality at $q/2$ applied to the sum of the row Gram matrices, then to the sum of the column Gram matrices in each row. When $t=n$ the array is $nV$ and the direct sum on the diagonal gives \eqref{blockthm}. We prove the remaining cases in Sections~\ref{tracepart}--\ref{doubling}. It suffices to treat $m<1/2$. For two uniform weights use a limit from unequal weights, taking equality in \eqref{array} for the enlarged matrix. The formulas in \eqref{env} are jointly continuous up to $m=1/2$.
 
-\subsection{Passing to maps}
+\subsection{Extension of the block comparison to maps}
 
 \begin{proof}[Proof of Theorem~\ref{main} from Theorem~\ref{block}]
 Take $\N{\Omega}{2\to q}=1$ by scaling, the zero case being immediate. In the eigenbasis of $\sigma$ take an input $X=(X_{ij})$ and put $U_{ij}=\HS{X_{ij}}$, $t=\tr(VU)$. For $Z=(T^{2,q}_{\sigma,\rho}\otimes\Omega)(X)$ the array
@@ -454,7 +454,7 @@ Here $a_p=a/(w^2+1)$, since $L^{2/p}=w^4$. In particular,
  cd^2=\frac{2(w^2v^2-1)w^2(v^2-1)}{(1+w^2v^2)(w^2+1)}>0 .
 \end{equation}
 
-\subsection{What squaring costs on two atoms}
+\subsection{Squaring estimates on two atoms}
 
 The values $b+h,b$ square to $(b+h)^2,b^2$. Write $t_0,n_0$ for the mean and root mean square of this new pair. Thus $t_0=n^2$ and $n_0^2=m(b+h)^4+(1-m)b^4$. We have the identity
 \begin{equation}\label{exactgap}
@@ -524,7 +524,7 @@ Expand the squared norm in \eqref{JK}. Subtracting $n_0^2$ now gives
 Multiply by $D$ and use the estimate for $\avg\,t_F^2$ with coefficient $-(D-1)$. Since $t_0\ge b^2$, the coefficient on $b^2G$ reduces to one.
 \end{proof}
 
-\subsection{Controlling the loss}
+\subsection{Bounds on the comparison error}
 
 \begin{lemma}\label{twoloss}
 The quantities in \eqref{losses} satisfy
@@ -803,9 +803,8 @@ To verify the table, apply the following rule one variable at a time. In degree 
 where out-of-range binomial coefficients vanish and $0^0=1$. For $f$ take $(a,b,d_0)=(0,1,1)$. Add the lists with the original coefficients. The largest bidegree is $(50,43)$. The file \texttt{checks/curvature.py} implements exactly this expansion and rejects any negative coefficient. Continuity covers endpoints of the two substitutions. This proves \eqref{target} and completes the proof of Lemma~\ref{mixfinite}.
 
 \section*{Acknowledgment}
-Zirun Nie set the research objective and requested a thorough examination of the open problem, related results and proof. Astra, an OpenAI Codex assistant, selected the problem, developed the arguments in all three versions, checked the literature, wrote and revised the manuscript, and produced and ran the exact polynomial checks, numerical tests and Lean proofs. The new Lean files check the scalar endpoint bounds and energy algebra of Section~\ref{doubling}. The trace inequality, the matrix estimates used in averaging, the calculation in Appendix~\ref{cert} and the main theorems are outside that formalization.
+I set the research objective and requested a thorough examination of the open problem, related results and proof. Astra, an AI assistant from OpenAI, selected the problem, developed the arguments in all three versions, checked the literature, wrote and revised the manuscript, and produced and ran the exact polynomial checks, numerical tests and Lean proofs. The new Lean files check the scalar endpoint bounds and energy algebra of Section~\ref{doubling}. The trace inequality, the matrix estimates used in averaging, the calculation in Appendix~\ref{cert} and the main theorems are outside that formalization. \Needspace{14\baselineskip}
 
-\Needspace{14\baselineskip}
 \begin{thebibliography}{99}
 \fontsize{11bp}{16bp}\selectfont\setlength{\itemsep}{4bp}\setlength{\parsep}{0bp}\setlength{\parskip}{0bp}
 \raggedright
