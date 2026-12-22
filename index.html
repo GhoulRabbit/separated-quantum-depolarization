@@ -25,19 +25,19 @@ a{overflow-wrap:anywhere} .result{font-size:1.13em;text-align:center;padding:.4e
 <h1>Exact hypercontractivity for generalized quantum depolarization</h1>
 <p class="by">Zirun Nie · Qiuzhen College, Tsinghua University<br>17 December 2026 · Version 3.0</p>
 <nav><a href="paper.pdf">Paper</a> · <a href="paper.tex">TeX</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v3.0/checks">Exact certificate and tests</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v3.0/lean">Lean</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization">Repository</a></nav>
-<h2>Does quantum hypercontractivity tensorize exactly for qudit resets with nonuniform stationary states?</h2>
+<h2>Tensorization for nonuniform stationary states</h2><p>Does quantum hypercontractivity tensorize exactly for qudit resets with nonuniform stationary states?</p>
 <p>Yes. Let Δ(A) = ρA + (1−ρ) Tr(σA)I with 0 ≤ ρ ≤ 1 and σ a full-rank density matrix. Define the weighted p-norm by taking the Schatten p-norm of σ<sup>1/(2p)</sup>Aσ<sup>1/(2p)</sup>. For every real q ≥ 2 the weighted 2 → q norm is the classical two-point norm with smaller mass m, the least eigenvalue of σ. The norm multiplies on tensoring with any linear map between matrix spaces. Theorem 1.1 covers every attenuation.</p>
-<h2>What is the sharp time for independent resets?</h2>
+<h2>Sharp time for independent resets</h2><p>What is the sharp time for independent resets?</p>
 <p>For 2 &lt; q &lt; ∞ and m &lt; 1/2, let L = (1−m)/m and A = ((L−1)/(L<sup>2/q</sup>−1) − m)/(1−m). Use A = q−1 at m = 1/2. A product has norm one exactly when each factor satisfies ρ² A ≤ 1. For ρ = exp(−γt) the first time is the largest log(A)/(2γ) among the sites.</p>
 <p>In the order-two logarithmic Sobolev inequality, with natural logarithms and entropy of the square, the sharp product constant is the least γ(1−2m)/log((1−m)/m) among the sites, using γ/2 at m = 1/2. Theorem 7.1 also covers nonsymmetric inputs through the average of the two relative entropies.</p>
 <h2>Source of the question</h2>
 <p>Yangjing Dong, Li Gao, Fengning Ou, Penghui Yao and Haigang Zhou asked for optimal constants beyond qubits in <a href="https://arxiv.org/abs/2606.17729v3">Section 1.4</a>. The paper answers the generalized depolarizing case. The order-two endpoint is also <a href="https://qiqc-op.com/problem/op_3966c7ac3eee354b/">QIQCOP op_3966c7ac3eee354b</a>. For the tracial block comparison see <a href="https://arxiv.org/abs/2610.00187v2">Kun Fang, Theorem 3.1 and Proposition B.1</a>.</p>
 <section lang="zh-CN">
-<h2>任意满秩平稳态下，广义量子退极化的超压缩性是否精确张量化？</h2>
+<h2>满秩平稳态下广义量子退极化的超压缩性</h2><p>任意满秩平稳态下，广义量子退极化的超压缩性是否精确张量化？</p>
 <p>任意有限维、任意实指数 q ≥ 2 都成立。一个站点的加权 2 → q 范数只依赖最小特征值、指数与衰减系数。它等于较小原子具有该质量的经典二点范数。旁边接任意矩阵空间之间的线性映射，联合范数仍等于二者的乘积。二阶对数索博列夫常数也精确张量化。</p>
 </section>
 <h2>Verification</h2>
-<p>Appendix A gives a finite polynomial proof of the curvature estimate. Two programs check the coefficients independently. The new Lean files verify scalar estimates in the exponent-halving step. The matrix arguments appear in the paper. The acknowledgment describes Astra’s contributions.</p>
+<p>Appendix A gives a finite polynomial proof of the curvature estimate. Two programs check the coefficients independently. The new Lean files verify scalar estimates in the exponent-halving step. The matrix arguments appear in the paper. The acknowledgment describes the contributions of Astra, an AI assistant from OpenAI.</p>
 <h2>Citation</h2>
 <blockquote>Zirun Nie. “Exact hypercontractivity for generalized quantum depolarization.” Version 3.0, 17 December 2026. https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v3.0</blockquote>
 <p><a href="CITATION.cff">Citation file</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v3.0">Version 3.0</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v2.0">Version 2.0</a> · <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v1.0">Version 1.0</a></p>

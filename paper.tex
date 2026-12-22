@@ -802,8 +802,11 @@ To verify the table, apply the following rule one variable at a time. In degree 
 \]
 where out-of-range binomial coefficients vanish and $0^0=1$. For $f$ take $(a,b,d_0)=(0,1,1)$. Add the lists with the original coefficients. The largest bidegree is $(50,43)$. The file \texttt{checks/curvature.py} implements exactly this expansion and rejects any negative coefficient. Continuity covers endpoints of the two substitutions. This proves \eqref{target} and completes the proof of Lemma~\ref{mixfinite}.
 
+\section*{Scope of the Lean proofs}
+The Lean proofs verify the scalar endpoint bounds, the energy identities and the averaging inequality in Section~\ref{doubling} under the hypotheses stated in the formalization. They also include the earlier results on the logarithmic endpoint. The trace inequality, the matrix estimates used in averaging and the main theorems are proved in the text. Separate polynomial computations support Appendix~\ref{cert}.
+
 \section*{Acknowledgment}
-I set the research objective and requested a thorough examination of the open problem, related results and proof. Astra, an AI assistant from OpenAI, selected the problem, developed the arguments in all three versions, checked the literature, wrote and revised the manuscript, and produced and ran the exact polynomial checks, numerical tests and Lean proofs. The new Lean files check the scalar endpoint bounds and energy algebra of Section~\ref{doubling}. The trace inequality, the matrix estimates used in averaging, the calculation in Appendix~\ref{cert} and the main theorems are outside that formalization. \Needspace{14\baselineskip}
+I set the research objective and requested a thorough examination of the open problem, related results and proof. Astra, an AI assistant from OpenAI, selected the problem, developed the arguments in all three versions, checked the literature, wrote and revised the manuscript, and produced and ran the exact polynomial checks, numerical tests and Lean proofs. \Needspace{14\baselineskip}
 
 \begin{thebibliography}{99}
 \fontsize{11bp}{16bp}\selectfont\setlength{\itemsep}{4bp}\setlength{\parsep}{0bp}\setlength{\parskip}{0bp}
